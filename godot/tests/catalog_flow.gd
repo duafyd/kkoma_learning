@@ -25,8 +25,9 @@ func tap(node: Control) -> void:
 		root.push_input(event, true)
 
 func drag(src: Control, dst: Control) -> void:
-	var origin := src.get_global_rect().get_center()
-	var end := dst.get_global_rect().get_center()
+	swipe(src.get_global_rect().get_center(), dst.get_global_rect().get_center())
+
+func swipe(origin: Vector2, end: Vector2) -> void:
 	var down := InputEventMouseButton.new()
 	down.position = origin
 	down.button_index = MOUSE_BUTTON_LEFT
@@ -78,7 +79,11 @@ func solve(p) -> void:
 				tap(p.confirm_fill)
 		"trace":
 			var count: int = p.trace.strokes.size()
-			if p.kind in ["F5-K2", "B5-K2", "W5-E1", "W5-M2"]:
+			if p.trace.glyph == "1":
+				var stroke: PackedVector2Array = p.trace.strokes[0]
+				swipe(p.trace.global_position + stroke[0], p.trace.global_position + stroke[-1])
+				check(p.finished and not p.helped, p.kind + " coalesced stroke")
+			elif p.kind in ["F5-K2", "B5-K2", "W5-E1", "W5-M2"]:
 				trace_strokes(p)
 				check(not p.helped and count > 1, p.kind + " direct multi-stroke tracing")
 			else:
@@ -91,9 +96,12 @@ func solve(p) -> void:
 			for slot in p.target_slots:
 				tap(slot)
 		"layout":
+			if lesson.vertical:
+				check(not p.target_slots[0].get_rect().intersects(p.target_slots[1].get_rect()), p.kind + " overlapping slots")
 			for i in lesson.row.size():
 				tap(find_choice(p, lesson.row[i]))
 				tap(p.target_slots[i])
+				check(p.target_slots[i].text.is_empty(), p.kind + " filled slot still has placeholder")
 		"repair":
 			tap(p.target_slots[0])
 			check(not p.finished, p.kind + " wrong repair accepted")
@@ -190,7 +198,7 @@ func run() -> void:
 	silent.subject = "bakery"
 	silent.preferences_path = preferences
 	root.add_child(silent)
-	check(not silent.get_node("Voice").playing and silent.helped and silent.focus_item.get_child_count() > 0, "Silent English order has no clue")
+	check(not silent.get_node("Voice").playing and not silent.helped and silent.focus_item.text.is_empty() and silent.focus_item.get_child_count() > 0, "Silent English order has no clue")
 	silent.queue_free()
 	await create_timer(0.6).timeout
 	DirAccess.remove_absolute(save)

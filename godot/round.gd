@@ -158,6 +158,7 @@ func open_card(show_home := false) -> void:
 	if at_home:
 		page = Subjects.instantiate()
 		page.kind = "hub"
+		page.choosing_profile = chosen_age == 0
 		for chosen in ROUTES:
 			var slot := section(chosen, saved.get_value("menu", chosen, false))
 			var length := 3 if Deck.TOPICS.has(chosen) else 5
@@ -249,6 +250,11 @@ func open_profile() -> void:
 	for button in page.route_buttons.values():
 		button.disabled = true
 	profile_button.hide()
+	page.choosing_profile = true
+	page.stop_voice()
+	page.layer.hide()
+	page.get_node("Listen").hide()
+	page.get_node("Order").text = "보호자와 함께 나이를 골라 줘."
 	profile = Profile.new()
 	profile.age = chosen_age
 	profile.onboarding = chosen_age == 0

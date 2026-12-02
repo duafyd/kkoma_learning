@@ -57,6 +57,8 @@ func start_activity() -> void:
 	lesson = CATALOG.data[kind]
 	quantity_task = lesson.task == "fill"
 	setup_board(lesson.order, title, PROMPTS[lesson.task])
+	if subject in ["hangul", "english", "numbers"]:
+		$Replay.text = "다음 놀이  →"
 	$Order.add_theme_font_size_override("font_size", 30)
 	$Order.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	match lesson.task:
@@ -77,8 +79,6 @@ func start_activity() -> void:
 			var sample = lesson.get("sample")
 			if lesson.task in ["listen", "listen_bundles"]:
 				focus_item = card("?", Rect2(692, 301, 250, 112), show_help)
-				if not sound_on:
-					show_help()
 			elif lesson.task == "how_many":
 				focus_item = picture_row(copies("apple", int(sample)), Rect2(535, 292, 571, 140))
 			elif sample is String and sprite(sample):
@@ -145,6 +145,7 @@ func build_catalog_options() -> void:
 		choices.append(b)
 
 func draw_option(b: Button, value: Variant) -> void:
+	b.text = ""
 	if value is Array:
 		var items: Array = value
 		if value.size() == 2 and (value[1] is int or value[1] is float):
@@ -284,15 +285,15 @@ func submit_fill() -> void:
 		try_again()
 
 func build_layout() -> void:
-	var step := 216
-	var x: float = 818.0 - lesson.row.size() * step / 2.0
-	for i in lesson.row.size():
-		var shift := Vector2(0, 66 * i) if lesson.vertical else Vector2(step * i, 0)
-		picture(lesson.row[i], Rect2(Vector2(x, 270) + shift, Vector2(98, 98)))
-		shift = Vector2(75, 66 * i) if lesson.vertical else Vector2(step * i + 112, 0)
-		target_slots.append(card("□", Rect2(Vector2(x, 282) + shift, Vector2(86, 85)), place_item.bind(i)))
-	if lesson.row.size() == 1 and lesson.vertical:
-		target_slots.append(card("□", Rect2(x+75, 355, 86, 85), place_item.bind(1)))
+	var vertical: bool = lesson.vertical
+	var count: int = lesson.row.size()
+	var slots := maxi(2, count) if vertical else count
+	var left := 818.0 - (count * 216.0 - 14.0) / 2.0
+	for i in slots:
+		var origin := Vector2(717, 279 + i * 90) if vertical else Vector2(left + 216 * i, 312)
+		if i < count:
+			picture(lesson.row[i], Rect2(origin, Vector2(80, 80)))
+		target_slots.append(card("□", Rect2(origin + Vector2(110, 0), Vector2(92, 80)), place_item.bind(i)))
 	build_catalog_options()
 
 func place_item(i: int) -> void:
@@ -332,10 +333,10 @@ func find_wrong(i: int) -> void:
 		b.show()
 	$Prompt.text = "제자리에 올 그림을 골라 봐."
 
-func show_help() -> void:
+func show_help(record_help := true) -> void:
 	if finished:
 		return
-	helped = true
+	helped = helped or record_help
 	if lesson.task in ["listen", "listen_bundles"]:
 		if focus_item.get_child_count() == 0 and focus_item.icon == null:
 			draw_option(focus_item, lesson.target)
@@ -343,7 +344,10 @@ func show_help() -> void:
 	elif lesson.task == "trace":
 		trace.replay_guide()
 	elif quantity_task:
-		pulse(stock if item_total < int(lesson.target) else container)
+		if item_total == int(lesson.target):
+			pulse(confirm_fill)
+		else:
+			pulse(stock if item_total < int(lesson.target) else container)
 	elif lesson.task in ["layout", "repair", "dots"]:
 		for slot in target_slots:
 			pulse(slot)
@@ -369,15 +373,19 @@ func repeat_line() -> void:
 	elif finished:
 		play_line("done")
 	else:
-		if not sound_on and lesson.task in ["listen", "listen_bundles"]:
-			show_help()
+		if not sound_on:
+			demonstrate()
 		play_line(lesson.get("voice", kind))
 
 func demonstrate() -> void:
-	if not lesson.is_empty() and not sound_on and lesson.task in ["listen", "listen_bundles"]:
-		show_help()
-	elif is_instance_valid(trace):
-		trace.replay_guide()
+	if finished or lesson.is_empty():
+		return
+	if lesson.task in ["listen", "listen_bundles"] or quantity_task or lesson.task in ["trace", "dots", "layout", "repair"]:
+		show_help(false)
+	elif focus_item:
+		pulse(focus_item)
+	elif task_board:
+		pulse(task_board)
 
 func complete() -> void:
 	if finished:

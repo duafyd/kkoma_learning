@@ -1,6 +1,13 @@
 # 꼬마런닝 · 완성본 개발 인수인계
 
-**2026-11-28 · Godot 1.0-rc1 직접 설치용 APK** · 저장소 `duafyd/kkoma_learning` · 브랜치 `prototype/worksheet`
+**2026-11-28 · Godot 1.0-rc2 직접 설치용 APK** · 저장소 `duafyd/kkoma_learning` · 브랜치 `prototype/worksheet`
+
+### 1.0-rc2 변경과 확인 범위
+
+- 보호자 화면에서는 놀이 선택판을 숨기고 모모의 말풍선으로 나이 선택을 안내합니다.
+- 세로 배치 활동의 터치 칸을 분리했습니다. 영어 듣기를 무음으로 풀면 그림이 물음표를 대체하고, 자동으로 보인 단서는 도움 횟수에서 제외합니다.
+- 손가락 이동 이벤트를 안드로이드가 합쳐 보내도 직선 획의 중간 지점을 따라갑니다. 독립 과목의 진행 버튼에는 ‘다음 놀이’라고 표시합니다.
+- 네 가지 Godot 회귀 검사와 배포 APK·AAB에서 추출한 카탈로그 128개 검사를 통과했습니다. Android 화면 검증은 아래 기기 기록에 결과를 추가합니다.
 
 - **실행 범위**는 연령 첫 설정·보호자 최근 활동, 독립 한글·영어·숫자와 쓰기 전용 모드, 과일 가게·빵집, 이어하기·마무리 진열대입니다. 첫 실행은 음성과 효과음 켜짐입니다. 갤럭시탭 가로에서 한 손가락으로 조작합니다. [놀이마당](preview/play-menu-07.jpg) · [빵집](preview/bakery-07.jpg) · [한글 쓰기](preview/writing-07.jpg)
 - **콘텐츠**는 `godot/activity_catalog.json`에 기본 가게 주문 80개, 연령별 따라 쓰기 36개, 독립 과목 추가 활동 12개가 있습니다. `catalog_card.gd`에서 보기, 담기, 배열, 시각 도움, 완료 피드백을 구현합니다. `trace_two.gd`의 경로는 여러 획을 순서대로 진행합니다. 대사는 `sound/catalog`의 오프라인 A 합성음이며 주문 정의의 `voice`로 연결합니다. 중복 대사는 클립을 공유합니다.
@@ -18,7 +25,7 @@ godot --headless --path godot --script res://tests/round_flow.gd
 godot --headless --path godot --script res://tests/tap_flow.gd
 ```
 
-1.0-rc1에서 회귀 검사 네 종은 실패 0건입니다. APK의 실제 리소스를 Godot에서 열어 실행한 128개 활동 검사도 실패 0건입니다. APK의 버전 코드는 8, 아키텍처는 arm64-v8a, Android 최소 SDK는 24, 대상 SDK는 36입니다. SHA-256은 `0cb9baa7180570e4032f8de13fb59cf874abf1bfa82c053663504d06fd58fba4`이고, 기존 설치본과 일치하는 인증서 SHA-256은 `f21b2a389e5f5ea5223bef6c4e3d80a88d0c74aa5445cdda64b4d394b946e256`입니다. [후보 APK](https://raw.githubusercontent.com/duafyd/kkoma_learning/prototype/worksheet/trial/momo-apple-arm64.apk)
+1.0-rc2에서 회귀 검사 네 종은 실패 0건입니다. APK의 실제 리소스를 Godot에서 열어 실행한 128개 활동 검사도 실패 0건입니다. APK의 버전 코드는 9, 아키텍처는 arm64-v8a, Android 최소 SDK는 24, 대상 SDK는 36입니다. SHA-256은 `0e51f1ec3ae2219a6810930d5785f3f0646d746fe408c220e471607482a9aa55`이고, 기존 설치본과 일치하는 인증서 SHA-256은 `f21b2a389e5f5ea5223bef6c4e3d80a88d0c74aa5445cdda64b4d394b946e256`입니다. [후보 APK](https://raw.githubusercontent.com/duafyd/kkoma_learning/prototype/worksheet/trial/momo-apple-arm64.apk)
 
 새 채팅에서는 **duafyd/kkoma_learning의 prototype/worksheet 최신 브랜치에서 docs/HANDOFF.md와 docs/PRODUCTION_PLAN.md를 읽고 1.0을 이어가**라고 요청하면 됩니다.
 

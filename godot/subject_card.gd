@@ -8,6 +8,7 @@ const ICONS := {
 	"numbers": preload("res://art/abacus.webp"), "shop": preload("res://art/fruit_basket.png"), "bakery": preload("res://art/toast.webp")
 }
 var subject := "hangul"
+var choosing_profile := false
 var resume_routes: Array = []
 var route_buttons: Dictionary = {}
 var lesson: Dictionary
@@ -190,7 +191,8 @@ func play_clip(name_key: String) -> void:
 
 func repeat_line() -> void:
 	if kind == "hub":
-		play_clip("welcome")
+		if not choosing_profile:
+			play_clip("welcome")
 	elif kind == "subject_end":
 		play_clip("finish")
 	else:

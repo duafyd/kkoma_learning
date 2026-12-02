@@ -6,7 +6,7 @@
 
 ## 갤럭시탭에서 놀이 고르기
 
-[1.0-rc1 APK 받기 · 갤럭시탭 arm64](https://raw.githubusercontent.com/duafyd/kkoma_learning/prototype/worksheet/trial/momo-apple-arm64.apk) · [놀이마당](docs/preview/play-menu-07.jpg) · [빵집](docs/preview/bakery-07.jpg) · [한글 따라 쓰기](docs/preview/writing-07.jpg)
+[1.0-rc2 APK 받기 · 갤럭시탭 arm64](https://raw.githubusercontent.com/duafyd/kkoma_learning/prototype/worksheet/trial/momo-apple-arm64.apk) · [놀이마당](docs/preview/play-menu-07.jpg) · [빵집](docs/preview/bakery-07.jpg) · [한글 따라 쓰기](docs/preview/writing-07.jpg)
 
 처음에는 보호자가 만 2~5세 중 아이의 연령을 선택합니다. 놀이마당에서 그림 버튼 하나를 누르면 해당 놀이가 열립니다.
 

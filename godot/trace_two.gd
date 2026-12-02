@@ -10,6 +10,7 @@ var paper: StyleBox
 var path: PackedVector2Array
 var drawn := 0
 var tracking := false
+var last_touch := Vector2.ZERO
 var assisted := false
 var demo_index := -1
 var guide: Tween
@@ -132,16 +133,23 @@ func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if not event.pressed and tracking and drawn > 0:
 			stroke_paused.emit()
-		tracking = event.pressed and path[drawn].distance_to(event.position) <= (58.0 if forgiving else 42.0)
+		tracking = event.pressed and not event.canceled and path[drawn].distance_to(event.position) <= (58.0 if forgiving else 42.0)
 		if tracking:
+			last_touch = event.position
 			if guide:
 				guide.kill()
 			show_guide_point(-1)
 			stroke_started.emit()
 		accept_event()
 	elif event is InputEventMouseMotion and tracking:
-		while drawn + 1 < path.size() and path[drawn + 1].distance_to(event.position) <= (35.0 if forgiving else 24.0):
-			drawn += 1
+		# Android can coalesce touch samples into a single long move.
+		var radius := 35.0 if forgiving else 24.0
+		var steps := maxi(1, ceili(last_touch.distance_to(event.position) / (radius * 0.5)))
+		for i in range(1, steps + 1):
+			var sample := last_touch.lerp(event.position, float(i) / steps)
+			while drawn + 1 < path.size() and path[drawn + 1].distance_to(sample) <= radius:
+				drawn += 1
+		last_touch = event.position
 		check_progress()
 		accept_event()
 
