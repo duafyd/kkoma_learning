@@ -9,6 +9,7 @@ const ICONS := {
 }
 var subject := "hangul"
 var choosing_profile := false
+const COVER_COLORS := [Color("#f5d6ab"), Color("#cce4dc"), Color("#f5dfa0"), Color("#f2c6ae"), Color("#e7d4ae")]
 var resume_routes: Array = []
 var route_buttons: Dictionary = {}
 var lesson: Dictionary
@@ -21,6 +22,8 @@ func start_activity() -> void:
 	if kind == "hub":
 		setup_board("우리 뭐 하고 놀까?", "모모의 놀이마당", "")
 		$Speaker.text = "모모"
+		if not choosing_profile:
+			greet()
 		for i in TITLES.size():
 			var route: String = TITLES.keys()[i]
 			var label: String = TITLES[route]
@@ -31,6 +34,8 @@ func start_activity() -> void:
 				bounds = Rect2(440, 537, 742, 109)
 			var button := card(label, bounds, route_selected.emit.bind(route))
 			var style: StyleBoxFlat = $Listen.get_theme_stylebox("normal").duplicate()
+			style.bg_color = COVER_COLORS[i]
+			style.border_color = style.bg_color.darkened(0.23)
 			style.content_margin_left = 24
 			style.content_margin_right = 22
 			for state in ["normal", "hover", "pressed", "focus"]:
@@ -40,6 +45,10 @@ func start_activity() -> void:
 			button.add_theme_constant_override("icon_max_width", 91)
 			button.add_theme_font_size_override("font_size", 34)
 			route_buttons[route] = button
+			button.modulate.a = 0.65
+			var appear := button.create_tween()
+			appear.tween_interval(i * 0.055)
+			appear.tween_property(button, "modulate:a", 1.0, 0.25)
 		$Prompt.hide()
 		$PromptCard.hide()
 	elif kind == "subject_end":

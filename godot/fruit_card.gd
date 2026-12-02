@@ -1,5 +1,7 @@
 extends "res://market.gd"
 
+const GuidePose := preload("res://art/momo-guide.webp")
+const WorkbookPaper := preload("res://workbook_paper.gd")
 const TraceTwo := preload("res://trace_two.gd")
 const FRUIT := {
 	"pear": preload("res://art/pear.svg"), "apple": APPLE,
@@ -35,6 +37,7 @@ var hint_timer: Timer
 func setup_board(order_text: String, title: String, prompt: String) -> void:
 	for item in [$Basket, $CounterPill, $Count, $Crate, $FruitStand, $Apple1, $Apple2, $OrderApple1, $OrderApple2, $Demo, $Replay]:
 		item.hide()
+	$Momo.texture = WAVE if kind == "hub" else GuidePose
 	$Momo.position = Vector2(48, 265)
 	$Momo.size = Vector2(340, 476)
 	var tail := Polygon2D.new()
@@ -55,10 +58,20 @@ func setup_board(order_text: String, title: String, prompt: String) -> void:
 	layer = Control.new()
 	add_child(layer)
 	layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var board := Panel.new()
-	put(board, Rect2(411, 267, 819, 411))
-	board.add_theme_stylebox_override("panel", $FruitStand.get_theme_stylebox("panel"))
+	var board := WorkbookPaper.new()
 	board.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	put(board, Rect2(411, 267, 819, 411))
+	board.modulate.a = 0.76
+	var unfold := board.create_tween().set_trans(Tween.TRANS_SINE)
+	unfold.tween_property(board, "modulate:a", 1.0, 0.32)
+
+func greet() -> void:
+	var momo: TextureRect = $Momo
+	if reaction:
+		reaction.kill()
+	reaction = momo.create_tween().set_trans(Tween.TRANS_SINE)
+	reaction.tween_property(momo, "position:y", 255.0, 0.30)
+	reaction.tween_property(momo, "position:y", 265.0, 0.40)
 
 func start_activity() -> void:
 	setup_board(LINES[kind][1], "과일 가게 · " + str(LINES[kind][0]), LINES[kind][2])

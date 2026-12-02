@@ -15,6 +15,14 @@ func check(ok: bool, context: String) -> void:
 		failures += 1
 		push_error(context)
 
+func check_header(page: Control) -> void:
+	var title: Rect2 = page.get_node("Title").get_rect()
+	var listen: Rect2 = page.get_node("Listen").get_rect()
+	var sound: Rect2 = page.get_node("Sound").get_rect()
+	var note: Rect2 = page.get_node("Note").get_rect()
+	check(title.end.x <= listen.position.x and listen.end.x <= sound.position.x, "Overlapping tablet header buttons")
+	check(note.position.y >= sound.end.y and note.encloses(page.get_node("Order").get_rect()), "Speech bubble layout lost")
+
 func tap(node: Control) -> void:
 	var position := node.get_global_rect().get_center()
 	for down in [true, false]:
@@ -131,7 +139,9 @@ func run() -> void:
 	check(game.chosen_age == 0 and game.profile.onboarding and game.page.route_buttons.shop.disabled, "First-run age selection missing")
 	tap(game.profile.get_child(0 + 1))
 	check(game.chosen_age == 2 and game.page.route_buttons.size() == 5, "First-run age menu failed")
+	check_header(game.page)
 	tap(game.page.route_buttons.bakery)
+	check_header(game.page)
 	check(game.active_age == 2 and game.deck.size() == 5, "Bakery route fails")
 	var first: Array = game.deck.duplicate()
 	solve(game.page)

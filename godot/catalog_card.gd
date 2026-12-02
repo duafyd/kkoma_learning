@@ -12,6 +12,10 @@ const PROMPTS := {
 	"layout":"물건을 고르고 자리를 톡 눌러 봐.", "how_many":"하나씩 세고 숫자를 눌러 봐.",
 	"quantity_choice":"개수가 같은 것을 골라 봐."
 }
+const PawHint := preload("res://paw_hint.gd")
+var cue_node: Control
+var cue_tween: Tween
+var quiet_timer: Timer
 var venue := ""
 var age := 4
 var item_total := 0
@@ -87,6 +91,75 @@ func start_activity() -> void:
 				focus_item = caption(str(sample), Rect2(573, 308, 491, 115))
 			build_catalog_options()
 	repeat_line()
+	quiet_timer = Timer.new()
+	quiet_timer.one_shot = true
+	add_child(quiet_timer)
+	quiet_timer.timeout.connect(model_gesture)
+	quiet_timer.start(5.5)
+
+func clear_gesture() -> void:
+	if cue_tween:
+		cue_tween.kill()
+	if is_instance_valid(cue_node):
+		cue_node.hide()
+		cue_node.queue_free()
+		cue_node = null
+
+func model_gesture() -> void:
+	if finished or lesson.is_empty():
+		return
+	clear_gesture()
+	if lesson.task == "trace":
+		trace.replay_guide()
+		return
+	var target: Control
+	var destination: Vector2
+	var wanted = lesson.target
+	match lesson.task:
+		"fill":
+			target = confirm_fill if item_total == int(lesson.target) else (stock if item_total < int(lesson.target) else container)
+		"repair":
+			if not marked.has(lesson.position):
+				target = target_slots[int(lesson.position)]
+		"dots", "layout":
+			for i in target_slots.size():
+				if marked.has(i):
+					continue
+				if lesson.task == "dots":
+					target = target_slots[i]
+				else:
+					wanted = lesson.row[i]
+					if selected_item == wanted:
+						target = target_slots[i]
+				break
+	if target == null:
+		for choice in choices:
+			if choice.get_meta("value") == wanted:
+				target = choice
+				break
+	if not is_instance_valid(target) or not target.is_visible_in_tree():
+		return
+	var point := target.position + target.size * Vector2(0.80, 0.72)
+	if quantity_task and target == stock:
+		destination = container.get_rect().get_center()
+		cue_node = picture(lesson.item, Rect2(point, Vector2(74, 74)))
+		point -= cue_node.size * 0.5
+		destination -= cue_node.size * 0.5
+	else:
+		destination = point
+		point += Vector2(0, -18)
+		cue_node = PawHint.new()
+		put(cue_node, Rect2(point, Vector2.ZERO))
+	cue_node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cue_node.z_index = 4
+	cue_node.position = point
+	cue_node.modulate.a = 0.0
+	cue_tween = create_tween().set_trans(Tween.TRANS_SINE)
+	cue_tween.tween_property(cue_node, "modulate:a", 0.92, 0.20)
+	cue_tween.tween_property(cue_node, "position", destination, 0.72)
+	cue_tween.tween_interval(0.28)
+	cue_tween.tween_property(cue_node, "modulate:a", 0.0, 0.28)
+	cue_tween.tween_callback(cue_node.queue_free)
 
 func sprite(key: String) -> Texture2D:
 	if FRUIT.has(key):
@@ -233,6 +306,8 @@ func build_fill() -> void:
 	order_line.add_theme_font_size_override("font_size", 27)
 	picture_row(copies(lesson.item, int(lesson.target)), Rect2(772, 294, 370, 79))
 	container = card("", Rect2(485, 398, 280, 156), take_out)
+	container.add_theme_stylebox_override("disabled", $Listen.get_theme_stylebox("normal"))
+	container.add_theme_color_override("icon_disabled_color", Color.WHITE)
 	container.icon = sprite("bag" if lesson.vessel == "봉투" else "basket")
 	container.expand_icon = true
 	container.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -364,7 +439,9 @@ func show_help(record_help := true) -> void:
 		pulse(task_board)
 
 func try_again() -> void:
+	greet()
 	show_help()
+	model_gesture()
 	play_line("hint")
 
 func repeat_line() -> void:
@@ -375,6 +452,8 @@ func repeat_line() -> void:
 	else:
 		if not sound_on:
 			demonstrate()
+		if is_instance_valid(quiet_timer):
+			model_gesture()
 		play_line(lesson.get("voice", kind))
 
 func demonstrate() -> void:
@@ -391,14 +470,45 @@ func complete() -> void:
 	if finished:
 		return
 	finished = true
+	clear_gesture()
+	if quiet_timer:
+		quiet_timer.stop()
 	$Order.text = "잘했어! 함께 마쳤네."
 	$Momo.texture = CHEER
-	pulse($Momo)
+	greet()
+	award_sticker()
 	play_cue($Done, JINGLE)
 	play_line("done")
 	$Prompt.hide()
 	$PromptCard.hide()
 	$Replay.show()
+
+func award_sticker() -> void:
+	var sticker := Panel.new()
+	var paper := StyleBoxFlat.new()
+	paper.bg_color = Color("#fff1bb")
+	paper.border_color = Color("#dca858")
+	paper.set_border_width_all(4)
+	paper.set_corner_radius_all(52)
+	paper.shadow_color = Color(0.28, 0.16, 0.05, 0.16)
+	paper.shadow_size = 3
+	sticker.add_theme_stylebox_override("panel", paper)
+	sticker.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	put(sticker, Rect2(844, 125, 102, 102))
+	var emblem := TextureRect.new()
+	emblem.texture = ICONS.get(subject, APPLE)
+	emblem.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	emblem.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	emblem.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sticker.add_child(emblem)
+	emblem.position = Vector2(14, 14)
+	emblem.size = Vector2(74, 74)
+	sticker.pivot_offset = sticker.size / 2
+	sticker.scale = Vector2(0.45, 0.45)
+	sticker.rotation = -0.18
+	var stamp := sticker.create_tween().set_parallel(true)
+	stamp.tween_property(sticker, "scale", Vector2.ONE, 0.38).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	stamp.tween_property(sticker, "rotation", 0.05, 0.38)
 
 func play_line(key: String) -> void:
 	stop_voice()
@@ -409,6 +519,10 @@ func play_line(key: String) -> void:
 		play_cue($Voice, load(wav))
 
 func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed:
+		if quiet_timer:
+			quiet_timer.stop()
+		clear_gesture()
 	if not quantity_task or finished or not is_instance_valid(stock) or not event is InputEventMouse:
 		return
 	var point: Vector2 = make_input_local(event).position
