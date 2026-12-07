@@ -1,11 +1,12 @@
 # 꼬마런닝 · 완성본 개발 인수인계
 
-**2026-11-28 · Godot 1.0-rc3 직접 설치용 APK** · 저장소 `duafyd/kkoma_learning` · 브랜치 `prototype/worksheet`
+**2026-12-07 · Godot 1.0-rc4 직접 설치용 APK** · 저장소 `duafyd/kkoma_learning` · 브랜치 `prototype/worksheet`
 
-### 1.0-rc3 화면과 상호작용
+### 1.0-rc4 화면과 상호작용
 
 [13초 실제 게임 영상](preview/momo-workbook.mp4) · [사과 담기 장면](preview/momo-workbook.jpg)
 
+- 담기 활동에서 한 번의 탭이나 놓기를 물건 하나로 처리합니다. 아이가 조작하면 물건이 바구니나 봉투로 움직입니다. 주문 수량에 맞으면 완료 버튼, 초과하면 그릇에서 하나씩 빼는 방법을 알려 줍니다.
 - 활동 중 모모는 학습지를 향해 고개를 돌리고 손바닥을 펼쳐요. 홈에서는 손을 들어 맞이하고 한 장을 마치면 웃으며 반응해요. 새 안내 포즈는 기존 모모의 복장·얼굴을 참조해 제작한 투명 배경 그림입니다.
 - 홈의 다섯 놀이와 활동 화면에 제본한 종이와 색깔 표지를 적용했습니다. 카탈로그 활동에서 첫 입력 없이 5.5초가 지나면 사과 옮기기, 발자국, 획 시범 등 그 활동에 맞는 안내를 한 번 보여 줍니다. 실제 조작은 즉시 시범을 멈추며, 시범은 답·도움 기록을 변경하지 않습니다. 완료 스티커가 한 번 나타납니다.
 - 설치본에서 상속 장면의 상단 버튼 좌표가 사라지는 현상을 재현했습니다. 원본 텍스트 장면을 포함하도록 내보내고, 카탈로그 검사에서 소리 두 버튼의 겹침과 주문 말풍선 위치를 검증합니다. 모바일의 Godot 셰이더 디스크 캐시도 껐습니다. 기본 소리 설정과 기존 음성은 유지합니다.
@@ -17,7 +18,7 @@
 - **호환**은 `user://fruit_round.cfg`의 기존 0.5/0.6 덱을 완료할 때까지 원래 장면으로 처리하고 새 판부터 카탈로그를 사용합니다. 놀이와 일반/쓰기 모드는 진도를 따로 저장합니다. `preferences.cfg`는 기존 음소거 설정을 읽습니다.
 - **검증**은 아래 명령으로 재현합니다. 카탈로그 검사는 128개 활동의 시작 음성·오답·힌트·완료와 두 가게 편성을 확인합니다. 나머지는 사과 조작·과목별 왕복·이전 저장을 검사합니다.
 - **배포**는 [Android 배포 안내](ANDROID_RELEASE.md)에 정리했습니다. APK는 출시용 모드로 내보냈으며, 기존 테스트판과 같은 앱 ID와 테스트 인증서를 사용합니다. 검사용 스크립트를 제외했고 새 모모 런처 아이콘을 넣었습니다. Android 매니페스트에서 외부 네트워크 권한 요청과 디버그 플래그가 없는 것을 확인했습니다. AAB의 설치 시 내려받는 활동 모듈도 128개 카탈로그 검사를 통과했습니다.
-- **이후 검수**는 실제 갤럭시탭 설치·업데이트, 두 연령대 사용성, 음성 볼륨입니다. 사용자 요청에 따라 기기에서 발견한 문제는 후보 인도 뒤 수정합니다. Google Play용 미서명 AAB와 등록 이미지는 준비했습니다. 스토어 공개 배포에는 등록 주체와 업로드 인증서가 필요합니다.
+- **이후 검수**는 실제 갤럭시탭 설치·업데이트, 두 연령대 사용성, 음성 볼륨입니다. Google Play용 미서명 AAB와 등록 이미지는 준비했습니다. 스토어 공개 배포에는 등록 주체와 업로드 인증서가 필요합니다.
 
 ```sh
 godot --headless --editor --path godot --import
@@ -27,7 +28,7 @@ godot --headless --path godot --script res://tests/round_flow.gd
 godot --headless --path godot --script res://tests/tap_flow.gd
 ```
 
-1.0-rc3에서 회귀 검사 네 종은 실패 0건입니다. APK의 실제 리소스를 Godot에서 열어 실행한 128개 활동 검사도 실패 0건입니다. APK의 버전 코드는 10, 아키텍처는 arm64-v8a, Android 최소 SDK는 24, 대상 SDK는 36입니다. SHA-256은 `2130965bd1b942c3ecc1420a5d412ef1cfcdd0164c9e2934e396b4c611ccd60f`이고, 기존 설치본과 일치하는 인증서 SHA-256은 `f21b2a389e5f5ea5223bef6c4e3d80a88d0c74aa5445cdda64b4d394b946e256`입니다. [후보 APK](https://raw.githubusercontent.com/duafyd/kkoma_learning/prototype/worksheet/trial/momo-apple-arm64.apk)
+1.0-rc4에서 회귀 검사 네 종은 실패 0건입니다. APK의 실제 리소스를 Godot에서 열어 실행한 128개 활동 검사도 실패 0건입니다. APK의 버전 코드는 11, 아키텍처는 arm64-v8a, Android 최소 SDK는 24, 대상 SDK는 36입니다. SHA-256은 `ec9d0ab19b9f28dac55fcc87d5d404e0e0221688a7b5b41a4682bf2f7b3cb6c0`이고, 기존 설치본과 일치하는 인증서 SHA-256은 `f21b2a389e5f5ea5223bef6c4e3d80a88d0c74aa5445cdda64b4d394b946e256`입니다. [후보 APK](https://raw.githubusercontent.com/duafyd/kkoma_learning/prototype/worksheet/trial/momo-apple-arm64.apk)
 
 새 채팅에서는 **duafyd/kkoma_learning의 prototype/worksheet 최신 브랜치에서 docs/HANDOFF.md와 docs/PRODUCTION_PLAN.md를 읽고 1.0을 이어가**라고 요청하면 됩니다.
 

@@ -73,15 +73,19 @@ func solve(p) -> void:
 	var lesson: Dictionary = p.lesson
 	match lesson.task:
 		"fill":
-			if p.kind != "F4-M1" and int(lesson.available) > int(lesson.target) - int(lesson.start):
-				for i in int(lesson.target) - int(lesson.start) + 1:
+			var remaining := int(lesson.target) - int(lesson.start)
+			if int(lesson.available) > remaining and p.age > 2 and p.kind != "F4-M1":
+				for i in remaining + 1:
 					tap(p.stock)
+					check(p.item_total == int(lesson.start) + i + 1, p.kind + " tap counted twice")
 				tap(p.confirm_fill)
 				check(not p.finished, p.kind + " overfilled")
 				tap(p.container)
+				check(p.item_total == int(lesson.target), p.kind + " one tap should take out one")
 			else:
 				drag(p.stock, p.container)
-				for i in int(lesson.target) - int(lesson.start) - 1:
+				check(p.item_total == int(lesson.start) + 1, p.kind + " drop should add one")
+				for i in remaining - 1:
 					tap(p.stock)
 			if not p.finished:
 				tap(p.confirm_fill)

@@ -20,6 +20,7 @@ var venue := ""
 var age := 4
 var item_total := 0
 var source_count := 0
+var incoming := 0
 var target_slots: Array[Button] = []
 var marked := {}
 var selected_item := ""
@@ -313,6 +314,9 @@ func build_fill() -> void:
 	container.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	container.add_theme_constant_override("icon_max_width", 153)
 	stock = card("", Rect2(885, 398, 269, 156), add_one)
+	# Pointer input is handled by the tap and drop gesture below. Keep keyboard activation.
+	stock.button_mask = 0
+	stock.add_theme_stylebox_override("disabled", $Listen.get_theme_stylebox("normal"))
 	stock_line = caption("", Rect2(917, 569, 207, 70))
 	stock_line.add_theme_font_size_override("font_size", 25)
 	confirm_fill = card("다 담았어", Rect2(494, 570, 262, 69), submit_fill)
@@ -329,21 +333,39 @@ func refresh_fill() -> void:
 		for child in holder.get_children():
 			holder.remove_child(child)
 			child.queue_free()
-	if item_total > 0:
-		picture_row(copies(lesson.item, item_total), Rect2(12, 12, 256, 65), container)
+	var visible_total := maxi(0, item_total - incoming)
+	if visible_total > 0:
+		picture_row(copies(lesson.item, visible_total), Rect2(12, 12, 256, 65), container)
 	if source_count > 0:
 		picture_row(copies(lesson.item, source_count), Rect2(12, 8, 245, 140), stock)
 
-func add_one() -> void:
+func add_one(origin := Vector2.ZERO) -> void:
 	if finished or source_count == 0:
 		return
 	item_total += 1
 	source_count -= 1
+	animate_delivery(origin if origin != Vector2.ZERO else stock.get_rect().get_center())
 	refresh_fill()
-	pulse(container)
+	update_fill_prompt()
 	play_cue($Chime, POP)
 	if item_total == int(lesson.target) and (age == 2 or kind == "F4-M1"):
 		submit_fill()
+
+func animate_delivery(origin: Vector2) -> void:
+	incoming += 1
+	var fruit := picture(lesson.item, Rect2(origin - Vector2(34, 34), Vector2(68, 68)))
+	fruit.z_index = 5
+	var destination := container.position + Vector2(106, 12)
+	var midpoint := fruit.position.lerp(destination, 0.50) - Vector2(0, 30)
+	var flight := fruit.create_tween().set_trans(Tween.TRANS_SINE)
+	flight.tween_property(fruit, "position", midpoint, 0.15)
+	flight.tween_property(fruit, "position", destination, 0.17)
+	flight.tween_callback(func():
+		fruit.queue_free()
+		incoming -= 1
+		refresh_fill()
+		pulse(container)
+	)
 
 func take_out() -> void:
 	if finished or item_total == 0:
@@ -351,6 +373,16 @@ func take_out() -> void:
 	item_total -= 1
 	source_count += 1
 	refresh_fill()
+	update_fill_prompt()
+	pulse(stock)
+
+func update_fill_prompt() -> void:
+	if item_total == int(lesson.target):
+		$Prompt.text = "‘다 담았어’를 톡 눌러 봐."
+	elif item_total > int(lesson.target):
+		$Prompt.text = "%s를 눌러서 하나씩 빼 봐." % lesson.vessel if lesson.vessel == "봉투" else "바구니를 눌러서 하나씩 빼 봐."
+	else:
+		$Prompt.text = PROMPTS.fill
 
 func submit_fill() -> void:
 	if item_total == int(lesson.target):
@@ -527,14 +559,16 @@ func _input(event: InputEvent) -> void:
 		return
 	var point: Vector2 = make_input_local(event).position
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		if event.pressed and source_count > 0 and stock.get_rect().has_point(point):
-			grab_source = stock
-			grab_start = point
+		if event.pressed:
+			reset_drag()
+			if source_count > 0 and stock.get_rect().has_point(point):
+				grab_source = stock
+				grab_start = point
 		elif not event.pressed and grab_source:
 			var should_add: bool = not event.canceled and (container.get_rect().grow(24).has_point(point) or point.distance_to(grab_start) < 18)
 			reset_drag()
 			if should_add:
-				add_one()
+				add_one(point)
 			get_viewport().set_input_as_handled()
 			return
 	elif event is InputEventMouseMotion and grab_source and point.distance_to(grab_start) >= 18:

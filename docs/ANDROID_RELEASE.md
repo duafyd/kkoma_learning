@@ -17,7 +17,7 @@ Godot 4.7.2와 같은 버전의 Android release 템플릿, Android SDK, JDK를 �
 ```sh
 mkdir -p godot/build
 godot --headless --editor --path godot --import
-godot --headless --path godot --export-release "Galaxy Tab" build/momo-1.0-rc3.apk
+godot --headless --path godot --export-release "Galaxy Tab" build/momo-1.0-rc4.apk
 ```
 
 키를 환경 변수로 넘길 때 Godot이 읽는 이름은 `GODOT_ANDROID_KEYSTORE_RELEASE_PATH`, `GODOT_ANDROID_KEYSTORE_RELEASE_USER`, `GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD`입니다.
@@ -32,7 +32,7 @@ godot --headless --path godot --export-release "Galaxy Tab" build/momo-1.0-rc3.a
 
 ### Google Play 번들 빌드
 
-[미서명 1.0-rc3 AAB 다운로드](https://raw.githubusercontent.com/duafyd/kkoma_learning/prototype/worksheet/trial/momo-1.0-rc3-unsigned.aab) · SHA-256 `dabce56fed26423c8b447c816c714aefc57b1d8c03be251f642d8d05cc28a404`
+[미서명 1.0-rc4 AAB 다운로드](https://raw.githubusercontent.com/duafyd/kkoma_learning/prototype/worksheet/trial/momo-1.0-rc4-unsigned.aab) · SHA-256 `80285274cb9f589527e78d3e3dbdcedbe20b2b2d76bbcfe6f59f4a83e1959269`
 
 이 번들은 bundletool 형식 검증을 통과했습니다. 설치 시 내려받는 모듈에 128개 활동이 모두 들어 있으며, 그 모듈에서 추출한 Godot 리소스로 카탈로그 검사가 통과했습니다.
 
@@ -41,8 +41,8 @@ JDK 17, Android SDK 36, Build Tools 36.1.0과 Godot Android Gradle 템플릿을 
 ```sh
 mkdir -p godot/build
 godot --headless --editor --path godot --import
-godot --headless --path godot --install-android-build-template --export-release "Google Play bundle" build/momo-1.0-rc3-unsigned.aab
-java -jar bundletool.jar validate --bundle=godot/build/momo-1.0-rc3-unsigned.aab
+godot --headless --path godot --install-android-build-template --export-release "Google Play bundle" build/momo-1.0-rc4-unsigned.aab
+java -jar bundletool.jar validate --bundle=godot/build/momo-1.0-rc4-unsigned.aab
 ```
 
 ### 스토어 소개 초안

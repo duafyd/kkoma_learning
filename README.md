@@ -6,7 +6,7 @@
 
 ## 갤럭시탭에서 놀이 고르기
 
-[1.0-rc3 APK 받기 · 갤럭시탭 arm64](https://raw.githubusercontent.com/duafyd/kkoma_learning/prototype/worksheet/trial/momo-apple-arm64.apk) · [놀이마당](docs/preview/play-menu-07.jpg) · [빵집](docs/preview/bakery-07.jpg) · [한글 따라 쓰기](docs/preview/writing-07.jpg)
+[1.0-rc4 APK 받기 · 갤럭시탭 arm64](https://raw.githubusercontent.com/duafyd/kkoma_learning/prototype/worksheet/trial/momo-apple-arm64.apk) · [놀이마당](docs/preview/play-menu-07.jpg) · [빵집](docs/preview/bakery-07.jpg) · [한글 따라 쓰기](docs/preview/writing-07.jpg)
 
 [새 모모와 사과 두 개 담기 · 13초 영상](docs/preview/momo-workbook.mp4) · [학습지 화면](docs/preview/momo-workbook.jpg)
 
