@@ -315,7 +315,7 @@ func build_fill() -> void:
 	container.add_theme_constant_override("icon_max_width", 153)
 	stock = card("", Rect2(885, 398, 269, 156), add_one)
 	# Pointer input is handled by the tap and drop gesture below. Keep keyboard activation.
-	stock.button_mask = 0
+	stock.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stock.add_theme_stylebox_override("disabled", $Listen.get_theme_stylebox("normal"))
 	stock_line = caption("", Rect2(917, 569, 207, 70))
 	stock_line.add_theme_font_size_override("font_size", 25)

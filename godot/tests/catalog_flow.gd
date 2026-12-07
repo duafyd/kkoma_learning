@@ -32,6 +32,20 @@ func tap(node: Control) -> void:
 		event.button_index = MOUSE_BUTTON_LEFT
 		root.push_input(event, true)
 
+func android_tap(node: Control) -> void:
+	var position := node.get_global_rect().get_center()
+	for down in [true, false]:
+		var mouse := InputEventMouseButton.new()
+		mouse.device = InputEvent.DEVICE_ID_EMULATION
+		mouse.position = position
+		mouse.pressed = down
+		mouse.button_index = MOUSE_BUTTON_LEFT
+		root.push_input(mouse, true)
+		var touch := InputEventScreenTouch.new()
+		touch.position = position
+		touch.pressed = down
+		root.push_input(touch, true)
+
 func drag(src: Control, dst: Control) -> void:
 	swipe(src.get_global_rect().get_center(), dst.get_global_rect().get_center())
 
@@ -76,7 +90,7 @@ func solve(p) -> void:
 			var remaining := int(lesson.target) - int(lesson.start)
 			if int(lesson.available) > remaining and p.age > 2 and p.kind != "F4-M1":
 				for i in remaining + 1:
-					tap(p.stock)
+					android_tap(p.stock)
 					check(p.item_total == int(lesson.start) + i + 1, p.kind + " tap counted twice")
 				tap(p.confirm_fill)
 				check(not p.finished, p.kind + " overfilled")

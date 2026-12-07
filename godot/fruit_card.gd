@@ -134,6 +134,8 @@ func build_choices() -> void:
 		var button := card(key, Rect2(534 + 326 * i, 463, 243, 155), answer.bind(key))
 		if kind != "word":
 			set_picture(button, key)
+		if kind == "pattern":
+			button.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		button.set_meta("key", key)
 		choices.append(button)
 

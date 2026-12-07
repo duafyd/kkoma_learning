@@ -45,12 +45,14 @@ func _ready() -> void:
 		sound_on = settings.get_value("audio", "enabled", true)
 	display_sound_setting()
 	for i in apples.size():
+		apples[i].mouse_filter = Control.MOUSE_FILTER_IGNORE
 		shelf_positions.append(apples[i].position)
 		apples[i].pressed.connect(choose.bind(i))
 	$Listen.pressed.connect(repeat_line)
 	$Sound.pressed.connect(toggle_sound)
 	$Replay.pressed.connect(on_replay)
 	$Voice.finished.connect(play_next_voice)
+	$Crate.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	$Crate.pressed.connect(choose_next)
 	idle = create_tween().set_loops()
 	idle.tween_property($Momo, "rotation", 0.016, 1.3).set_trans(Tween.TRANS_SINE)
