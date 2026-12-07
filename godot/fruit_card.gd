@@ -10,13 +10,13 @@ const FRUIT := {
 }
 # Subject, spoken order, short action prompt, completion, spoken hint.
 const LINES := {
-	"word": ["한글", "배 이름표를 달아 줄래?", "이름표를 톡 눌러 봐.", "배! 이름표가 꼭 맞네.", "배를 찾아볼까?"],
-	"english": ["영어", "Banana, please!", "모모가 말한 과일을 찾아봐.", "A banana! Thank you!", "Banana."],
-	"observe": ["관찰", "속을 보니 어떤 과일일까?", "통째로 있을 때 모습을 찾아봐.", "동그란 오렌지였네!", "바깥 모양도 볼까?"],
-	"pattern": ["규칙", "빈칸에 어떤 과일이 올까?", "다음에 올 과일을 놓아 봐.", "사과 다음엔 배!", "사과, 배. 사과, 배. 그다음은?"],
-	"trace": ["수학", "두 개네! 2를 써 볼까?", "점에서 손가락으로 그려 봐.", "사과 두 개, 숫자 2!", "여기서 이어 볼까?"],
-	"home": ["과일 가게", "모모의 과일 가게에 놀러 와!", "", "", ""],
-	"end": ["진열대", "오늘 가게 일, 같이 해 줘서 고마워!", "또 놀기", "", ""]
+	"word": ["한글", "배에 이름표를 붙여 볼까?", "이름표 하나를 톡!", "맞아, 배야!", "배 이름표가 어디 있지?"],
+	"english": ["영어", "Banana, please!", "내가 말한 과일을 톡!", "A banana! Thank you!", "Banana."],
+	"observe": ["관찰", "이건 어떤 과일을 자른 걸까?", "어떤 과일일까? 톡 눌러 봐.", "찾았다! 동그란 오렌지야.", "겉모양도 같이 볼까?"],
+	"pattern": ["규칙", "다음엔 무슨 과일이 올까?", "빈칸에 올 과일을 톡!", "맞아! 사과 다음은 배야.", "사과, 배. 사과, 배. 이번엔 뭐가 올까?"],
+	"trace": ["수학", "사과가 두 개네. 숫자 2를 써 볼까?", "큰 점부터 손가락으로 쓱!", "숫자 2를 잘 썼어!", "멈춘 데서 다시 쓱 그려 볼까?"],
+	"home": ["과일 가게", "어서 와! 모모랑 과일 가게에서 놀자.", "", "", ""],
+	"end": ["진열대", "도와줘서 고마워! 또 놀자.", "또 놀기", "", ""]
 }
 const OPTIONS := {"word": ["사과", "배"], "english": ["pear", "banana"], "observe": ["banana", "orange"], "pattern": ["apple", "pear"]}
 var kind := "word"
@@ -149,7 +149,7 @@ func build_trace() -> void:
 	trace.completed.connect(trace_done)
 	trace.stroke_started.connect(func(): hint_timer.stop())
 	trace.stroke_paused.connect(func(): hint_timer.start())
-	help_button = card("함께 그리기", Rect2(426, 577, 213, 69), trace.help_section)
+	help_button = card("같이 그리자", Rect2(426, 577, 213, 69), trace.help_section)
 	help_button.add_theme_font_size_override("font_size", 25)
 
 func build_shelf() -> void:
@@ -210,7 +210,7 @@ func reveal_english() -> void:
 	if not finished:
 		set_picture(focus_item as Button, "banana")
 		helped = true
-		$Prompt.text = "그림과 같은 과일을 찾아봐."
+		$Prompt.text = "위랑 똑같은 과일을 찾아보자."
 
 func reveal_hint() -> void:
 	if finished:
@@ -224,7 +224,7 @@ func reveal_hint() -> void:
 				button.icon = FRUIT.pear if button.text == "배" else APPLE
 				button.add_theme_constant_override("icon_max_width", 55)
 		"pattern": demonstrate()
-	$Prompt.text = LINES[kind][4] if kind != "english" else "그림과 같은 과일을 찾아봐."
+	$Prompt.text = LINES[kind][4] if kind != "english" else "위랑 똑같은 과일을 찾아보자."
 	speak_clip("hint")
 
 func answer(key: String) -> void:

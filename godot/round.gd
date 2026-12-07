@@ -202,16 +202,16 @@ func open_card(show_home := false) -> void:
 		remember_presented(key)
 	page.advance_requested.connect(advance)
 	if is_end:
-		pause_button = make_button("놀이 선택", Rect2(341, 27, 185, 60), enter_home)
+		pause_button = make_button("놀이마당", Rect2(341, 27, 185, 60), enter_home)
 	else:
 		page.get_node("Speaker").text = "%s     %d / %d" % ["모모의 주문" if not Deck.TOPICS.has(route) else "모모", index + 1, deck.size()]
 		page.get_node("Replay").visibility_changed.connect(record_completion)
 		if index == deck.size() - 1:
-			page.get_node("Replay").text = "진열대 보기  →" if not Deck.TOPICS.has(route) else "놀이 마치기  →"
+			page.get_node("Replay").text = "모은 것 보기  →" if not Deck.TOPICS.has(route) else "다 했어!  →"
 		pause_button = make_button("Ⅱ   잠깐 쉬기", Rect2(341, 27, 185, 60), pause_round)
 	add_child(pause_button)
 	if Deck.TOPICS.has(route):
-		mode_button = make_button("세 장 놀기" if writing_only else "따라 쓰기", Rect2(551, 27, 175, 60), switch_mode)
+		mode_button = make_button("다른 놀이" if writing_only else "따라 쓰기", Rect2(551, 27, 175, 60), switch_mode)
 		add_child(mode_button)
 
 func remember_presented(key: String) -> void:
@@ -254,7 +254,7 @@ func open_profile() -> void:
 	page.stop_voice()
 	page.layer.hide()
 	page.get_node("Listen").hide()
-	page.get_node("Order").text = "보호자와 함께 나이를 골라 줘."
+	page.get_node("Order").text = "안녕! 어른이랑 나이를 골라 줘."
 	profile = Profile.new()
 	profile.age = chosen_age
 	profile.onboarding = chosen_age == 0
@@ -309,8 +309,8 @@ func pause_round() -> void:
 	menu.size = size
 	add_child(menu)
 	menu.add_child(make_button("계속 놀기   ▶", Rect2(453, 233, 374, 86), resume_round))
-	menu.add_child(make_button("다음 주문으로   →" if not Deck.TOPICS.has(route) else "다음 놀이로   →", Rect2(453, 354, 374, 86), skip_card))
-	menu.add_child(make_button("놀이 선택", Rect2(453, 475, 374, 86), enter_home))
+	menu.add_child(make_button("다음 주문   →" if not Deck.TOPICS.has(route) else "다음 놀이   →", Rect2(453, 354, 374, 86), skip_card))
+	menu.add_child(make_button("놀이마당", Rect2(453, 475, 374, 86), enter_home))
 
 func enter_home() -> void:
 	if is_instance_valid(menu):

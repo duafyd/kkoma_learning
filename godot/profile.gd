@@ -17,7 +17,7 @@ func _ready() -> void:
 	style.set_border_width_all(4)
 	style.set_corner_radius_all(28)
 	add_theme_stylebox_override("panel", style)
-	var title := label("아이 나이를 골라 주세요", 31, Rect2(46, 24, 748, 59))
+	var title := label("아이는 몇 살인가요?", 31, Rect2(46, 24, 748, 59))
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	for i in 4:
 		var n := i + 2
@@ -25,14 +25,14 @@ func _ready() -> void:
 		b.modulate = Color("#f1bf75") if not onboarding and n == age else Color.WHITE
 		b.pressed.connect(age_changed.emit.bind(n))
 	if onboarding:
-		label("선택한 나이에 맞춰 놀이를 준비할게요.", 23, Rect2(46, 225, 748, 50))
+		label("나이를 고르면 모모가 놀이를 준비할게요.", 23, Rect2(46, 225, 748, 50))
 	else:
-		var text := "최근 놀이 기록이 여기에 나타나요."
+		var text := "놀이를 마치면 여기에 기록이 남아요."
 		if not history.is_empty():
 			var lines: PackedStringArray = []
 			for i in range(history.size() - 1, maxi(-1, history.size() - 4), -1):
 				var item: Dictionary = history[i]
-				lines.append("%s · 만 %d세   혼자 %d   도움 %d   건너뜀 %d" % [item.title, item.age, item.direct, item.helped, item.skipped])
+				lines.append("%s · 만 %d세   혼자 %d   도움 %d   건너뛴 놀이 %d" % [item.title, item.age, item.direct, item.helped, item.skipped])
 			text = "\n".join(lines)
 		var recent := label(text, 23, Rect2(46, 196, 748, 120))
 		recent.vertical_alignment = VERTICAL_ALIGNMENT_TOP

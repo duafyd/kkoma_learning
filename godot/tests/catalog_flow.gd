@@ -141,6 +141,11 @@ func solve(p) -> void:
 			check(not p.finished, p.kind + " wrong choice accepted")
 			tap(find_choice(p, lesson.target))
 	check(p.finished and p.get_node("Replay").visible, p.kind + " did not complete")
+	if p.sound_on and lesson.task in ["fill", "trace"]:
+		var voice: AudioStreamPlayer = p.get_node("Voice")
+		var key := "done_fill" if lesson.task == "fill" else "done_trace"
+		check(p.get_node("Order").text == p.CELEBRATIONS[key] and voice.stream.resource_path.ends_with(key + ".wav"), p.kind + " completion line and audio mismatch")
+
 
 func find_choice(p, value: Variant) -> Button:
 	for b in p.choices:

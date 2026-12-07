@@ -20,7 +20,7 @@ func start_activity() -> void:
 	backdrop.region = Rect2(0, 25, 830, 902)
 	$Orchard.texture = backdrop
 	if kind == "hub":
-		setup_board("우리 뭐 하고 놀까?", "모모의 놀이마당", "")
+		setup_board("안녕! 오늘은 뭐 하고 놀까?", "모모의 놀이마당", "")
 		$Speaker.text = "모모"
 		if not choosing_profile:
 			greet()
@@ -52,7 +52,7 @@ func start_activity() -> void:
 		$Prompt.hide()
 		$PromptCard.hide()
 	elif kind == "subject_end":
-		setup_board("오늘 놀이를 다 했네!", TITLES[subject], "")
+		setup_board("오늘도 재밌었어! 또 놀자.", TITLES[subject], "")
 		$Speaker.text = "모모"
 		$Momo.texture = CHEER
 		var left := 815 - prizes.size() * 95
@@ -69,9 +69,9 @@ func start_activity() -> void:
 		$PromptCard.hide()
 	else:
 		lesson = CONTENT.data[kind]
-		var prompts := {"listen_picture":"모모가 말한 그림을 찾아봐.", "label":"그림에 맞는 이름을 골라 봐.", "write":"큰 점에서 시작해 봐.", "quantity":"개수를 세고 숫자를 골라 봐.", "set":"숫자에 맞는 카드를 찾아봐."}
+		var prompts := {"listen_picture":"내가 말한 그림을 톡!", "label":"이름표를 하나 골라 볼까?", "write":"큰 점부터 손가락으로 쓱!", "quantity":"하나씩 세고 숫자를 톡!", "set":"숫자만큼 있는 그림을 톡!"}
 		setup_board(lesson.order, TITLES[subject], prompts[lesson.task])
-		$Replay.text = "다음 놀이   →"
+		$Replay.text = "다음으로   →"
 		if lesson.task == "write":
 			build_writing()
 		else:
@@ -132,7 +132,7 @@ func build_writing() -> void:
 	trace.paper = $Listen.get_theme_stylebox("normal")
 	put(trace, Rect2(659, 292, 532, 349))
 	trace.completed.connect(writing_done)
-	help_button = card("함께 쓰기", Rect2(438, 565, 210, 72), trace.help_section)
+	help_button = card("같이 쓰자", Rect2(438, 565, 210, 72), trace.help_section)
 	help_button.add_theme_font_size_override("font_size", 26)
 
 func writing_done(assisted: bool) -> void:
@@ -176,7 +176,7 @@ func reveal_hint() -> void:
 	match lesson.task:
 		"listen_picture":
 			set_picture(focus_item, lesson.sample)
-			$Prompt.text = "그림과 같은 것을 찾아봐."
+			$Prompt.text = "위랑 똑같은 그림을 찾아보자."
 		"label", "quantity", "set":
 			for button in choices:
 				if button.get_meta("key") == lesson.target:

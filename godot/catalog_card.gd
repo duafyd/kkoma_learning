@@ -3,14 +3,20 @@ extends "res://subject_card.gd"
 const CATALOG := preload("res://activity_catalog.json")
 const BAKERY := preload("res://art/bakery.webp")
 const PROMPTS := {
-	"match":"같은 그림을 골라 봐.", "listen":"모모가 말한 그림을 골라 봐.",
-	"label":"알맞은 이름표를 골라 봐.", "bundles":"주문표와 같은 묶음을 찾아봐.",
-	"listen_bundles":"모모가 말한 묶음을 골라 봐.", "observe":"어느 그림과 어울릴까?",
-	"fill":"물건을 톡 누르거나 옮겨 봐.", "dots":"물건 아래에 점을 찍어 봐.",
-	"trace":"큰 점에서 시작해서 그려 봐.", "pattern":"빈칸에 들어갈 것을 골라 봐.",
-	"match_row":"견본과 같은 순서를 찾아봐.", "repair":"견본과 다른 칸을 톡 눌러 봐.",
-	"layout":"물건을 고르고 자리를 톡 눌러 봐.", "how_many":"하나씩 세고 숫자를 눌러 봐.",
-	"quantity_choice":"개수가 같은 것을 골라 봐."
+	"match":"똑같은 그림을 톡!", "listen":"내가 말한 그림을 톡!",
+	"label":"이름표 하나를 톡!", "bundles":"주문표만큼 들어 있는 걸 톡!",
+	"listen_bundles":"내가 말한 만큼 있는 걸 톡!", "observe":"어떤 그림일까? 톡 눌러 봐.",
+	"fill":"톡 눌러 담거나 옮겨 봐!", "dots":"아래에 점을 하나씩 콕!",
+	"trace":"큰 점부터 손가락으로 쓱!", "pattern":"빈칸에 올 그림을 톡!",
+	"match_row":"위랑 똑같은 줄을 톡!", "repair":"위랑 다른 그림을 톡!",
+	"layout":"그림을 톡, 빈자리도 톡!", "how_many":"하나씩 세고 숫자를 톡!",
+	"quantity_choice":"개수가 맞는 그림을 톡!"
+}
+const CELEBRATIONS := {
+	"done": "우와, 해냈다!",
+	"done_fill": "딱 맞게 담았네. 고마워!",
+	"done_trace": "쓱쓱, 잘 그렸어!",
+	"done_find": "찾았다! 잘 봤어."
 }
 const PawHint := preload("res://paw_hint.gd")
 var cue_node: Control
@@ -40,7 +46,7 @@ func start_activity() -> void:
 		$Orchard.texture = BAKERY
 	var title: String = TITLES.get(subject, "빵집" if venue == "bakery" else "과일 가게")
 	if kind == "catalog_end":
-		setup_board("오늘 놀이를 다 했네!", title, "")
+		setup_board("오늘도 재밌었어! 또 놀자.", title, "")
 		$Momo.texture = CHEER
 		var offset := 818.0 - 72.0 * prizes.size()
 		for i in prizes.size():
@@ -63,7 +69,7 @@ func start_activity() -> void:
 	quantity_task = lesson.task == "fill"
 	setup_board(lesson.order, title, PROMPTS[lesson.task])
 	if subject in ["hangul", "english", "numbers"]:
-		$Replay.text = "다음 놀이  →"
+		$Replay.text = "다음으로  →"
 	$Order.add_theme_font_size_override("font_size", 30)
 	$Order.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	match lesson.task:
@@ -280,7 +286,7 @@ func build_catalog_trace() -> void:
 	trace.paper = $Listen.get_theme_stylebox("normal")
 	put(trace, Rect2(659, 292, 532, 349))
 	trace.completed.connect(writing_done)
-	help_button = card("함께 쓰기", Rect2(438, 565, 210, 72), trace.help_section)
+	help_button = card("같이 쓰자", Rect2(438, 565, 210, 72), trace.help_section)
 	help_button.add_theme_font_size_override("font_size", 26)
 
 func build_dots() -> void:
@@ -378,7 +384,7 @@ func take_out() -> void:
 
 func update_fill_prompt() -> void:
 	if item_total == int(lesson.target):
-		$Prompt.text = "‘다 담았어’를 톡 눌러 봐."
+		$Prompt.text = "다 담았어! 아래를 톡 눌러 봐."
 	elif item_total > int(lesson.target):
 		$Prompt.text = "%s를 눌러서 하나씩 빼 봐." % lesson.vessel if lesson.vessel == "봉투" else "바구니를 눌러서 하나씩 빼 봐."
 	else:
@@ -388,8 +394,8 @@ func submit_fill() -> void:
 	if item_total == int(lesson.target):
 		complete()
 	else:
-		$Prompt.text = "조금 더 담아 볼까?" if item_total < int(lesson.target) else "눌러서 한 개씩 빼 봐."
-		try_again()
+		$Prompt.text = "하나씩 더 담아 볼까?" if item_total < int(lesson.target) else "하나씩 빼 볼까?"
+		try_again("fill_more" if item_total < int(lesson.target) else "fill_less")
 
 func build_layout() -> void:
 	var vertical: bool = lesson.vertical
@@ -438,7 +444,7 @@ func find_wrong(i: int) -> void:
 	focus_item.text = "?"
 	for b in choices:
 		b.show()
-	$Prompt.text = "제자리에 올 그림을 골라 봐."
+	$Prompt.text = "여기에 들어갈 그림을 톡!"
 
 func show_help(record_help := true) -> void:
 	if finished:
@@ -447,7 +453,7 @@ func show_help(record_help := true) -> void:
 	if lesson.task in ["listen", "listen_bundles"]:
 		if focus_item.get_child_count() == 0 and focus_item.icon == null:
 			draw_option(focus_item, lesson.target)
-		$Prompt.text = "그림과 같은 것을 찾아봐."
+		$Prompt.text = "위랑 똑같은 그림을 찾아보자."
 	elif lesson.task == "trace":
 		trace.replay_guide()
 	elif quantity_task:
@@ -470,17 +476,17 @@ func show_help(record_help := true) -> void:
 	elif task_board:
 		pulse(task_board)
 
-func try_again() -> void:
+func try_again(voice_key := "hint") -> void:
 	greet()
 	show_help()
 	model_gesture()
-	play_line("hint")
+	play_line(voice_key)
 
 func repeat_line() -> void:
 	if kind == "catalog_end":
-		play_line("done")
+		play_line("finish")
 	elif finished:
-		play_line("done")
+		play_line(celebration_key())
 	else:
 		if not sound_on:
 			demonstrate()
@@ -498,6 +504,13 @@ func demonstrate() -> void:
 	elif task_board:
 		pulse(task_board)
 
+func celebration_key() -> String:
+	match lesson.task:
+		"fill": return "done_fill"
+		"trace": return "done_trace"
+		"match", "listen", "listen_bundles", "label", "observe": return "done_find"
+		_: return "done"
+
 func complete() -> void:
 	if finished:
 		return
@@ -505,12 +518,13 @@ func complete() -> void:
 	clear_gesture()
 	if quiet_timer:
 		quiet_timer.stop()
-	$Order.text = "잘했어! 함께 마쳤네."
+	var voice_key := celebration_key()
+	$Order.text = CELEBRATIONS[voice_key]
 	$Momo.texture = CHEER
 	greet()
 	award_sticker()
 	play_cue($Done, JINGLE)
-	play_line("done")
+	play_line(voice_key)
 	$Prompt.hide()
 	$PromptCard.hide()
 	$Replay.show()

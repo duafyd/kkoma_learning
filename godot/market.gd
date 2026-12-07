@@ -10,14 +10,14 @@ const JINGLE := preload("res://sound/finish.wav")
 const DOORBELL := preload("res://sound/door.wav")
 const WAVE := preload("res://art/fox.webp")
 const CHEER := preload("res://art/cheer.webp")
-const ORDER := "사과 두 개를 담아 줘!"
+const ORDER := "사과 두 개를 바구니에 담아 줄래?"
 const WORDS := ["하나!", "둘!"]
 const VOICES := {
 	ORDER: preload("res://sound/voice_order.wav"),
 	"하나!": preload("res://sound/voice_one.wav"),
 	"둘!": preload("res://sound/voice_two.wav"),
-	"사과 하나 더 담아 볼까?": preload("res://sound/voice_hint.wav"),
-	"사과 두 개, 고마워!": preload("res://sound/voice_thanks.wav")
+	"사과 하나만 더 넣어 줄래?": preload("res://sound/voice_hint.wav"),
+	"사과 두 개네! 고마워.": preload("res://sound/voice_thanks.wav")
 }
 var voice_queue: Array[AudioStream] = []
 const TARGETS := [Vector2(479, 485), Vector2(571, 484)]
@@ -88,7 +88,7 @@ func begin() -> void:
 	$Prompt.show()
 	$Order.text = ORDER
 	$Count.text = "바구니  0 / 2"
-	$Prompt.text = "톡 누르거나 바구니에 놓아 봐!"
+	$Prompt.text = "사과를 톡 눌러 담아 봐!"
 	play_cue($Chime, DOORBELL)
 	repeat_line()
 
@@ -136,13 +136,13 @@ func deliver() -> void:
 		say(WORDS[slot], slot == 0)
 		bounce(12.0)
 		if slot == 0:
-			$Prompt.text = "하나 더 담아 볼까?"
+			$Prompt.text = "하나만 더 넣어 볼까?"
 	delivering = false
 	if landed.size() == TARGETS.size():
 		finished = true
 		await get_tree().create_timer(0.65, false).timeout
 		$Momo.texture = CHEER
-		$Order.text = "사과 두 개, 고마워!"
+		$Order.text = "사과 두 개네! 고마워."
 		play_cue($Done, JINGLE)
 		say($Order.text, false)
 		bounce(34.0)
@@ -166,9 +166,9 @@ func repeat_line() -> void:
 	show_demo()
 	var line := ORDER
 	if finished:
-		line = "사과 두 개, 고마워!"
+		line = "사과 두 개네! 고마워."
 	elif landed.size() == 1:
-		line = "사과 하나 더 담아 볼까?"
+		line = "사과 하나만 더 넣어 줄래?"
 	say(line, true)
 
 func say(line: String, interrupt: bool) -> void:

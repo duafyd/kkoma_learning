@@ -1,7 +1,7 @@
 {
   "F2-K1": {
     "task": "match",
-    "order": "같은 그림을 찾아볼까?",
+    "order": "이 그림이랑 똑같은 걸 찾아볼까?",
     "target": "apple",
     "choices": [
       "apple",
@@ -12,7 +12,7 @@
   },
   "F2-K2": {
     "task": "trace",
-    "order": "이름표에 길을 그어 볼까?",
+    "order": "손가락으로 길을 쓱 그어 볼까?",
     "target": "—",
     "item": "apple",
     "count": 0,
@@ -41,7 +41,7 @@
   },
   "F2-M1": {
     "task": "fill",
-    "order": "배 하나만 담아 줘.",
+    "order": "배 하나만 바구니에 넣어 줄래?",
     "target": 1,
     "item": "pear",
     "start": 0,
@@ -51,7 +51,7 @@
   },
   "F2-M2": {
     "task": "dots",
-    "order": "사과 한 개에 점을 찍어 봐.",
+    "order": "사과 아래에 점을 콕 찍어 볼까?",
     "target": 1,
     "item": "apple",
     "start": 0,
@@ -59,7 +59,7 @@
   },
   "F2-O1": {
     "task": "match",
-    "order": "같은 모양을 찾아 줘.",
+    "order": "어? 똑같이 생긴 게 어디 있지?",
     "target": "pear",
     "choices": [
       "pear",
@@ -70,7 +70,7 @@
   },
   "F2-O2": {
     "task": "match",
-    "order": "견본과 같은 물건이 있는 상자를 골라 봐.",
+    "order": "위에 있는 그림이랑 같은 걸 찾아볼까?",
     "target": "apple",
     "choices": [
       "apple",
@@ -81,7 +81,7 @@
   },
   "F2-P1": {
     "task": "pattern",
-    "order": "빈칸에 어떤 것이 올까?",
+    "order": "다음엔 뭐가 올까?",
     "target": "pear",
     "row": [
       "pear",
@@ -95,7 +95,7 @@
   },
   "F2-P2": {
     "task": "match_row",
-    "order": "견본과 같은 줄을 골라 줘.",
+    "order": "위에 있는 줄이랑 똑같은 줄을 찾아볼까?",
     "target": [
       "apple",
       "apple"
@@ -118,7 +118,7 @@
   },
   "F3-K1": {
     "task": "listen",
-    "order": "배를 줄래?",
+    "order": "모모한테 배 하나 줄래?",
     "target": "pear",
     "choices": [
       "pear",
@@ -129,7 +129,7 @@
   },
   "F3-K2": {
     "task": "trace",
-    "order": "이름표에 선을 그어 줄래?",
+    "order": "이름표에 옆으로 쓱 그어 볼까?",
     "target": "ㅡ",
     "item": "apple",
     "count": 0,
@@ -158,7 +158,7 @@
   },
   "F3-M1": {
     "task": "fill",
-    "order": "사과 세 개를 담아 줘.",
+    "order": "사과 세 개를 바구니에 담아 줄래?",
     "target": 3,
     "item": "apple",
     "start": 0,
@@ -168,7 +168,7 @@
   },
   "F3-M2": {
     "task": "trace",
-    "order": "배 한 개야. 숫자를 써 줘.",
+    "order": "배가 하나 있네. 숫자 1을 써 볼까?",
     "target": "1",
     "item": "pear",
     "count": 1,
@@ -176,7 +176,7 @@
   },
   "F3-O1": {
     "task": "observe",
-    "order": "이 조각의 과일은 뭘까?",
+    "order": "이건 어떤 과일을 자른 걸까?",
     "target": "orange",
     "choices": [
       "orange",
@@ -187,7 +187,7 @@
   },
   "F3-O2": {
     "task": "layout",
-    "order": "견본처럼 자리를 채워 줘.",
+    "order": "위에 있는 그림을 보고 똑같이 놓아 볼까?",
     "target": [
       "banana",
       "apple"
@@ -205,7 +205,7 @@
   },
   "F3-P1": {
     "task": "pattern",
-    "order": "빈칸에 어떤 것이 올까?",
+    "order": "다음엔 뭐가 올까?",
     "target": "pear",
     "row": [
       "apple",
@@ -220,7 +220,7 @@
   },
   "F3-P2": {
     "task": "match_row",
-    "order": "견본과 같은 줄을 골라 줘.",
+    "order": "위에 있는 줄이랑 똑같은 줄을 찾아볼까?",
     "target": [
       "pear",
       "apple"
@@ -243,7 +243,7 @@
   },
   "F4-K1": {
     "task": "label",
-    "order": "배 이름표를 달아 줄래?",
+    "order": "배에 이름표를 붙여 볼까?",
     "target": "배",
     "choices": [
       "배",
@@ -254,7 +254,7 @@
   },
   "F4-K2": {
     "task": "trace",
-    "order": "감은 기역으로 시작해. 기역을 써 볼까?",
+    "order": "감은 기역으로 시작해. 기역을 같이 써 볼까?",
     "target": "ㄱ",
     "item": "persimmon",
     "count": 0,
@@ -283,7 +283,7 @@
   },
   "F4-M1": {
     "task": "fill",
-    "order": "사과 두 개를 담아 줘!",
+    "order": "사과 두 개를 바구니에 담아 줄래?",
     "target": 2,
     "item": "apple",
     "start": 0,
@@ -293,7 +293,7 @@
   },
   "F4-M2": {
     "task": "trace",
-    "order": "사과 두 개야. 숫자를 써 줘.",
+    "order": "사과가 두 개네. 숫자 2를 써 볼까?",
     "target": "2",
     "item": "apple",
     "count": 2,
@@ -301,7 +301,7 @@
   },
   "F4-O1": {
     "task": "observe",
-    "order": "이 조각의 과일은 뭘까?",
+    "order": "이건 어떤 과일을 자른 걸까?",
     "target": "orange",
     "choices": [
       "orange",
@@ -312,7 +312,7 @@
   },
   "F4-O2": {
     "task": "layout",
-    "order": "견본처럼 자리를 채워 줘.",
+    "order": "위에 있는 그림을 보고 똑같이 놓아 볼까?",
     "target": [
       "pear",
       "apple"
@@ -330,7 +330,7 @@
   },
   "F4-P1": {
     "task": "pattern",
-    "order": "빈칸에 어떤 것이 올까?",
+    "order": "다음엔 뭐가 올까?",
     "target": "pear",
     "row": [
       "apple",
@@ -347,7 +347,7 @@
   },
   "F4-P2": {
     "task": "match_row",
-    "order": "견본과 같은 줄을 골라 줘.",
+    "order": "위에 있는 줄이랑 똑같은 줄을 찾아볼까?",
     "target": [
       "pear",
       "pear",
@@ -386,7 +386,7 @@
   },
   "F5-K1": {
     "task": "bundles",
-    "order": "배이 몇 개 필요한지 주문표를 보고 골라 봐.",
+    "order": "배가 몇 개 필요할까? 주문표를 같이 볼까?",
     "target": [
       "pear",
       2
@@ -410,7 +410,7 @@
   },
   "F5-K2": {
     "task": "trace",
-    "order": "배 상자에 배를 써 줄래?",
+    "order": "배 상자에 배라고 써 볼까?",
     "target": "배",
     "item": "pear",
     "count": 0,
@@ -452,7 +452,7 @@
   },
   "F5-M1": {
     "task": "fill",
-    "order": "배가 네 개가 되게 채워 줄래?",
+    "order": "바구니에 배가 네 개가 되려면 몇 개 더 넣을까?",
     "target": 4,
     "item": "pear",
     "start": 2,
@@ -462,7 +462,7 @@
   },
   "F5-M2": {
     "task": "trace",
-    "order": "배 다섯 개야. 숫자를 써 줘.",
+    "order": "배가 다섯 개네. 숫자 5를 써 볼까?",
     "target": "5",
     "item": "pear",
     "count": 5,
@@ -470,7 +470,7 @@
   },
   "F5-O1": {
     "task": "observe",
-    "order": "이 조각의 과일은 뭘까?",
+    "order": "이건 어떤 과일을 자른 걸까?",
     "target": "apple",
     "choices": [
       "apple",
@@ -482,7 +482,7 @@
   },
   "F5-O2": {
     "task": "layout",
-    "order": "견본처럼 자리를 채워 줘.",
+    "order": "위에 있는 그림을 보고 똑같이 놓아 볼까?",
     "target": [
       "pear",
       "banana",
@@ -503,7 +503,7 @@
   },
   "F5-P1": {
     "task": "pattern",
-    "order": "빈칸에 어떤 것이 올까?",
+    "order": "다음엔 뭐가 올까?",
     "target": "pear",
     "row": [
       "apple",
@@ -520,7 +520,7 @@
   },
   "F5-P2": {
     "task": "repair",
-    "order": "바뀐 칸을 찾고 제자리에 놓아 줘.",
+    "order": "어? 과일 하나가 바뀌었어. 어디일까?",
     "target": "apple",
     "row": [
       "pear",
@@ -541,7 +541,7 @@
   },
   "B2-K1": {
     "task": "match",
-    "order": "같은 그림을 찾아볼까?",
+    "order": "이 그림이랑 똑같은 걸 찾아볼까?",
     "target": "toast",
     "choices": [
       "toast",
@@ -552,7 +552,7 @@
   },
   "B2-K2": {
     "task": "trace",
-    "order": "이름표에 길을 그어 볼까?",
+    "order": "손가락으로 길을 쓱 그어 볼까?",
     "target": "—",
     "item": "toast",
     "count": 0,
@@ -581,7 +581,7 @@
   },
   "B2-M1": {
     "task": "fill",
-    "order": "빵 하나 담아 줘.",
+    "order": "빵 하나만 봉투에 넣어 줄래?",
     "target": 1,
     "item": "toast",
     "start": 0,
@@ -591,7 +591,7 @@
   },
   "B2-M2": {
     "task": "dots",
-    "order": "쿠키 두 개에 점을 찍어 봐.",
+    "order": "쿠키 아래에 점을 하나씩 콕 찍어 볼까?",
     "target": 2,
     "item": "cookie",
     "start": 0,
@@ -599,7 +599,7 @@
   },
   "B2-O1": {
     "task": "match",
-    "order": "같은 모양을 찾아 줘.",
+    "order": "어? 똑같이 생긴 게 어디 있지?",
     "target": "donut",
     "choices": [
       "donut",
@@ -610,7 +610,7 @@
   },
   "B2-O2": {
     "task": "match",
-    "order": "견본과 같은 물건이 있는 상자를 골라 봐.",
+    "order": "위에 있는 그림이랑 같은 걸 찾아볼까?",
     "target": "toast",
     "choices": [
       "toast",
@@ -621,7 +621,7 @@
   },
   "B2-P1": {
     "task": "pattern",
-    "order": "빈칸에 어떤 것이 올까?",
+    "order": "다음엔 뭐가 올까?",
     "target": "round_cookie",
     "row": [
       "round_cookie",
@@ -635,7 +635,7 @@
   },
   "B2-P2": {
     "task": "match_row",
-    "order": "견본과 같은 줄을 골라 줘.",
+    "order": "위에 있는 줄이랑 똑같은 줄을 찾아볼까?",
     "target": [
       "star_cookie",
       "star_cookie"
@@ -658,7 +658,7 @@
   },
   "B3-K1": {
     "task": "listen",
-    "order": "도넛을 접시에 올려 줄래?",
+    "order": "모모한테 도넛 하나 줄래?",
     "target": "donut",
     "choices": [
       "donut",
@@ -669,7 +669,7 @@
   },
   "B3-K2": {
     "task": "trace",
-    "order": "이름표에 선을 그어 줄래?",
+    "order": "이름표에 옆으로 쓱 그어 볼까?",
     "target": "ㅣ",
     "item": "toast",
     "count": 0,
@@ -698,7 +698,7 @@
   },
   "B3-M1": {
     "task": "fill",
-    "order": "세 개가 필요해. 하나 더 담아 줘.",
+    "order": "쿠키가 두 개 있네. 하나만 더 넣어 줄래?",
     "target": 3,
     "item": "cookie",
     "start": 2,
@@ -708,7 +708,7 @@
   },
   "B3-M2": {
     "task": "trace",
-    "order": "식빵 한 개야. 숫자를 써 줘.",
+    "order": "식빵이 하나 있네. 숫자 1을 써 볼까?",
     "target": "1",
     "item": "toast",
     "count": 1,
@@ -716,7 +716,7 @@
   },
   "B3-O1": {
     "task": "observe",
-    "order": "어떤 빵이 이 모양과 맞을까?",
+    "order": "이 모양은 어떤 빵일까?",
     "target": "baguette",
     "choices": [
       "baguette",
@@ -727,7 +727,7 @@
   },
   "B3-O2": {
     "task": "layout",
-    "order": "견본처럼 자리를 채워 줘.",
+    "order": "위에 있는 그림을 보고 똑같이 놓아 볼까?",
     "target": [
       "cookie"
     ],
@@ -743,7 +743,7 @@
   },
   "B3-P1": {
     "task": "pattern",
-    "order": "빈칸에 어떤 것이 올까?",
+    "order": "다음엔 뭐가 올까?",
     "target": "round_cookie",
     "row": [
       "star_cookie",
@@ -758,7 +758,7 @@
   },
   "B3-P2": {
     "task": "match_row",
-    "order": "견본과 같은 줄을 골라 줘.",
+    "order": "위에 있는 줄이랑 똑같은 줄을 찾아볼까?",
     "target": [
       "round_cookie",
       "star_cookie"
@@ -781,7 +781,7 @@
   },
   "B4-K1": {
     "task": "label",
-    "order": "식빵에 이름표를 붙여 줄래?",
+    "order": "식빵에 어떤 이름표를 붙이면 될까?",
     "target": "식빵",
     "choices": [
       "식빵",
@@ -792,7 +792,7 @@
   },
   "B4-K2": {
     "task": "trace",
-    "order": "네모 쿠키에 미음을 써 볼까?",
+    "order": "네모 쿠키처럼 생긴 미음을 써 볼까?",
     "target": "ㅁ",
     "item": "square_cookie",
     "count": 0,
@@ -821,7 +821,7 @@
   },
   "B4-M1": {
     "task": "fill",
-    "order": "빵 네 개를 포장해 줘.",
+    "order": "빵 네 개를 봉투에 담아 줄래?",
     "target": 4,
     "item": "toast",
     "start": 1,
@@ -831,7 +831,7 @@
   },
   "B4-M2": {
     "task": "trace",
-    "order": "쿠키 세 개야. 숫자를 써 줘.",
+    "order": "쿠키가 세 개네. 숫자 3을 써 볼까?",
     "target": "3",
     "item": "cookie",
     "count": 3,
@@ -839,7 +839,7 @@
   },
   "B4-O1": {
     "task": "observe",
-    "order": "어떤 빵이 이 모양과 맞을까?",
+    "order": "이 모양은 어떤 빵일까?",
     "target": "donut",
     "choices": [
       "donut",
@@ -850,7 +850,7 @@
   },
   "B4-O2": {
     "task": "layout",
-    "order": "견본처럼 자리를 채워 줘.",
+    "order": "위에 있는 그림을 보고 똑같이 놓아 볼까?",
     "target": [
       "baguette",
       "donut"
@@ -868,7 +868,7 @@
   },
   "B4-P1": {
     "task": "pattern",
-    "order": "빈칸에 어떤 것이 올까?",
+    "order": "다음엔 뭐가 올까?",
     "target": "star_cookie",
     "row": [
       "star_cookie",
@@ -884,7 +884,7 @@
   },
   "B4-P2": {
     "task": "repair",
-    "order": "바뀐 칸을 찾고 제자리에 놓아 줘.",
+    "order": "어? 쿠키 하나가 바뀌었어. 어디일까?",
     "target": "star_cookie",
     "row": [
       "star_cookie",
@@ -903,11 +903,11 @@
       "star_cookie",
       "round_cookie"
     ],
-    "voice": "F5-P2"
+    "voice": "B4-P2"
   },
   "B5-K1": {
     "task": "bundles",
-    "order": "쿠키가 몇 개 필요한지 주문표를 보고 골라 봐.",
+    "order": "쿠키가 몇 개 필요할까? 주문표를 같이 볼까?",
     "target": [
       "cookie",
       3
@@ -931,7 +931,7 @@
   },
   "B5-K2": {
     "task": "trace",
-    "order": "빵집 간판에 빵을 써 줘.",
+    "order": "빵집 간판에 빵이라고 써 볼까?",
     "target": "빵",
     "item": "toast",
     "count": 0,
@@ -973,7 +973,7 @@
   },
   "B5-M1": {
     "task": "fill",
-    "order": "다섯 개 중 두 개를 작은 봉투에 넣어 줘.",
+    "order": "쿠키 두 개만 골라 봉투에 넣어 줄래?",
     "target": 2,
     "item": "cookie",
     "start": 0,
@@ -983,7 +983,7 @@
   },
   "B5-M2": {
     "task": "trace",
-    "order": "도넛 네 개야. 숫자를 써 줘.",
+    "order": "도넛이 네 개네. 숫자 4를 써 볼까?",
     "target": "4",
     "item": "donut",
     "count": 4,
@@ -991,7 +991,7 @@
   },
   "B5-O1": {
     "task": "observe",
-    "order": "어떤 빵이 이 모양과 맞을까?",
+    "order": "이 모양은 어떤 빵일까?",
     "target": "baguette",
     "choices": [
       "baguette",
@@ -1003,7 +1003,7 @@
   },
   "B5-O2": {
     "task": "layout",
-    "order": "견본처럼 자리를 채워 줘.",
+    "order": "위에 있는 그림을 보고 똑같이 놓아 볼까?",
     "target": [
       "toast",
       "donut",
@@ -1024,7 +1024,7 @@
   },
   "B5-P1": {
     "task": "pattern",
-    "order": "빈칸에 어떤 것이 올까?",
+    "order": "다음엔 뭐가 올까?",
     "target": "round_cookie",
     "row": [
       "star_cookie",
@@ -1041,7 +1041,7 @@
   },
   "B5-P2": {
     "task": "repair",
-    "order": "바뀐 칸을 찾고 제자리에 놓아 줘.",
+    "order": "어? 쿠키 하나가 바뀌었어. 어디일까?",
     "target": "star_cookie",
     "row": [
       "round_cookie",
@@ -1058,11 +1058,11 @@
       "star_cookie",
       "moon_cookie"
     ],
-    "voice": "F5-P2"
+    "voice": "B4-P2"
   },
   "W2-K1": {
     "task": "trace",
-    "order": "가로 길 모양을 따라 그려 볼까?",
+    "order": "점에서 시작해서 옆으로 쓱 그어 볼까?",
     "target": "—",
     "item": "",
     "count": 0,
@@ -1071,7 +1071,7 @@
   },
   "W2-K2": {
     "task": "trace",
-    "order": "세로 길 모양을 따라 그려 볼까?",
+    "order": "점에서 시작해서 아래로 쭉 내려가 볼까?",
     "target": "│",
     "item": "",
     "count": 0,
@@ -1080,7 +1080,7 @@
   },
   "W2-K3": {
     "task": "trace",
-    "order": "둥근 길 모양을 따라 그려 볼까?",
+    "order": "손가락으로 동그랗게 돌아 볼까?",
     "target": "◯",
     "item": "",
     "count": 0,
@@ -1089,7 +1089,7 @@
   },
   "W2-E1": {
     "task": "trace",
-    "order": "가로 길 모양을 따라 그려 볼까?",
+    "order": "점에서 시작해서 옆으로 쓱 그어 볼까?",
     "target": "—",
     "item": "",
     "count": 0,
@@ -1098,7 +1098,7 @@
   },
   "W2-E2": {
     "task": "trace",
-    "order": "세로 길 모양을 따라 그려 볼까?",
+    "order": "점에서 시작해서 아래로 쭉 내려가 볼까?",
     "target": "│",
     "item": "",
     "count": 0,
@@ -1107,7 +1107,7 @@
   },
   "W2-E3": {
     "task": "trace",
-    "order": "둥근 길 모양을 따라 그려 볼까?",
+    "order": "손가락으로 동그랗게 돌아 볼까?",
     "target": "◯",
     "item": "",
     "count": 0,
@@ -1116,7 +1116,7 @@
   },
   "W2-M1": {
     "task": "trace",
-    "order": "가로 길 모양을 따라 그려 볼까?",
+    "order": "점에서 시작해서 옆으로 쓱 그어 볼까?",
     "target": "—",
     "item": "",
     "count": 0,
@@ -1125,7 +1125,7 @@
   },
   "W2-M2": {
     "task": "trace",
-    "order": "세로 길 모양을 따라 그려 볼까?",
+    "order": "점에서 시작해서 아래로 쭉 내려가 볼까?",
     "target": "│",
     "item": "",
     "count": 0,
@@ -1134,7 +1134,7 @@
   },
   "W2-M3": {
     "task": "trace",
-    "order": "둥근 길 모양을 따라 그려 볼까?",
+    "order": "손가락으로 동그랗게 돌아 볼까?",
     "target": "◯",
     "item": "",
     "count": 0,
@@ -1143,7 +1143,7 @@
   },
   "W3-K1": {
     "task": "trace",
-    "order": "으의 가로선 모양을 따라 그려 볼까?",
+    "order": "으의 아래에 있는 긴 선을 쓱 그어 볼까?",
     "target": "ㅡ",
     "item": "",
     "count": 0,
@@ -1152,7 +1152,7 @@
   },
   "W3-K2": {
     "task": "trace",
-    "order": "이의 세로선 모양을 따라 그려 볼까?",
+    "order": "이의 긴 선을 위에서 아래로 그어 볼까?",
     "target": "ㅣ",
     "item": "",
     "count": 0,
@@ -1161,7 +1161,7 @@
   },
   "W3-K3": {
     "task": "trace",
-    "order": "굽은 길 모양을 따라 그려 볼까?",
+    "order": "구부러진 길을 따라가 볼까?",
     "target": "⌒",
     "item": "",
     "count": 0,
@@ -1170,7 +1170,7 @@
   },
   "W3-E1": {
     "task": "trace",
-    "order": "세로 길 모양을 따라 그려 볼까?",
+    "order": "점에서 시작해서 아래로 쭉 내려가 볼까?",
     "target": "│",
     "item": "",
     "count": 0,
@@ -1179,7 +1179,7 @@
   },
   "W3-E2": {
     "task": "trace",
-    "order": "굽은 길 모양을 따라 그려 볼까?",
+    "order": "구부러진 길을 따라가 볼까?",
     "target": "⌒",
     "item": "",
     "count": 0,
@@ -1188,7 +1188,7 @@
   },
   "W3-E3": {
     "task": "trace",
-    "order": "둥근 길 모양을 따라 그려 볼까?",
+    "order": "손가락으로 동그랗게 돌아 볼까?",
     "target": "◯",
     "item": "",
     "count": 0,
@@ -1197,7 +1197,7 @@
   },
   "W3-M1": {
     "task": "trace",
-    "order": "1 모양을 따라 그려 볼까?",
+    "order": "숫자 1을 같이 써 볼까?",
     "target": "1",
     "item": "",
     "count": 0,
@@ -1206,7 +1206,7 @@
   },
   "W3-M2": {
     "task": "trace",
-    "order": "가로 길 모양을 따라 그려 볼까?",
+    "order": "점에서 시작해서 옆으로 쓱 그어 볼까?",
     "target": "—",
     "item": "",
     "count": 0,
@@ -1215,7 +1215,7 @@
   },
   "W3-M3": {
     "task": "trace",
-    "order": "굽은 길 모양을 따라 그려 볼까?",
+    "order": "구부러진 길을 따라가 볼까?",
     "target": "⌒",
     "item": "",
     "count": 0,
@@ -1224,7 +1224,7 @@
   },
   "W4-K1": {
     "task": "trace",
-    "order": "기역 모양을 따라 그려 볼까?",
+    "order": "기역을 손가락으로 써 볼까?",
     "target": "ㄱ",
     "item": "",
     "count": 0,
@@ -1233,7 +1233,7 @@
   },
   "W4-K2": {
     "task": "trace",
-    "order": "니은 모양을 따라 그려 볼까?",
+    "order": "니은을 손가락으로 써 볼까?",
     "target": "ㄴ",
     "item": "",
     "count": 0,
@@ -1242,7 +1242,7 @@
   },
   "W4-K3": {
     "task": "trace",
-    "order": "미음 모양을 따라 그려 볼까?",
+    "order": "네모난 미음을 같이 써 볼까?",
     "target": "ㅁ",
     "item": "",
     "count": 0,
@@ -1278,7 +1278,7 @@
   },
   "W4-M1": {
     "task": "trace",
-    "order": "1 모양을 따라 그려 볼까?",
+    "order": "숫자 1을 같이 써 볼까?",
     "target": "1",
     "item": "",
     "count": 0,
@@ -1287,7 +1287,7 @@
   },
   "W4-M2": {
     "task": "trace",
-    "order": "2 모양을 따라 그려 볼까?",
+    "order": "숫자 2를 같이 써 볼까?",
     "target": "2",
     "item": "",
     "count": 0,
@@ -1296,7 +1296,7 @@
   },
   "W4-M3": {
     "task": "trace",
-    "order": "3 모양을 따라 그려 볼까?",
+    "order": "숫자 3을 같이 써 볼까?",
     "target": "3",
     "item": "",
     "count": 0,
@@ -1305,7 +1305,7 @@
   },
   "W5-K1": {
     "task": "trace",
-    "order": "배 모양을 따라 그려 볼까?",
+    "order": "손가락으로 배라고 써 볼까?",
     "target": "배",
     "item": "",
     "count": 0,
@@ -1314,7 +1314,7 @@
   },
   "W5-K2": {
     "task": "trace",
-    "order": "빵 모양을 따라 그려 볼까?",
+    "order": "손가락으로 빵이라고 써 볼까?",
     "target": "빵",
     "item": "",
     "count": 0,
@@ -1323,7 +1323,7 @@
   },
   "W5-K3": {
     "task": "trace",
-    "order": "우 모양을 따라 그려 볼까?",
+    "order": "손가락으로 우라고 써 볼까?",
     "target": "우",
     "item": "",
     "count": 0,
@@ -1359,7 +1359,7 @@
   },
   "W5-M1": {
     "task": "trace",
-    "order": "3 모양을 따라 그려 볼까?",
+    "order": "숫자 3을 같이 써 볼까?",
     "target": "3",
     "item": "",
     "count": 0,
@@ -1368,7 +1368,7 @@
   },
   "W5-M2": {
     "task": "trace",
-    "order": "4 모양을 따라 그려 볼까?",
+    "order": "숫자 4를 같이 써 볼까?",
     "target": "4",
     "item": "",
     "count": 0,
@@ -1377,7 +1377,7 @@
   },
   "W5-M3": {
     "task": "trace",
-    "order": "5 모양을 따라 그려 볼까?",
+    "order": "숫자 5를 같이 써 볼까?",
     "target": "5",
     "item": "",
     "count": 0,
@@ -1386,7 +1386,7 @@
   },
   "S2-M1": {
     "task": "how_many",
-    "order": "사과가 몇 개인지 같이 세어 볼까?",
+    "order": "사과가 몇 개지? 같이 세어 보자!",
     "target": "1",
     "choices": [
       "1",
@@ -1397,7 +1397,7 @@
   },
   "S2-M2": {
     "task": "quantity_choice",
-    "order": "숫자와 같은 개수가 있는 카드를 찾아봐.",
+    "order": "이 숫자만큼 사과가 있는 그림은 어디 있지?",
     "target": [
       "apple",
       1
@@ -1417,7 +1417,7 @@
   },
   "S3-M1": {
     "task": "how_many",
-    "order": "사과가 몇 개인지 같이 세어 볼까?",
+    "order": "사과가 몇 개지? 같이 세어 보자!",
     "target": "2",
     "choices": [
       "2",
@@ -1428,7 +1428,7 @@
   },
   "S3-M2": {
     "task": "quantity_choice",
-    "order": "숫자와 같은 개수가 있는 카드를 찾아봐.",
+    "order": "이 숫자만큼 사과가 있는 그림은 어디 있지?",
     "target": [
       "apple",
       2
@@ -1448,7 +1448,7 @@
   },
   "S4-M1": {
     "task": "how_many",
-    "order": "사과가 몇 개인지 같이 세어 볼까?",
+    "order": "사과가 몇 개지? 같이 세어 보자!",
     "target": "3",
     "choices": [
       "3",
@@ -1459,7 +1459,7 @@
   },
   "S4-M2": {
     "task": "quantity_choice",
-    "order": "숫자와 같은 개수가 있는 카드를 찾아봐.",
+    "order": "이 숫자만큼 사과가 있는 그림은 어디 있지?",
     "target": [
       "apple",
       3
@@ -1479,7 +1479,7 @@
   },
   "S5-M1": {
     "task": "how_many",
-    "order": "사과가 몇 개인지 같이 세어 볼까?",
+    "order": "사과가 몇 개지? 같이 세어 보자!",
     "target": "5",
     "choices": [
       "5",
@@ -1490,7 +1490,7 @@
   },
   "S5-M2": {
     "task": "quantity_choice",
-    "order": "숫자와 같은 개수가 있는 카드를 찾아봐.",
+    "order": "이 숫자만큼 사과가 있는 그림은 어디 있지?",
     "target": [
       "apple",
       5
