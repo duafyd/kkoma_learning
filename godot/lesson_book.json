@@ -1,0 +1,4681 @@
+{
+  "routes": {
+    "2_hangul": [
+      {
+        "title": "야옹, 고양이",
+        "steps": [
+          {
+            "cue": [
+              "고양이다!",
+              "line_001"
+            ],
+            "props": [
+              "cat@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "고양이를 톡!",
+              "line_002"
+            ],
+            "props": [
+              "cat@center"
+            ],
+            "touch": "center",
+            "result": "cat_up",
+            "motion": "meow"
+          },
+          {
+            "cue": [
+              "야옹!",
+              "line_003"
+            ],
+            "props": [
+              "cat_up@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          }
+        ]
+      },
+      {
+        "title": "살랑살랑 꼬리",
+        "steps": [
+          {
+            "cue": [
+              "고양이 꼬리가 살랑!",
+              "line_004"
+            ],
+            "props": [
+              "cat@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "같이 인사할까?",
+              "line_005"
+            ],
+            "props": [
+              "cat@center"
+            ],
+            "touch": "center",
+            "result": "cat_up",
+            "motion": "wiggle"
+          },
+          {
+            "cue": [
+              "안녕, 고양이!",
+              "line_006"
+            ],
+            "props": [
+              "cat_up@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          }
+        ]
+      },
+      {
+        "title": "이불 속 고양이",
+        "steps": [
+          {
+            "cue": [
+              "이불 밖에 귀가 쏙!",
+              "line_007"
+            ],
+            "props": [
+              "blanket@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "누가 있을까?",
+              "line_008"
+            ],
+            "props": [
+              "blanket@center"
+            ],
+            "touch": "center",
+            "result": "cat_up",
+            "motion": "meow"
+          },
+          {
+            "cue": [
+              "여기 있었네!",
+              "line_009"
+            ],
+            "props": [
+              "cat_up@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          }
+        ]
+      }
+    ],
+    "2_english": [
+      {
+        "title": "바나나 까먹기",
+        "steps": [
+          {
+            "cue": [
+              "어? 바나나다!",
+              "line_010"
+            ],
+            "props": [
+              "banana@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "Banana!",
+              "line_011"
+            ],
+            "props": [
+              "banana@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "같이 까 볼까?",
+              "line_012"
+            ],
+            "props": [
+              "banana_open@center"
+            ],
+            "touch": "center",
+            "result": "banana_peeled",
+            "motion": "peel"
+          },
+          {
+            "cue": [
+              "한 입 줄까?",
+              "line_013"
+            ],
+            "props": [
+              "banana_peeled@center"
+            ],
+            "touch": "center",
+            "motion": "eat",
+            "dest": "momo"
+          },
+          {
+            "cue": [
+              "냠냠, 달다!",
+              "line_014"
+            ],
+            "motion": "show"
+          }
+        ]
+      },
+      {
+        "title": "소풍 바구니",
+        "steps": [
+          {
+            "cue": [
+              "바나나도 가져가자.",
+              "line_015"
+            ],
+            "props": [
+              "basket@left",
+              "banana@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "Banana!",
+              "line_011"
+            ],
+            "props": [
+              "basket@left",
+              "banana@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "바구니에 쏙!",
+              "line_016"
+            ],
+            "props": [
+              "basket@left",
+              "banana@right"
+            ],
+            "touch": "right",
+            "motion": "move",
+            "dest": "left"
+          }
+        ]
+      },
+      {
+        "title": "반쪽 나누기",
+        "steps": [
+          {
+            "cue": [
+              "바나나를 나눠 먹자.",
+              "line_017"
+            ],
+            "props": [
+              "banana_peeled@left",
+              "banana_peeled@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "Banana!",
+              "line_011"
+            ],
+            "props": [
+              "banana_peeled@left",
+              "banana_peeled@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "이건 네 접시에!",
+              "line_018"
+            ],
+            "props": [
+              "plate@left",
+              "banana_peeled@right"
+            ],
+            "touch": "right",
+            "motion": "move",
+            "dest": "left"
+          }
+        ]
+      }
+    ],
+    "2_numbers": [
+      {
+        "title": "귤 하나, 둘",
+        "steps": [
+          {
+            "cue": [
+              "하나!",
+              "line_019"
+            ],
+            "props": [
+              "plate@left",
+              "tangerine@a",
+              "tangerine@right"
+            ],
+            "touch": "a",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "귤을 톡!",
+              "line_020"
+            ],
+            "props": [
+              "plate@left",
+              "tangerine@a",
+              "tangerine@right"
+            ],
+            "touch": "right",
+            "motion": "move",
+            "dest": "b"
+          },
+          {
+            "cue": [
+              "둘!",
+              "line_021"
+            ],
+            "props": [
+              "plate@left",
+              "tangerine@a",
+              "tangerine@b"
+            ],
+            "touch": "b",
+            "motion": "show"
+          }
+        ]
+      },
+      {
+        "title": "두 발에 양말",
+        "steps": [
+          {
+            "cue": [
+              "한 발에 양말 하나.",
+              "line_022"
+            ],
+            "props": [
+              "sock@a",
+              "footprint@b",
+              "sock@right"
+            ],
+            "touch": "a",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "다른 발에도 쏙!",
+              "line_023"
+            ],
+            "props": [
+              "sock@a",
+              "footprint@b",
+              "sock@right"
+            ],
+            "touch": "right",
+            "motion": "move",
+            "dest": "b"
+          },
+          {
+            "cue": [
+              "하나, 둘!",
+              "line_024"
+            ],
+            "props": [
+              "sock@a",
+              "sock@b"
+            ],
+            "touch": "b",
+            "motion": "show"
+          }
+        ]
+      },
+      {
+        "title": "북을 통통",
+        "steps": [
+          {
+            "cue": [
+              "통! 점 하나.",
+              "line_025"
+            ],
+            "props": [
+              "drum@right",
+              "dot@a",
+              "slot@b"
+            ],
+            "touch": "right",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "북을 톡!",
+              "line_026"
+            ],
+            "props": [
+              "drum@right",
+              "dot@a",
+              "slot@b"
+            ],
+            "touch": "right",
+            "motion": "beat",
+            "dest": "b"
+          },
+          {
+            "cue": [
+              "하나, 둘!",
+              "line_024"
+            ],
+            "props": [
+              "drum@right",
+              "dot@a",
+              "dot@b"
+            ],
+            "touch": "right",
+            "motion": "show"
+          }
+        ]
+      }
+    ],
+    "2_shop": [
+      {
+        "title": "모모에게 건네기",
+        "steps": [
+          {
+            "cue": [
+              "사과 왔다!",
+              "line_027"
+            ],
+            "props": [
+              "apple@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "모모한테 줄까?",
+              "line_028"
+            ],
+            "props": [
+              "apple@center"
+            ],
+            "touch": "center",
+            "motion": "move",
+            "dest": "momo"
+          },
+          {
+            "cue": [
+              "고마워!",
+              "line_029"
+            ],
+            "props": [
+              "apple@momo"
+            ],
+            "touch": "momo",
+            "motion": "show"
+          }
+        ]
+      },
+      {
+        "title": "사과 닦기",
+        "steps": [
+          {
+            "cue": [
+              "천으로 사과를 쓱.",
+              "line_030"
+            ],
+            "props": [
+              "cloth@left",
+              "apple_dusty@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "사과도 톡!",
+              "line_031"
+            ],
+            "props": [
+              "cloth@left",
+              "apple_dusty@right"
+            ],
+            "touch": "right",
+            "result": "apple",
+            "motion": "shine"
+          },
+          {
+            "cue": [
+              "반짝!",
+              "line_032"
+            ],
+            "props": [
+              "apple@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          }
+        ]
+      },
+      {
+        "title": "바구니에 쏙",
+        "steps": [
+          {
+            "cue": [
+              "사과랑 빈 바구니야.",
+              "line_033"
+            ],
+            "props": [
+              "basket@left",
+              "apple@right"
+            ],
+            "touch": "left",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "사과를 쏙!",
+              "line_034"
+            ],
+            "props": [
+              "basket@left",
+              "apple@right"
+            ],
+            "touch": "right",
+            "motion": "move",
+            "dest": "left"
+          },
+          {
+            "cue": [
+              "쏙 들어갔다!",
+              "line_035"
+            ],
+            "props": [
+              "basket@left",
+              "apple@overlay"
+            ],
+            "touch": "left",
+            "motion": "show"
+          }
+        ]
+      }
+    ],
+    "2_bakery": [
+      {
+        "title": "반죽 꾹",
+        "steps": [
+          {
+            "cue": [
+              "폭신하네. 꾹!",
+              "line_036"
+            ],
+            "props": [
+              "dough@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "너도 꾹 해 볼래?",
+              "line_037"
+            ],
+            "props": [
+              "dough@center"
+            ],
+            "touch": "center",
+            "result": "dough_flat",
+            "motion": "press"
+          },
+          {
+            "cue": [
+              "빵이 부풀어!",
+              "line_038"
+            ],
+            "props": [
+              "oven@center",
+              "toast@window"
+            ],
+            "touch": "window",
+            "motion": "show"
+          }
+        ]
+      },
+      {
+        "title": "밀가루 톡톡",
+        "steps": [
+          {
+            "cue": [
+              "체를 한 번 흔들어 볼까?",
+              "line_039"
+            ],
+            "props": [
+              "sieve@right",
+              "dough@left"
+            ],
+            "touch": "right",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "체를 톡톡!",
+              "line_040"
+            ],
+            "props": [
+              "sieve@right",
+              "dough@left"
+            ],
+            "touch": "right",
+            "motion": "shine",
+            "dest": "left"
+          },
+          {
+            "cue": [
+              "눈 같다!",
+              "line_041"
+            ],
+            "props": [
+              "dough_flour@left",
+              "sieve@right"
+            ],
+            "touch": "left",
+            "motion": "show"
+          }
+        ]
+      },
+      {
+        "title": "따끈한 빵",
+        "steps": [
+          {
+            "cue": [
+              "오븐에서 빵이 나왔어.",
+              "line_042"
+            ],
+            "props": [
+              "toast@right",
+              "bag@left"
+            ],
+            "touch": "right",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "봉투에 쏙!",
+              "line_043"
+            ],
+            "props": [
+              "toast@right",
+              "bag@left"
+            ],
+            "touch": "right",
+            "motion": "move",
+            "dest": "left"
+          },
+          {
+            "cue": [
+              "같이 먹자!",
+              "line_044"
+            ],
+            "props": [
+              "bag@left",
+              "toast@overlay"
+            ],
+            "touch": "left",
+            "motion": "show"
+          }
+        ]
+      }
+    ],
+    "3_hangul": [
+      {
+        "title": "누가 야옹 했지?",
+        "steps": [
+          {
+            "cue": [
+              "고양이야. 야옹!",
+              "line_045"
+            ],
+            "props": [
+              "cat@left",
+              "dog@right"
+            ],
+            "touch": "left",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "강아지야. 멍멍!",
+              "line_046"
+            ],
+            "props": [
+              "cat@left",
+              "dog@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "고양이에게 인사할까?",
+              "line_047"
+            ],
+            "props": [
+              "cat@left",
+              "dog@right"
+            ],
+            "touch": "left",
+            "result": "cat_up",
+            "motion": "meow",
+            "other": "right"
+          },
+          {
+            "cue": [
+              "강아지에게도 안녕!",
+              "line_048"
+            ],
+            "props": [
+              "cat_up@left",
+              "dog@right"
+            ],
+            "touch": "right",
+            "motion": "wiggle"
+          }
+        ]
+      },
+      {
+        "title": "고양이 밥그릇",
+        "steps": [
+          {
+            "cue": [
+              "고양이 그릇이야.",
+              "line_049"
+            ],
+            "props": [
+              "cat@left",
+              "bowl@center",
+              "dog@right"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "고양이를 불러 볼까?",
+              "line_050"
+            ],
+            "props": [
+              "cat@left",
+              "bowl@center",
+              "dog@right"
+            ],
+            "touch": "left",
+            "result": "cat_up",
+            "motion": "move",
+            "dest": "center",
+            "other": "right"
+          }
+        ]
+      },
+      {
+        "title": "누가 찾아왔을까?",
+        "steps": [
+          {
+            "cue": [
+              "멍멍! 강아지 꼬리다.",
+              "line_051"
+            ],
+            "props": [
+              "house@left",
+              "dog_house@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "누가 왔지?",
+              "line_052"
+            ],
+            "props": [
+              "house@left",
+              "dog_house@right"
+            ],
+            "touch": "right",
+            "result": "dog",
+            "motion": "wiggle",
+            "other": "left"
+          }
+        ]
+      }
+    ],
+    "3_english": [
+      {
+        "title": "사과랑 바나나",
+        "steps": [
+          {
+            "cue": [
+              "사과야.",
+              "line_053"
+            ],
+            "props": [
+              "apple@left",
+              "banana@right"
+            ],
+            "touch": "left",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "Apple!",
+              "line_054"
+            ],
+            "props": [
+              "apple@left",
+              "banana@right"
+            ],
+            "touch": "left",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "바나나야.",
+              "line_055"
+            ],
+            "props": [
+              "apple@left",
+              "banana@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "Banana!",
+              "line_011"
+            ],
+            "props": [
+              "apple@left",
+              "banana@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "사과를 톡!",
+              "line_056"
+            ],
+            "props": [
+              "apple@left",
+              "banana@right"
+            ],
+            "touch": "left",
+            "motion": "wiggle",
+            "other": "right"
+          },
+          {
+            "cue": [
+              "Apple!",
+              "line_054"
+            ],
+            "props": [
+              "apple@left",
+              "banana@right"
+            ],
+            "touch": "left",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "바나나도 톡!",
+              "line_057"
+            ],
+            "props": [
+              "apple@left",
+              "banana@right"
+            ],
+            "touch": "right",
+            "motion": "wiggle",
+            "other": "left"
+          },
+          {
+            "cue": [
+              "Banana!",
+              "line_011"
+            ],
+            "props": [
+              "apple@left",
+              "banana@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          }
+        ]
+      },
+      {
+        "title": "사과 소풍",
+        "steps": [
+          {
+            "cue": [
+              "도시락에 사과 그림이 있네.",
+              "line_058"
+            ],
+            "props": [
+              "apple@left",
+              "basket@center",
+              "banana@right"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "Apple!",
+              "line_054"
+            ],
+            "props": [
+              "apple@left",
+              "basket@center",
+              "banana@right"
+            ],
+            "touch": "left",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "사과 넣어 볼까?",
+              "line_059"
+            ],
+            "props": [
+              "apple@left",
+              "basket@center",
+              "banana@right"
+            ],
+            "touch": "left",
+            "motion": "move",
+            "dest": "center",
+            "other": "right"
+          },
+          {
+            "cue": [
+              "Apple!",
+              "line_054"
+            ],
+            "props": [
+              "basket@center",
+              "apple@smallmid"
+            ],
+            "touch": "smallmid",
+            "motion": "show"
+          }
+        ]
+      },
+      {
+        "title": "모모의 바나나",
+        "steps": [
+          {
+            "cue": [
+              "모모가 바나나를 기다려.",
+              "line_060"
+            ],
+            "props": [
+              "apple@left",
+              "banana@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "Banana!",
+              "line_011"
+            ],
+            "props": [
+              "apple@left",
+              "banana@right"
+            ],
+            "touch": "right",
+            "motion": "move",
+            "dest": "momo",
+            "other": "left",
+            "listening_task": true
+          },
+          {
+            "cue": [
+              "고마워!",
+              "line_029"
+            ],
+            "props": [
+              "banana@momo"
+            ],
+            "touch": "momo",
+            "motion": "show"
+          }
+        ]
+      }
+    ],
+    "3_numbers": [
+      {
+        "title": "같은 접시 만들기",
+        "steps": [
+          {
+            "cue": [
+              "딸기 하나, 둘.",
+              "line_061"
+            ],
+            "props": [
+              "plate@left",
+              "berry@a",
+              "berry@b",
+              "plate@right",
+              "slot@c",
+              "slot@d"
+            ],
+            "touch": "a",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "네 접시에도 하나.",
+              "line_062"
+            ],
+            "props": [
+              "plate@left",
+              "berry@a",
+              "berry@b",
+              "plate@right",
+              "berry@topright",
+              "slot@c",
+              "slot@d"
+            ],
+            "touch": "topright",
+            "motion": "move",
+            "dest": "c"
+          },
+          {
+            "cue": [
+              "옆에 하나 더.",
+              "line_063"
+            ],
+            "props": [
+              "plate@left",
+              "berry@a",
+              "berry@b",
+              "plate@right",
+              "berry@topright",
+              "berry@c",
+              "slot@d"
+            ],
+            "touch": "topright",
+            "motion": "move",
+            "dest": "d"
+          },
+          {
+            "cue": [
+              "두 접시가 똑같네!",
+              "line_064"
+            ],
+            "props": [
+              "plate@left",
+              "berry@a",
+              "berry@b",
+              "plate@right",
+              "berry@c",
+              "berry@d"
+            ],
+            "touch": "right",
+            "motion": "show"
+          }
+        ]
+      },
+      {
+        "title": "토끼마다 당근 하나",
+        "steps": [
+          {
+            "cue": [
+              "첫 토끼가 당근 하나를 받았어.",
+              "line_065"
+            ],
+            "props": [
+              "rabbit@left",
+              "carrot@a",
+              "rabbit@right",
+              "carrot@topright"
+            ],
+            "touch": "a",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "이 토끼도 하나 줄까?",
+              "line_066"
+            ],
+            "props": [
+              "rabbit@left",
+              "carrot@a",
+              "rabbit@right",
+              "carrot@topright"
+            ],
+            "touch": "topright",
+            "motion": "move",
+            "dest": "d"
+          },
+          {
+            "cue": [
+              "아삭아삭!",
+              "line_067"
+            ],
+            "props": [
+              "rabbit@left",
+              "carrot@a",
+              "rabbit@right",
+              "carrot@d"
+            ],
+            "touch": "right",
+            "motion": "show"
+          }
+        ]
+      },
+      {
+        "title": "한 개 더 왔네",
+        "steps": [
+          {
+            "cue": [
+              "하나, 둘. 옆에 빈자리도 있네.",
+              "line_068"
+            ],
+            "props": [
+              "tangerine@a",
+              "tangerine@b",
+              "slot@mid",
+              "tangerine@right"
+            ],
+            "touch": "mid",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "한 개 더 놓아 볼까?",
+              "line_069"
+            ],
+            "props": [
+              "tangerine@a",
+              "tangerine@b",
+              "slot@mid",
+              "tangerine@right"
+            ],
+            "touch": "right",
+            "motion": "move",
+            "dest": "mid"
+          },
+          {
+            "cue": [
+              "하나, 둘, 셋!",
+              "line_070"
+            ],
+            "props": [
+              "tangerine@a",
+              "tangerine@b",
+              "tangerine@mid"
+            ],
+            "touch": "mid",
+            "motion": "show"
+          }
+        ]
+      }
+    ],
+    "3_shop": [
+      {
+        "title": "겉과 속",
+        "steps": [
+          {
+            "cue": [
+              "오렌지 속이 보이네.",
+              "line_071"
+            ],
+            "props": [
+              "orange@left",
+              "orange_half@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "두 쪽을 붙여 볼까?",
+              "line_072"
+            ],
+            "props": [
+              "orange@left",
+              "orange_half@right"
+            ],
+            "touch": "right",
+            "result": "orange",
+            "motion": "wiggle"
+          },
+          {
+            "cue": [
+              "다시 열어 보자.",
+              "line_073"
+            ],
+            "props": [
+              "orange@left",
+              "orange@right"
+            ],
+            "touch": "right",
+            "result": "orange_half",
+            "motion": "peel"
+          }
+        ]
+      },
+      {
+        "title": "같은 과일끼리",
+        "steps": [
+          {
+            "cue": [
+              "배는 배 그림 상자에.",
+              "line_074"
+            ],
+            "props": [
+              "box@left",
+              "pear@a",
+              "box@right",
+              "apple@topright"
+            ],
+            "touch": "left",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "사과는 여기!",
+              "line_075"
+            ],
+            "props": [
+              "box@left",
+              "pear@a",
+              "box@right",
+              "apple@topright",
+              "apple_outline@d"
+            ],
+            "touch": "topright",
+            "motion": "move",
+            "dest": "d"
+          },
+          {
+            "cue": [
+              "제자리에 쏙!",
+              "line_076"
+            ],
+            "props": [
+              "box@left",
+              "pear@a",
+              "box@right",
+              "apple@d"
+            ],
+            "touch": "right",
+            "motion": "show"
+          }
+        ]
+      },
+      {
+        "title": "진열대 짝꿍",
+        "steps": [
+          {
+            "cue": [
+              "배 옆에 사과를 놓았어.",
+              "line_077"
+            ],
+            "props": [
+              "pear@topleft",
+              "apple@topright",
+              "pear@left",
+              "apple@right"
+            ],
+            "touch": "topleft",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "배를 같은 자리에.",
+              "line_078"
+            ],
+            "props": [
+              "pear@topleft",
+              "apple@topright",
+              "pear@left",
+              "apple@right",
+              "slot@a",
+              "slot@d"
+            ],
+            "touch": "left",
+            "motion": "move",
+            "dest": "a"
+          },
+          {
+            "cue": [
+              "이번엔 사과.",
+              "line_079"
+            ],
+            "props": [
+              "pear@topleft",
+              "apple@topright",
+              "pear@a",
+              "apple@right",
+              "slot@d"
+            ],
+            "touch": "right",
+            "motion": "move",
+            "dest": "d"
+          },
+          {
+            "cue": [
+              "짝이 맞았네!",
+              "line_080"
+            ],
+            "props": [
+              "pear@topleft",
+              "apple@topright",
+              "pear@a",
+              "apple@d"
+            ],
+            "touch": "d",
+            "motion": "show"
+          }
+        ]
+      }
+    ],
+    "3_bakery": [
+      {
+        "title": "동그란 쿠키",
+        "steps": [
+          {
+            "cue": [
+              "동그란 틀이야.",
+              "line_081"
+            ],
+            "props": [
+              "ring@left",
+              "dough_flat@right"
+            ],
+            "touch": "left",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "동그라미를 꾹!",
+              "line_082"
+            ],
+            "props": [
+              "ring@left",
+              "dough_flat@right"
+            ],
+            "touch": "left",
+            "result": "round_cookie",
+            "motion": "press",
+            "dest": "right"
+          },
+          {
+            "cue": [
+              "동그란 쿠키가 됐어!",
+              "line_083"
+            ],
+            "props": [
+              "round_cookie@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          }
+        ]
+      },
+      {
+        "title": "별도 꾹",
+        "steps": [
+          {
+            "cue": [
+              "동그라미랑 별.",
+              "line_084"
+            ],
+            "props": [
+              "round_cookie@left",
+              "star_cookie@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "별을 찍어 볼까?",
+              "line_085"
+            ],
+            "props": [
+              "round_cookie@left",
+              "star_cookie@right",
+              "star_outline@bottom"
+            ],
+            "touch": "right",
+            "motion": "move",
+            "dest": "bottom",
+            "other": "left"
+          }
+        ]
+      },
+      {
+        "title": "쿠키 짝 맞추기",
+        "steps": [
+          {
+            "cue": [
+              "동그라미에는 동그라미. 별에는 별.",
+              "line_086"
+            ],
+            "props": [
+              "round_cookie@topleft",
+              "star_cookie@topright",
+              "ring@left",
+              "star_outline@right"
+            ],
+            "touch": "topleft",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "동그란 쿠키부터 놓자.",
+              "line_087"
+            ],
+            "props": [
+              "round_cookie@topleft",
+              "star_cookie@topright",
+              "ring@left",
+              "star_outline@right"
+            ],
+            "touch": "topleft",
+            "motion": "move",
+            "dest": "left"
+          },
+          {
+            "cue": [
+              "별 쿠키도 제자리에.",
+              "line_088"
+            ],
+            "props": [
+              "round_cookie@left",
+              "star_cookie@topright",
+              "star_outline@right"
+            ],
+            "touch": "topright",
+            "motion": "move",
+            "dest": "right"
+          }
+        ]
+      }
+    ],
+    "4_hangul": [
+      {
+        "title": "모모의 모",
+        "steps": [
+          {
+            "cue": [
+              "내 이름은 모모!",
+              "line_089"
+            ],
+            "props": [
+              "fox@left",
+              "모모@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "첫 모를 톡!",
+              "line_090"
+            ],
+            "props": [
+              "fox@left",
+              "모@right"
+            ],
+            "touch": "right",
+            "motion": "wiggle"
+          },
+          {
+            "cue": [
+              "미음과 오가 만나면, 모!",
+              "line_091"
+            ],
+            "props": [
+              "ㅁ@a",
+              "ㅗ@b",
+              "모@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          }
+        ]
+      },
+      {
+        "title": "모 도장",
+        "steps": [
+          {
+            "cue": [
+              "미음 아래에 오가 붙어, 모!",
+              "line_092"
+            ],
+            "props": [
+              "ㅁ@a",
+              "ㅗ@b",
+              "모@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "너도 오를 붙여 봐.",
+              "line_093"
+            ],
+            "props": [
+              "ㅁ@a",
+              "ㅗ@right",
+              "slot@b"
+            ],
+            "touch": "right",
+            "motion": "move",
+            "dest": "b"
+          },
+          {
+            "cue": [
+              "모 도장이 찍혔어!",
+              "line_094"
+            ],
+            "props": [
+              "모@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          }
+        ]
+      },
+      {
+        "title": "모자 가게",
+        "steps": [
+          {
+            "cue": [
+              "모자야. 첫 글자는 모.",
+              "line_095"
+            ],
+            "props": [
+              "hat@left",
+              "모자@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "똑같은 모는 어디 있지?",
+              "line_096"
+            ],
+            "props": [
+              "hat@left",
+              "모@c",
+              "마@d",
+              "모자@topright"
+            ],
+            "touch": "c",
+            "motion": "move",
+            "dest": "momo",
+            "other": "d"
+          },
+          {
+            "cue": [
+              "모자가 딱 맞네!",
+              "line_097"
+            ],
+            "props": [
+              "hat@momo",
+              "모자@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          }
+        ]
+      }
+    ],
+    "4_english": [
+      {
+        "title": "사과 상자 A",
+        "steps": [
+          {
+            "cue": [
+              "사과야.",
+              "line_053"
+            ],
+            "props": [
+              "apple@left",
+              "Apple@right"
+            ],
+            "touch": "left",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "Apple!",
+              "line_054"
+            ],
+            "props": [
+              "apple@left",
+              "Apple@right"
+            ],
+            "touch": "left",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "앞에 에이가 있네.",
+              "line_098"
+            ],
+            "props": [
+              "apple@left",
+              "A·a@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "에이를 상자에 붙일까?",
+              "line_099"
+            ],
+            "props": [
+              "box@left",
+              "A·a@right"
+            ],
+            "touch": "right",
+            "motion": "move",
+            "dest": "left"
+          }
+        ]
+      },
+      {
+        "title": "바나나 상자 B",
+        "steps": [
+          {
+            "cue": [
+              "바나나야.",
+              "line_055"
+            ],
+            "props": [
+              "banana@left",
+              "Banana@right"
+            ],
+            "touch": "left",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "Banana!",
+              "line_011"
+            ],
+            "props": [
+              "banana@left",
+              "Banana@right"
+            ],
+            "touch": "left",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "첫 글자는 비.",
+              "line_100"
+            ],
+            "props": [
+              "banana@left",
+              "B·b@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "같은 비를 찾아볼까?",
+              "line_101"
+            ],
+            "props": [
+              "box@left",
+              "A@c",
+              "B@d",
+              "B·b@topright"
+            ],
+            "touch": "d",
+            "motion": "move",
+            "dest": "left",
+            "other": "c"
+          }
+        ]
+      },
+      {
+        "title": "두 상자에 배달",
+        "steps": [
+          {
+            "cue": [
+              "사과야.",
+              "line_053"
+            ],
+            "props": [
+              "apple@left",
+              "A@right"
+            ],
+            "touch": "left",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "Apple!",
+              "line_054"
+            ],
+            "props": [
+              "apple@left",
+              "A@right"
+            ],
+            "touch": "left",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "바나나야.",
+              "line_055"
+            ],
+            "props": [
+              "banana@left",
+              "B@right"
+            ],
+            "touch": "left",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "Banana!",
+              "line_011"
+            ],
+            "props": [
+              "banana@left",
+              "B@right"
+            ],
+            "touch": "left",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "사과는 에이 상자에.",
+              "line_102"
+            ],
+            "props": [
+              "apple@topleft",
+              "A@left",
+              "banana@topright",
+              "B@right"
+            ],
+            "touch": "topleft",
+            "motion": "move",
+            "dest": "left"
+          },
+          {
+            "cue": [
+              "바나나는 비 상자에.",
+              "line_103"
+            ],
+            "props": [
+              "apple@a",
+              "A@left",
+              "banana@topright",
+              "B@right"
+            ],
+            "touch": "topright",
+            "motion": "move",
+            "dest": "right"
+          }
+        ]
+      }
+    ],
+    "4_numbers": [
+      {
+        "title": "딸기와 숫자 2",
+        "steps": [
+          {
+            "cue": [
+              "딸기 하나, 둘!",
+              "line_104"
+            ],
+            "props": [
+              "berry@a",
+              "berry@b"
+            ],
+            "touch": "b",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "점도 두 개. 숫자 이는 이렇게 생겼어.",
+              "line_105"
+            ],
+            "props": [
+              "berry@a",
+              "berry@b",
+              "dot@c",
+              "dot@d",
+              "2@mid"
+            ],
+            "touch": "mid",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "숫자 이를 눌러 봐.",
+              "line_106"
+            ],
+            "props": [
+              "berry@a",
+              "berry@b",
+              "dot@c",
+              "dot@d",
+              "2@mid"
+            ],
+            "touch": "mid",
+            "motion": "beat",
+            "dest": "a"
+          },
+          {
+            "cue": [
+              "딸기 두 개, 이!",
+              "line_107"
+            ],
+            "props": [
+              "berry@a",
+              "berry@b",
+              "dot@c",
+              "dot@d",
+              "2@mid"
+            ],
+            "touch": "b",
+            "motion": "show"
+          }
+        ]
+      },
+      {
+        "title": "세 칸 달걀판",
+        "steps": [
+          {
+            "cue": [
+              "달걀 하나가 들어갔어.",
+              "line_108"
+            ],
+            "props": [
+              "egg@a",
+              "slot@b",
+              "slot@mid",
+              "egg@right"
+            ],
+            "touch": "a",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "하나 더 놓으면 둘.",
+              "line_109"
+            ],
+            "props": [
+              "egg@a",
+              "slot@b",
+              "slot@mid",
+              "egg@right"
+            ],
+            "touch": "right",
+            "motion": "move",
+            "dest": "b"
+          },
+          {
+            "cue": [
+              "마지막 하나를 놓아 볼까?",
+              "line_110"
+            ],
+            "props": [
+              "egg@a",
+              "egg@b",
+              "slot@mid",
+              "egg@right"
+            ],
+            "touch": "right",
+            "motion": "move",
+            "dest": "mid"
+          },
+          {
+            "cue": [
+              "달걀이 세 개!",
+              "line_111"
+            ],
+            "props": [
+              "egg@a",
+              "egg@b",
+              "egg@mid",
+              "3@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          }
+        ]
+      },
+      {
+        "title": "피크닉 수 카드",
+        "steps": [
+          {
+            "cue": [
+              "점 두 개랑 숫자 이.",
+              "line_112"
+            ],
+            "props": [
+              "2@left",
+              "dot@a",
+              "dot@b",
+              "basket@center",
+              "berry@right"
+            ],
+            "touch": "left",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "딸기 하나를 담자.",
+              "line_113"
+            ],
+            "props": [
+              "dot@a",
+              "dot@b",
+              "2@left",
+              "basket@center",
+              "berry@right"
+            ],
+            "touch": "right",
+            "motion": "move",
+            "dest": "center"
+          },
+          {
+            "cue": [
+              "하나 더 담을까?",
+              "line_114"
+            ],
+            "props": [
+              "dot@a",
+              "dot@b",
+              "2@left",
+              "basket@center",
+              "berry@smallmid",
+              "berry@right"
+            ],
+            "touch": "right",
+            "motion": "move",
+            "dest": "center"
+          },
+          {
+            "cue": [
+              "딸기 두 개가 다 들어갔어.",
+              "line_115"
+            ],
+            "props": [
+              "2@left",
+              "basket@center",
+              "berry@b",
+              "berry@smallmid"
+            ],
+            "touch": "center",
+            "motion": "show"
+          }
+        ]
+      }
+    ],
+    "4_shop": [
+      {
+        "title": "배 이름표",
+        "steps": [
+          {
+            "cue": [
+              "배야. 이름표에도 배라고 쓰여 있네.",
+              "line_116"
+            ],
+            "props": [
+              "pear@left",
+              "배@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "배에 이름표를 붙일까?",
+              "line_117"
+            ],
+            "props": [
+              "pear@left",
+              "배@right"
+            ],
+            "touch": "right",
+            "motion": "move",
+            "dest": "left"
+          },
+          {
+            "cue": [
+              "배!",
+              "line_118"
+            ],
+            "props": [
+              "pear@left",
+              "배@right"
+            ],
+            "touch": "left",
+            "motion": "show"
+          }
+        ]
+      },
+      {
+        "title": "배 두 개 포장",
+        "steps": [
+          {
+            "cue": [
+              "배 그림이 두 개야.",
+              "line_119"
+            ],
+            "props": [
+              "pear@topleft",
+              "pear@topright",
+              "basket@left",
+              "pear@right"
+            ],
+            "touch": "topleft",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "배 하나.",
+              "line_120"
+            ],
+            "props": [
+              "basket@left",
+              "slot@a",
+              "slot@b",
+              "pear@right"
+            ],
+            "touch": "right",
+            "motion": "move",
+            "dest": "a"
+          },
+          {
+            "cue": [
+              "그리고 하나 더!",
+              "line_121"
+            ],
+            "props": [
+              "basket@left",
+              "pear@a",
+              "slot@b",
+              "pear@right"
+            ],
+            "touch": "right",
+            "motion": "move",
+            "dest": "b"
+          },
+          {
+            "cue": [
+              "배 두 개 포장 끝!",
+              "line_122"
+            ],
+            "props": [
+              "basket@left",
+              "pear@a",
+              "pear@b"
+            ],
+            "touch": "left",
+            "motion": "show"
+          }
+        ]
+      },
+      {
+        "title": "번갈아 진열",
+        "steps": [
+          {
+            "cue": [
+              "사과, 배. 사과, 배!",
+              "line_123"
+            ],
+            "props": [
+              "apple@a",
+              "pear@b",
+              "apple@mid",
+              "pear@c",
+              "slot@d"
+            ],
+            "touch": "a",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "그다음은 어떤 과일일까?",
+              "line_124"
+            ],
+            "props": [
+              "apple@a",
+              "pear@b",
+              "apple@mid",
+              "pear@c",
+              "slot@d",
+              "apple@topleft",
+              "pear@topright"
+            ],
+            "touch": "topleft",
+            "motion": "move",
+            "dest": "d",
+            "other": "topright"
+          }
+        ]
+      }
+    ],
+    "4_bakery": [
+      {
+        "title": "그림자의 주인",
+        "steps": [
+          {
+            "cue": [
+              "도넛 아래에 그림자가 생겼어.",
+              "line_125"
+            ],
+            "props": [
+              "donut@right",
+              "donut_shadow@left"
+            ],
+            "touch": "right",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "그림자 위에 놓을까?",
+              "line_126"
+            ],
+            "props": [
+              "donut@right",
+              "donut_shadow@left"
+            ],
+            "touch": "right",
+            "motion": "move",
+            "dest": "left"
+          }
+        ]
+      },
+      {
+        "title": "빵 진열대",
+        "steps": [
+          {
+            "cue": [
+              "바게트 옆에 도넛.",
+              "line_127"
+            ],
+            "props": [
+              "baguette@topleft",
+              "donut@topright",
+              "baguette@left",
+              "donut@right"
+            ],
+            "touch": "topleft",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "바게트를 빈 칸에 놓자.",
+              "line_128"
+            ],
+            "props": [
+              "baguette@topleft",
+              "donut@topright",
+              "baguette@left",
+              "donut@right",
+              "slot@a",
+              "slot@d"
+            ],
+            "touch": "left",
+            "motion": "move",
+            "dest": "a"
+          },
+          {
+            "cue": [
+              "도넛도 쏙!",
+              "line_129"
+            ],
+            "props": [
+              "baguette@topleft",
+              "donut@topright",
+              "baguette@a",
+              "donut@right",
+              "slot@d"
+            ],
+            "touch": "right",
+            "motion": "move",
+            "dest": "d"
+          }
+        ]
+      },
+      {
+        "title": "별 하나, 동그라미 하나",
+        "steps": [
+          {
+            "cue": [
+              "별, 동그라미. 별, 동그라미.",
+              "line_130"
+            ],
+            "props": [
+              "star_cookie@a",
+              "round_cookie@b",
+              "star_cookie@mid",
+              "round_cookie@c",
+              "slot@d"
+            ],
+            "touch": "a",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "어떤 쿠키가 올까?",
+              "line_131"
+            ],
+            "props": [
+              "star_cookie@a",
+              "round_cookie@b",
+              "star_cookie@mid",
+              "round_cookie@c",
+              "slot@d",
+              "star_cookie@topleft",
+              "round_cookie@topright"
+            ],
+            "touch": "topleft",
+            "motion": "move",
+            "dest": "d",
+            "other": "topright"
+          }
+        ]
+      }
+    ],
+    "5_hangul": [
+      {
+        "title": "마와 모",
+        "steps": [
+          {
+            "cue": [
+              "미음 옆에 아를 붙이면, 마!",
+              "line_132"
+            ],
+            "props": [
+              "ㅁ@a",
+              "ㅏ@b",
+              "마@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "미음 아래에 오를 붙이면, 모!",
+              "line_133"
+            ],
+            "props": [
+              "ㅁ@a",
+              "ㅗ@b",
+              "모@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "아를 붙여 볼까?",
+              "line_134"
+            ],
+            "props": [
+              "ㅁ@a",
+              "ㅏ@right",
+              "slot@b"
+            ],
+            "touch": "right",
+            "motion": "move",
+            "dest": "b"
+          },
+          {
+            "cue": [
+              "마!",
+              "line_135"
+            ],
+            "props": [
+              "마@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "이번엔 오를 붙여 볼까?",
+              "line_136"
+            ],
+            "props": [
+              "ㅁ@a",
+              "ㅗ@right",
+              "slot@b"
+            ],
+            "touch": "right",
+            "motion": "move",
+            "dest": "b"
+          },
+          {
+            "cue": [
+              "모!",
+              "line_137"
+            ],
+            "props": [
+              "모@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          }
+        ]
+      },
+      {
+        "title": "모자 간판",
+        "steps": [
+          {
+            "cue": [
+              "모자야. 첫 글자는 모.",
+              "line_095"
+            ],
+            "props": [
+              "hat@left",
+              "모자@topright"
+            ],
+            "touch": "topright",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "모를 간판에 붙일까?",
+              "line_138"
+            ],
+            "props": [
+              "hat@left",
+              "자@topright",
+              "모@c",
+              "마@d"
+            ],
+            "touch": "c",
+            "motion": "move",
+            "dest": "topright",
+            "other": "d"
+          },
+          {
+            "cue": [
+              "모자 가게다!",
+              "line_139"
+            ],
+            "props": [
+              "hat@left",
+              "모자@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          }
+        ]
+      },
+      {
+        "title": "배 상자 라벨",
+        "steps": [
+          {
+            "cue": [
+              "배 그림에 배 이름표를 붙여.",
+              "line_140"
+            ],
+            "props": [
+              "pear@left",
+              "배@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "배를 같이 써 볼까?",
+              "line_141"
+            ],
+            "props": [
+              "pear@left"
+            ],
+            "touch": "left",
+            "motion": "trace",
+            "gesture": "배"
+          },
+          {
+            "cue": [
+              "상자에 붙였어!",
+              "line_142"
+            ],
+            "props": [
+              "box@left",
+              "배@a"
+            ],
+            "touch": "left",
+            "motion": "show"
+          }
+        ]
+      }
+    ],
+    "5_english": [
+      {
+        "title": "B로 시작하는 바나나",
+        "steps": [
+          {
+            "cue": [
+              "바나나야.",
+              "line_055"
+            ],
+            "props": [
+              "banana@left",
+              "banana문자@right"
+            ],
+            "touch": "left",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "Banana!",
+              "line_011"
+            ],
+            "props": [
+              "banana@left",
+              "banana문자@right"
+            ],
+            "touch": "left",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "비, 첫소리를 들어 봐.",
+              "line_143"
+            ],
+            "props": [
+              "banana@left",
+              "B·b@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "비를 톡!",
+              "line_144"
+            ],
+            "props": [
+              "banana@left",
+              "B·b@right"
+            ],
+            "touch": "right",
+            "motion": "wiggle"
+          },
+          {
+            "cue": [
+              "B. Banana.",
+              "line_145"
+            ],
+            "props": [
+              "banana@left",
+              "B·b@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          }
+        ]
+      },
+      {
+        "title": "그림 우체국",
+        "steps": [
+          {
+            "cue": [
+              "사과야.",
+              "line_053"
+            ],
+            "props": [
+              "apple@left",
+              "A@right"
+            ],
+            "touch": "left",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "Apple!",
+              "line_054"
+            ],
+            "props": [
+              "apple@left",
+              "A@right"
+            ],
+            "touch": "left",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "바나나야.",
+              "line_055"
+            ],
+            "props": [
+              "banana@left",
+              "B@right"
+            ],
+            "touch": "left",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "Banana!",
+              "line_011"
+            ],
+            "props": [
+              "banana@left",
+              "B@right"
+            ],
+            "touch": "left",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "사과 편지는 에이에.",
+              "line_146"
+            ],
+            "props": [
+              "apple@topleft",
+              "A@left",
+              "banana@topright",
+              "B@right"
+            ],
+            "touch": "topleft",
+            "motion": "move",
+            "dest": "left"
+          },
+          {
+            "cue": [
+              "바나나 편지는 비에.",
+              "line_147"
+            ],
+            "props": [
+              "apple@a",
+              "A@left",
+              "banana@topright",
+              "B@right"
+            ],
+            "touch": "topright",
+            "motion": "move",
+            "dest": "right"
+          }
+        ]
+      },
+      {
+        "title": "사과 두 개 주세요",
+        "steps": [
+          {
+            "cue": [
+              "사과야.",
+              "line_053"
+            ],
+            "props": [
+              "apple@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "Apple!",
+              "line_054"
+            ],
+            "props": [
+              "apple@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "사과 두 개.",
+              "line_148"
+            ],
+            "props": [
+              "apple@a",
+              "apple@b",
+              "dot@c",
+              "dot@d"
+            ],
+            "touch": "a",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "Two!",
+              "line_149"
+            ],
+            "props": [
+              "apple@a",
+              "apple@b",
+              "dot@c",
+              "dot@d"
+            ],
+            "touch": "b",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "Two apples, please!",
+              "line_150"
+            ],
+            "props": [
+              "apple@a",
+              "apple@b",
+              "basket@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "사과 하나.",
+              "line_151"
+            ],
+            "props": [
+              "apple@left",
+              "basket@right",
+              "slot@c",
+              "slot@d"
+            ],
+            "touch": "left",
+            "motion": "move",
+            "dest": "c"
+          },
+          {
+            "cue": [
+              "사과 하나 더.",
+              "line_152"
+            ],
+            "props": [
+              "apple@left",
+              "basket@right",
+              "apple@c",
+              "slot@d"
+            ],
+            "touch": "left",
+            "motion": "move",
+            "dest": "d"
+          },
+          {
+            "cue": [
+              "Thank you!",
+              "line_153"
+            ],
+            "props": [
+              "basket@right",
+              "apple@c",
+              "apple@d"
+            ],
+            "touch": "right",
+            "motion": "show"
+          }
+        ]
+      }
+    ],
+    "5_numbers": [
+      {
+        "title": "셋에서 넷",
+        "steps": [
+          {
+            "cue": [
+              "배가 셋. 빈자리가 있네.",
+              "line_154"
+            ],
+            "props": [
+              "pear@a",
+              "pear@b",
+              "pear@mid",
+              "slot@c",
+              "pear@right"
+            ],
+            "touch": "c",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "배를 하나 더 놓아 볼까?",
+              "line_155"
+            ],
+            "props": [
+              "pear@a",
+              "pear@b",
+              "pear@mid",
+              "slot@c",
+              "pear@right"
+            ],
+            "touch": "right",
+            "motion": "move",
+            "dest": "c"
+          },
+          {
+            "cue": [
+              "하나, 둘, 셋, 넷!",
+              "line_156"
+            ],
+            "props": [
+              "pear@a",
+              "pear@b",
+              "pear@mid",
+              "pear@c",
+              "4@right"
+            ],
+            "touch": "c",
+            "motion": "show"
+          }
+        ]
+      },
+      {
+        "title": "하나 나눠 주기",
+        "steps": [
+          {
+            "cue": [
+              "쿠키가 다섯 개야.",
+              "line_157"
+            ],
+            "props": [
+              "cookie@a",
+              "cookie@b",
+              "cookie@mid",
+              "cookie@c",
+              "cookie@d"
+            ],
+            "touch": "d",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "하나를 모모한테 줄래?",
+              "line_158"
+            ],
+            "props": [
+              "cookie@a",
+              "cookie@b",
+              "cookie@mid",
+              "cookie@c",
+              "cookie@d"
+            ],
+            "touch": "d",
+            "motion": "move",
+            "dest": "momo"
+          },
+          {
+            "cue": [
+              "쿠키가 네 개 남았어.",
+              "line_159"
+            ],
+            "props": [
+              "cookie@a",
+              "cookie@b",
+              "cookie@mid",
+              "cookie@c",
+              "4@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          }
+        ]
+      },
+      {
+        "title": "도시락 주문 바꾸기",
+        "steps": [
+          {
+            "cue": [
+              "셋이 들어 있어. 두 개가 필요하대.",
+              "line_160"
+            ],
+            "props": [
+              "cookie@a",
+              "cookie@b",
+              "cookie@mid",
+              "dot@c",
+              "dot@d",
+              "plate@right"
+            ],
+            "touch": "mid",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "하나를 꺼내 볼까?",
+              "line_161"
+            ],
+            "props": [
+              "cookie@a",
+              "cookie@b",
+              "cookie@mid",
+              "plate@right"
+            ],
+            "touch": "mid",
+            "motion": "move",
+            "dest": "right"
+          },
+          {
+            "cue": [
+              "딱 두 개야.",
+              "line_162"
+            ],
+            "props": [
+              "cookie@a",
+              "cookie@b",
+              "2@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "이번엔 셋! 하나를 다시 놓을까?",
+              "line_163"
+            ],
+            "props": [
+              "cookie@a",
+              "cookie@b",
+              "slot@mid",
+              "cookie@right"
+            ],
+            "touch": "right",
+            "motion": "move",
+            "dest": "mid"
+          },
+          {
+            "cue": [
+              "셋이 됐어!",
+              "line_164"
+            ],
+            "props": [
+              "cookie@a",
+              "cookie@b",
+              "cookie@mid",
+              "3@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          }
+        ]
+      }
+    ],
+    "5_shop": [
+      {
+        "title": "그림 주문표 읽기",
+        "steps": [
+          {
+            "cue": [
+              "배 두 개가 필요해.",
+              "line_165"
+            ],
+            "props": [
+              "pear@a",
+              "pear@b",
+              "배두개@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "주문표를 톡!",
+              "line_166"
+            ],
+            "props": [
+              "pear@a",
+              "pear@b",
+              "배두개@right"
+            ],
+            "touch": "right",
+            "motion": "beat",
+            "dest": "a"
+          },
+          {
+            "cue": [
+              "배 하나, 둘.",
+              "line_167"
+            ],
+            "props": [
+              "pear@a",
+              "pear@b",
+              "배두개@right"
+            ],
+            "touch": "b",
+            "motion": "show"
+          }
+        ]
+      },
+      {
+        "title": "상자 채우기",
+        "steps": [
+          {
+            "cue": [
+              "상자에 배가 하나 있네.",
+              "line_168"
+            ],
+            "props": [
+              "box@left",
+              "pear@a",
+              "slot@b",
+              "pear@right"
+            ],
+            "touch": "a",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "두 개가 되게 하나 더.",
+              "line_169"
+            ],
+            "props": [
+              "box@left",
+              "pear@a",
+              "slot@b",
+              "pear@right"
+            ],
+            "touch": "right",
+            "motion": "move",
+            "dest": "b"
+          },
+          {
+            "cue": [
+              "배 두 개가 됐어.",
+              "line_170"
+            ],
+            "props": [
+              "box@left",
+              "pear@a",
+              "pear@b"
+            ],
+            "touch": "left",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "사과 상자에도 하나 더!",
+              "line_171"
+            ],
+            "props": [
+              "box@left",
+              "apple@a",
+              "slot@b",
+              "apple@right"
+            ],
+            "touch": "right",
+            "motion": "move",
+            "dest": "b"
+          },
+          {
+            "cue": [
+              "사과도 두 개!",
+              "line_172"
+            ],
+            "props": [
+              "box@left",
+              "apple@a",
+              "apple@b"
+            ],
+            "touch": "left",
+            "motion": "show"
+          }
+        ]
+      },
+      {
+        "title": "진열대 고치기",
+        "steps": [
+          {
+            "cue": [
+              "사과, 사과, 배. 같은 줄이 두 개야.",
+              "line_173"
+            ],
+            "props": [
+              "apple@topa",
+              "apple@topb",
+              "pear@topc",
+              "apple@a",
+              "apple@b",
+              "pear@c"
+            ],
+            "touch": "topc",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "아래에서 다른 과일을 톡!",
+              "line_174"
+            ],
+            "props": [
+              "apple@topa",
+              "apple@topb",
+              "pear@topc",
+              "apple@a",
+              "apple@b",
+              "banana@c"
+            ],
+            "touch": "c",
+            "result": "pear",
+            "motion": "wiggle",
+            "other": "b"
+          },
+          {
+            "cue": [
+              "두 줄이 같아졌어!",
+              "line_175"
+            ],
+            "props": [
+              "apple@topa",
+              "apple@topb",
+              "pear@topc",
+              "apple@a",
+              "apple@b",
+              "pear@c"
+            ],
+            "touch": "c",
+            "motion": "show"
+          }
+        ]
+      }
+    ],
+    "5_bakery": [
+      {
+        "title": "손님 둘의 쟁반",
+        "steps": [
+          {
+            "cue": [
+              "쿠키 둘과 빵 하나.",
+              "line_176"
+            ],
+            "props": [
+              "cookie@topa",
+              "cookie@topb",
+              "toast@topc",
+              "slot@a",
+              "slot@b",
+              "slot@c"
+            ],
+            "touch": "topa",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "쿠키 하나를 놓아 봐.",
+              "line_177"
+            ],
+            "props": [
+              "cookie@topa",
+              "cookie@topb",
+              "toast@topc",
+              "cookie@right",
+              "slot@a",
+              "slot@b",
+              "slot@c"
+            ],
+            "touch": "right",
+            "motion": "move",
+            "dest": "a"
+          },
+          {
+            "cue": [
+              "쿠키 하나 더.",
+              "line_178"
+            ],
+            "props": [
+              "cookie@topa",
+              "cookie@topb",
+              "toast@topc",
+              "cookie@a",
+              "cookie@right",
+              "slot@b",
+              "slot@c"
+            ],
+            "touch": "right",
+            "motion": "move",
+            "dest": "b"
+          },
+          {
+            "cue": [
+              "빵도 놓으면 끝!",
+              "line_179"
+            ],
+            "props": [
+              "cookie@topa",
+              "cookie@topb",
+              "toast@topc",
+              "cookie@a",
+              "cookie@b",
+              "toast@right",
+              "slot@c"
+            ],
+            "touch": "right",
+            "motion": "move",
+            "dest": "c"
+          }
+        ]
+      },
+      {
+        "title": "쿠키 봉투 주문",
+        "steps": [
+          {
+            "cue": [
+              "쿠키 세 개를 담자.",
+              "line_180"
+            ],
+            "props": [
+              "cookie@a",
+              "cookie@b",
+              "cookie@mid",
+              "bag@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "쿠키 하나.",
+              "line_181"
+            ],
+            "props": [
+              "cookie@left",
+              "bag@right",
+              "slot@c",
+              "slot@d"
+            ],
+            "touch": "left",
+            "motion": "move",
+            "dest": "c"
+          },
+          {
+            "cue": [
+              "쿠키 둘.",
+              "line_182"
+            ],
+            "props": [
+              "cookie@left",
+              "bag@right",
+              "cookie@c",
+              "slot@d"
+            ],
+            "touch": "left",
+            "motion": "move",
+            "dest": "d"
+          },
+          {
+            "cue": [
+              "쿠키 셋!",
+              "line_183"
+            ],
+            "props": [
+              "cookie@left",
+              "bag@right",
+              "cookie@c",
+              "cookie@d",
+              "slot@mid"
+            ],
+            "touch": "left",
+            "motion": "move",
+            "dest": "mid"
+          },
+          {
+            "cue": [
+              "쿠키 세 개 포장 끝!",
+              "line_184"
+            ],
+            "props": [
+              "bag@right",
+              "cookie@c",
+              "cookie@d",
+              "cookie@mid"
+            ],
+            "touch": "right",
+            "motion": "show"
+          }
+        ]
+      },
+      {
+        "title": "별, 별, 동그라미",
+        "steps": [
+          {
+            "cue": [
+              "별, 별, 동그라미!",
+              "line_185"
+            ],
+            "props": [
+              "star_cookie@topa",
+              "star_cookie@topb",
+              "round_cookie@topc",
+              "star_cookie@a",
+              "star_cookie@b",
+              "slot@c"
+            ],
+            "touch": "topc",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "빈자리엔 어떤 쿠키가 올까?",
+              "line_186"
+            ],
+            "props": [
+              "star_cookie@topa",
+              "star_cookie@topb",
+              "round_cookie@topc",
+              "star_cookie@a",
+              "star_cookie@b",
+              "slot@c",
+              "round_cookie@right",
+              "star_cookie@topleft"
+            ],
+            "touch": "right",
+            "motion": "move",
+            "dest": "c",
+            "other": "topleft"
+          },
+          {
+            "cue": [
+              "세 개씩 포장했어.",
+              "line_187"
+            ],
+            "props": [
+              "bag@left",
+              "bag@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          }
+        ]
+      }
+    ]
+  },
+  "cards": {
+    "hangul": [
+      {
+        "title": "고양이",
+        "steps": [
+          {
+            "cue": [
+              "고양이!",
+              "line_188"
+            ],
+            "props": [
+              "cat@center"
+            ],
+            "touch": "center",
+            "motion": "show",
+            "caption": "고양이"
+          }
+        ]
+      },
+      {
+        "title": "강아지",
+        "steps": [
+          {
+            "cue": [
+              "강아지!",
+              "line_189"
+            ],
+            "props": [
+              "dog@center"
+            ],
+            "touch": "center",
+            "motion": "show",
+            "caption": "강아지"
+          }
+        ]
+      },
+      {
+        "title": "배",
+        "steps": [
+          {
+            "cue": [
+              "배!",
+              "line_118"
+            ],
+            "props": [
+              "pear@center"
+            ],
+            "touch": "center",
+            "motion": "show",
+            "caption": "배"
+          }
+        ]
+      },
+      {
+        "title": "모모",
+        "steps": [
+          {
+            "cue": [
+              "모모!",
+              "line_190"
+            ],
+            "props": [
+              "fox@center"
+            ],
+            "touch": "center",
+            "motion": "show",
+            "caption": "모모"
+          }
+        ]
+      },
+      {
+        "title": "모자",
+        "steps": [
+          {
+            "cue": [
+              "모자!",
+              "line_191"
+            ],
+            "props": [
+              "hat@center"
+            ],
+            "touch": "center",
+            "motion": "show",
+            "caption": "모자"
+          }
+        ]
+      }
+    ],
+    "english": [
+      {
+        "title": "바나나",
+        "steps": [
+          {
+            "cue": [
+              "바나나!",
+              "line_192"
+            ],
+            "props": [
+              "banana@center"
+            ],
+            "touch": "center",
+            "motion": "show",
+            "caption": "바나나"
+          },
+          {
+            "cue": [
+              "Banana!",
+              "line_011"
+            ],
+            "props": [
+              "banana@center"
+            ],
+            "touch": "center",
+            "motion": "show",
+            "caption": "Banana"
+          }
+        ]
+      },
+      {
+        "title": "사과",
+        "steps": [
+          {
+            "cue": [
+              "사과!",
+              "line_193"
+            ],
+            "props": [
+              "apple@center"
+            ],
+            "touch": "center",
+            "motion": "show",
+            "caption": "사과"
+          },
+          {
+            "cue": [
+              "Apple!",
+              "line_054"
+            ],
+            "props": [
+              "apple@center"
+            ],
+            "touch": "center",
+            "motion": "show",
+            "caption": "Apple"
+          }
+        ]
+      },
+      {
+        "title": "쿠키",
+        "steps": [
+          {
+            "cue": [
+              "쿠키!",
+              "line_194"
+            ],
+            "props": [
+              "cookie@center"
+            ],
+            "touch": "center",
+            "motion": "show",
+            "caption": "쿠키"
+          },
+          {
+            "cue": [
+              "Cookie!",
+              "line_195"
+            ],
+            "props": [
+              "cookie@center"
+            ],
+            "touch": "center",
+            "motion": "show",
+            "caption": "Cookie"
+          }
+        ]
+      },
+      {
+        "title": "빵",
+        "steps": [
+          {
+            "cue": [
+              "빵!",
+              "line_196"
+            ],
+            "props": [
+              "toast@center"
+            ],
+            "touch": "center",
+            "motion": "show",
+            "caption": "빵"
+          },
+          {
+            "cue": [
+              "Bread!",
+              "line_197"
+            ],
+            "props": [
+              "toast@center"
+            ],
+            "touch": "center",
+            "motion": "show",
+            "caption": "Bread"
+          }
+        ]
+      },
+      {
+        "title": "배",
+        "steps": [
+          {
+            "cue": [
+              "배!",
+              "line_118"
+            ],
+            "props": [
+              "pear@center"
+            ],
+            "touch": "center",
+            "motion": "show",
+            "caption": "배"
+          },
+          {
+            "cue": [
+              "Pear!",
+              "line_198"
+            ],
+            "props": [
+              "pear@center"
+            ],
+            "touch": "center",
+            "motion": "show",
+            "caption": "Pear"
+          }
+        ]
+      },
+      {
+        "title": "오렌지",
+        "steps": [
+          {
+            "cue": [
+              "오렌지!",
+              "line_199"
+            ],
+            "props": [
+              "orange@center"
+            ],
+            "touch": "center",
+            "motion": "show",
+            "caption": "오렌지"
+          },
+          {
+            "cue": [
+              "Orange!",
+              "line_200"
+            ],
+            "props": [
+              "orange@center"
+            ],
+            "touch": "center",
+            "motion": "show",
+            "caption": "Orange"
+          }
+        ]
+      }
+    ],
+    "numbers": [
+      {
+        "title": "1",
+        "steps": [
+          {
+            "cue": [
+              "하나!",
+              "line_019"
+            ],
+            "props": [
+              "berry@a",
+              "1@topright"
+            ],
+            "touch": "center",
+            "motion": "show",
+            "caption": "1"
+          }
+        ]
+      },
+      {
+        "title": "2",
+        "steps": [
+          {
+            "cue": [
+              "하나, 둘!",
+              "line_024"
+            ],
+            "props": [
+              "berry@a",
+              "berry@b",
+              "2@topright"
+            ],
+            "touch": "center",
+            "motion": "show",
+            "caption": "2"
+          }
+        ]
+      },
+      {
+        "title": "3",
+        "steps": [
+          {
+            "cue": [
+              "하나, 둘, 셋!",
+              "line_070"
+            ],
+            "props": [
+              "berry@a",
+              "berry@b",
+              "berry@mid",
+              "3@topright"
+            ],
+            "touch": "center",
+            "motion": "show",
+            "caption": "3"
+          }
+        ]
+      },
+      {
+        "title": "4",
+        "steps": [
+          {
+            "cue": [
+              "하나, 둘, 셋, 넷!",
+              "line_156"
+            ],
+            "props": [
+              "berry@a",
+              "berry@b",
+              "berry@mid",
+              "berry@c",
+              "4@topright"
+            ],
+            "touch": "center",
+            "motion": "show",
+            "caption": "4"
+          }
+        ]
+      },
+      {
+        "title": "5",
+        "steps": [
+          {
+            "cue": [
+              "하나, 둘, 셋, 넷, 다섯!",
+              "line_201"
+            ],
+            "props": [
+              "berry@a",
+              "berry@b",
+              "berry@mid",
+              "berry@c",
+              "berry@d",
+              "5@topright"
+            ],
+            "touch": "center",
+            "motion": "show",
+            "caption": "5"
+          }
+        ]
+      }
+    ],
+    "hangul_letters": [
+      {
+        "title": "ㅁ",
+        "steps": [
+          {
+            "cue": [
+              "모모",
+              "line_202"
+            ],
+            "props": [
+              "fox@left",
+              "ㅁ@right"
+            ],
+            "touch": "left",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "미음!",
+              "line_203"
+            ],
+            "props": [
+              "fox@left",
+              "ㅁ@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          }
+        ]
+      },
+      {
+        "title": "ㅗ",
+        "steps": [
+          {
+            "cue": [
+              "모",
+              "line_204"
+            ],
+            "props": [
+              "fox@left",
+              "ㅗ@right"
+            ],
+            "touch": "left",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "오!",
+              "line_205"
+            ],
+            "props": [
+              "fox@left",
+              "ㅗ@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          }
+        ]
+      },
+      {
+        "title": "ㅏ",
+        "steps": [
+          {
+            "cue": [
+              "마",
+              "line_206"
+            ],
+            "props": [
+              "fox@left",
+              "ㅏ@right"
+            ],
+            "touch": "left",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "아!",
+              "line_207"
+            ],
+            "props": [
+              "fox@left",
+              "ㅏ@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          }
+        ]
+      },
+      {
+        "title": "배",
+        "steps": [
+          {
+            "cue": [
+              "배",
+              "line_208"
+            ],
+            "props": [
+              "pear@left",
+              "배@right"
+            ],
+            "touch": "left",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "배!",
+              "line_118"
+            ],
+            "props": [
+              "pear@left",
+              "배@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          }
+        ]
+      }
+    ],
+    "english_letters": [
+      {
+        "title": "A",
+        "steps": [
+          {
+            "cue": [
+              "사과야.",
+              "line_053"
+            ],
+            "props": [
+              "apple@left",
+              "A@right"
+            ],
+            "touch": "left",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "Apple!",
+              "line_054"
+            ],
+            "props": [
+              "apple@left",
+              "A@right"
+            ],
+            "touch": "left",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "에이!",
+              "line_209"
+            ],
+            "props": [
+              "apple@left",
+              "A@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          }
+        ]
+      },
+      {
+        "title": "B",
+        "steps": [
+          {
+            "cue": [
+              "바나나야.",
+              "line_055"
+            ],
+            "props": [
+              "banana@left",
+              "B@right"
+            ],
+            "touch": "left",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "Banana!",
+              "line_011"
+            ],
+            "props": [
+              "banana@left",
+              "B@right"
+            ],
+            "touch": "left",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "비!",
+              "line_210"
+            ],
+            "props": [
+              "banana@left",
+              "B@right"
+            ],
+            "touch": "right",
+            "motion": "show"
+          }
+        ]
+      }
+    ]
+  },
+  "writing": {
+    "2_hangul": [
+      {
+        "title": "옆으로 쓱",
+        "steps": [
+          {
+            "cue": [
+              "옆으로 쓱!",
+              "line_211"
+            ],
+            "props": [
+              "—@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "큰 점부터 같이 해 볼까?",
+              "line_212"
+            ],
+            "motion": "free",
+            "gesture": "—"
+          }
+        ]
+      },
+      {
+        "title": "아래로 쭉",
+        "steps": [
+          {
+            "cue": [
+              "아래로 쭉!",
+              "line_213"
+            ],
+            "props": [
+              "│@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "큰 점부터 같이 해 볼까?",
+              "line_212"
+            ],
+            "motion": "free",
+            "gesture": "│"
+          }
+        ]
+      },
+      {
+        "title": "동그랗게",
+        "steps": [
+          {
+            "cue": [
+              "동그랗게!",
+              "line_214"
+            ],
+            "props": [
+              "◯@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "큰 점부터 같이 해 볼까?",
+              "line_212"
+            ],
+            "motion": "free",
+            "gesture": "◯"
+          }
+        ]
+      }
+    ],
+    "2_english": [
+      {
+        "title": "옆으로 쓱",
+        "steps": [
+          {
+            "cue": [
+              "옆으로 쓱!",
+              "line_211"
+            ],
+            "props": [
+              "—@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "큰 점부터 같이 해 볼까?",
+              "line_212"
+            ],
+            "motion": "free",
+            "gesture": "—"
+          }
+        ]
+      },
+      {
+        "title": "아래로 쭉",
+        "steps": [
+          {
+            "cue": [
+              "아래로 쭉!",
+              "line_213"
+            ],
+            "props": [
+              "│@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "큰 점부터 같이 해 볼까?",
+              "line_212"
+            ],
+            "motion": "free",
+            "gesture": "│"
+          }
+        ]
+      },
+      {
+        "title": "동그랗게",
+        "steps": [
+          {
+            "cue": [
+              "동그랗게!",
+              "line_214"
+            ],
+            "props": [
+              "◯@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "큰 점부터 같이 해 볼까?",
+              "line_212"
+            ],
+            "motion": "free",
+            "gesture": "◯"
+          }
+        ]
+      }
+    ],
+    "2_numbers": [
+      {
+        "title": "옆으로 쓱",
+        "steps": [
+          {
+            "cue": [
+              "옆으로 쓱!",
+              "line_211"
+            ],
+            "props": [
+              "—@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "큰 점부터 같이 해 볼까?",
+              "line_212"
+            ],
+            "motion": "free",
+            "gesture": "—"
+          }
+        ]
+      },
+      {
+        "title": "아래로 쭉",
+        "steps": [
+          {
+            "cue": [
+              "아래로 쭉!",
+              "line_213"
+            ],
+            "props": [
+              "│@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "큰 점부터 같이 해 볼까?",
+              "line_212"
+            ],
+            "motion": "free",
+            "gesture": "│"
+          }
+        ]
+      },
+      {
+        "title": "동그랗게",
+        "steps": [
+          {
+            "cue": [
+              "동그랗게!",
+              "line_214"
+            ],
+            "props": [
+              "◯@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "큰 점부터 같이 해 볼까?",
+              "line_212"
+            ],
+            "motion": "free",
+            "gesture": "◯"
+          }
+        ]
+      }
+    ],
+    "3_hangul": [
+      {
+        "title": "으",
+        "steps": [
+          {
+            "cue": [
+              "으!",
+              "line_215"
+            ],
+            "props": [
+              "ㅡ@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "큰 점부터 같이 해 볼까?",
+              "line_212"
+            ],
+            "motion": "trace",
+            "gesture": "ㅡ"
+          }
+        ]
+      },
+      {
+        "title": "이",
+        "steps": [
+          {
+            "cue": [
+              "이!",
+              "line_216"
+            ],
+            "props": [
+              "ㅣ@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "큰 점부터 같이 해 볼까?",
+              "line_212"
+            ],
+            "motion": "trace",
+            "gesture": "ㅣ"
+          }
+        ]
+      },
+      {
+        "title": "구불구불",
+        "steps": [
+          {
+            "cue": [
+              "구불구불!",
+              "line_217"
+            ],
+            "props": [
+              "⌒@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "큰 점부터 같이 해 볼까?",
+              "line_212"
+            ],
+            "motion": "trace",
+            "gesture": "⌒"
+          }
+        ]
+      }
+    ],
+    "3_english": [
+      {
+        "title": "아래로 쭉",
+        "steps": [
+          {
+            "cue": [
+              "아래로 쭉!",
+              "line_213"
+            ],
+            "props": [
+              "│@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "큰 점부터 같이 해 볼까?",
+              "line_212"
+            ],
+            "motion": "trace",
+            "gesture": "│"
+          }
+        ]
+      },
+      {
+        "title": "구불구불",
+        "steps": [
+          {
+            "cue": [
+              "구불구불!",
+              "line_217"
+            ],
+            "props": [
+              "⌒@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "큰 점부터 같이 해 볼까?",
+              "line_212"
+            ],
+            "motion": "trace",
+            "gesture": "⌒"
+          }
+        ]
+      },
+      {
+        "title": "동그랗게",
+        "steps": [
+          {
+            "cue": [
+              "동그랗게!",
+              "line_214"
+            ],
+            "props": [
+              "◯@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "큰 점부터 같이 해 볼까?",
+              "line_212"
+            ],
+            "motion": "trace",
+            "gesture": "◯"
+          }
+        ]
+      }
+    ],
+    "3_numbers": [
+      {
+        "title": "일",
+        "steps": [
+          {
+            "cue": [
+              "일!",
+              "line_218"
+            ],
+            "props": [
+              "1@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "큰 점부터 같이 해 볼까?",
+              "line_212"
+            ],
+            "motion": "trace",
+            "gesture": "1"
+          }
+        ]
+      },
+      {
+        "title": "옆으로 쓱",
+        "steps": [
+          {
+            "cue": [
+              "옆으로 쓱!",
+              "line_211"
+            ],
+            "props": [
+              "—@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "큰 점부터 같이 해 볼까?",
+              "line_212"
+            ],
+            "motion": "trace",
+            "gesture": "—"
+          }
+        ]
+      },
+      {
+        "title": "구불구불",
+        "steps": [
+          {
+            "cue": [
+              "구불구불!",
+              "line_217"
+            ],
+            "props": [
+              "⌒@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "큰 점부터 같이 해 볼까?",
+              "line_212"
+            ],
+            "motion": "trace",
+            "gesture": "⌒"
+          }
+        ]
+      }
+    ],
+    "4_hangul": [
+      {
+        "title": "미음",
+        "steps": [
+          {
+            "cue": [
+              "미음!",
+              "line_203"
+            ],
+            "props": [
+              "ㅁ@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "큰 점부터 같이 해 볼까?",
+              "line_212"
+            ],
+            "motion": "trace",
+            "gesture": "ㅁ"
+          }
+        ]
+      },
+      {
+        "title": "오",
+        "steps": [
+          {
+            "cue": [
+              "오!",
+              "line_205"
+            ],
+            "props": [
+              "ㅗ@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "큰 점부터 같이 해 볼까?",
+              "line_212"
+            ],
+            "motion": "trace",
+            "gesture": "ㅗ"
+          }
+        ]
+      },
+      {
+        "title": "아",
+        "steps": [
+          {
+            "cue": [
+              "아!",
+              "line_207"
+            ],
+            "props": [
+              "ㅏ@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "큰 점부터 같이 해 볼까?",
+              "line_212"
+            ],
+            "motion": "trace",
+            "gesture": "ㅏ"
+          }
+        ]
+      }
+    ],
+    "4_english": [
+      {
+        "title": "에이",
+        "steps": [
+          {
+            "cue": [
+              "에이!",
+              "line_209"
+            ],
+            "props": [
+              "A@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "큰 점부터 같이 해 볼까?",
+              "line_212"
+            ],
+            "motion": "trace",
+            "gesture": "A"
+          }
+        ]
+      },
+      {
+        "title": "비",
+        "steps": [
+          {
+            "cue": [
+              "비!",
+              "line_210"
+            ],
+            "props": [
+              "B@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "큰 점부터 같이 해 볼까?",
+              "line_212"
+            ],
+            "motion": "trace",
+            "gesture": "B"
+          }
+        ]
+      }
+    ],
+    "4_numbers": [
+      {
+        "title": "일",
+        "steps": [
+          {
+            "cue": [
+              "일!",
+              "line_218"
+            ],
+            "props": [
+              "1@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "큰 점부터 같이 해 볼까?",
+              "line_212"
+            ],
+            "motion": "trace",
+            "gesture": "1"
+          }
+        ]
+      },
+      {
+        "title": "이",
+        "steps": [
+          {
+            "cue": [
+              "이!",
+              "line_216"
+            ],
+            "props": [
+              "2@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "큰 점부터 같이 해 볼까?",
+              "line_212"
+            ],
+            "motion": "trace",
+            "gesture": "2"
+          }
+        ]
+      },
+      {
+        "title": "삼",
+        "steps": [
+          {
+            "cue": [
+              "삼!",
+              "line_219"
+            ],
+            "props": [
+              "3@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "큰 점부터 같이 해 볼까?",
+              "line_212"
+            ],
+            "motion": "trace",
+            "gesture": "3"
+          }
+        ]
+      }
+    ],
+    "5_hangul": [
+      {
+        "title": "모",
+        "steps": [
+          {
+            "cue": [
+              "모!",
+              "line_137"
+            ],
+            "props": [
+              "모@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "큰 점부터 같이 해 볼까?",
+              "line_212"
+            ],
+            "motion": "trace",
+            "gesture": "모"
+          }
+        ]
+      },
+      {
+        "title": "마",
+        "steps": [
+          {
+            "cue": [
+              "마!",
+              "line_135"
+            ],
+            "props": [
+              "마@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "큰 점부터 같이 해 볼까?",
+              "line_212"
+            ],
+            "motion": "trace",
+            "gesture": "마"
+          }
+        ]
+      },
+      {
+        "title": "배",
+        "steps": [
+          {
+            "cue": [
+              "배!",
+              "line_118"
+            ],
+            "props": [
+              "배@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "큰 점부터 같이 해 볼까?",
+              "line_212"
+            ],
+            "motion": "trace",
+            "gesture": "배"
+          }
+        ]
+      }
+    ],
+    "5_english": [
+      {
+        "title": "에이",
+        "steps": [
+          {
+            "cue": [
+              "에이!",
+              "line_209"
+            ],
+            "props": [
+              "A@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "큰 점부터 같이 해 볼까?",
+              "line_212"
+            ],
+            "motion": "trace",
+            "gesture": "A"
+          }
+        ]
+      },
+      {
+        "title": "비",
+        "steps": [
+          {
+            "cue": [
+              "비!",
+              "line_210"
+            ],
+            "props": [
+              "B@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "큰 점부터 같이 해 볼까?",
+              "line_212"
+            ],
+            "motion": "trace",
+            "gesture": "B"
+          }
+        ]
+      },
+      {
+        "title": "피",
+        "steps": [
+          {
+            "cue": [
+              "피!",
+              "line_220"
+            ],
+            "props": [
+              "P@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "큰 점부터 같이 해 볼까?",
+              "line_212"
+            ],
+            "motion": "trace",
+            "gesture": "P"
+          }
+        ]
+      }
+    ],
+    "5_numbers": [
+      {
+        "title": "삼",
+        "steps": [
+          {
+            "cue": [
+              "삼!",
+              "line_219"
+            ],
+            "props": [
+              "3@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "큰 점부터 같이 해 볼까?",
+              "line_212"
+            ],
+            "motion": "trace",
+            "gesture": "3"
+          }
+        ]
+      },
+      {
+        "title": "사",
+        "steps": [
+          {
+            "cue": [
+              "사!",
+              "line_221"
+            ],
+            "props": [
+              "4@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "큰 점부터 같이 해 볼까?",
+              "line_212"
+            ],
+            "motion": "trace",
+            "gesture": "4"
+          }
+        ]
+      },
+      {
+        "title": "오",
+        "steps": [
+          {
+            "cue": [
+              "오!",
+              "line_205"
+            ],
+            "props": [
+              "5@center"
+            ],
+            "touch": "center",
+            "motion": "show"
+          },
+          {
+            "cue": [
+              "큰 점부터 같이 해 볼까?",
+              "line_212"
+            ],
+            "motion": "trace",
+            "gesture": "5"
+          }
+        ]
+      }
+    ]
+  },
+  "shared": {
+    "hint": [
+      "같이 볼까?",
+      "line_223"
+    ],
+    "meow": [
+      "야옹!",
+      "line_003"
+    ],
+    "dog": [
+      "멍멍!",
+      "line_224"
+    ],
+    "banana": [
+      "Banana!",
+      "line_011"
+    ],
+    "apple": [
+      "Apple!",
+      "line_054"
+    ]
+  }
+}

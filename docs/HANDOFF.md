@@ -1,6 +1,15 @@
 # 꼬마런닝 · 완성본 개발 인수인계
 
-2026-12-08 개편의 연령별 분량·대사·편성·쓰기·이어하기 기준은 [만 2~5세 콘텐츠 기획](AGE_CURRICULUM.md)에 있다. 기존 문항의 배치는 [128개 활동 전환표](ACTIVITY_TRANSITION.md)를 따른다. 아래에는 rc6와 이전 제작 기준을 보관한다. 현재 구현·배포 지점은 rc6이며 이번 변경은 기획 문서다. 개발을 이어갈 때 두 문서의 장면과 전환 판정부터 확인한다.
+## 1.0-rc7 · 연령별 첫 놀이와 복습
+
+2026-12-08 · `development/worksheet` · Godot 4.7.2 · Android 버전 코드 14
+
+- 만 2~5세 × 다섯 메뉴 × 세 장면의 **60개 활동**을 기본 진입에 연결했다. 만 2세 영어는 바나나를 보며 한국어 이름을 듣고, 이어 영어 낱말을 들은 뒤 껍질을 까고 모모에게 먹인다. 만 3세에서는 낱말을 소개하고 찾으며, 만 4~5세는 자모·첫 글자·수 카드·포장 놀이로 확장한다. [콘텐츠 원고](AGE_CURRICULUM.md) · [화면](preview/rc7-banana.jpg)
+- `godot/lesson_book.json`에 장면과 음성 ID를 관리한다. `lesson_page.gd`가 시범·터치·끌어놓기·그림 변화·무음 안내를 맡는다. `round.gd`의 연령/메뉴별 진도와 영어 노출 저장은 새 키를 사용한다. 기존 자료의 동작과 진행 중 판은 보호자 메뉴의 ‘지난 …’ 버튼에서 확인한다. [기존 활동 전환표](ACTIVITY_TRANSITION.md)
+- 세 과목에 자유 카드, 만 4~5세의 글자 카드, 연령별 자유 그리기와 여러 획 따라 그리기를 넣었다. 한국어·영어 안내 223개와 자체 제작 소품을 오프라인 리소스로 포함했다.
+- 테스트는 아래 네 회귀 명령과 `godot --headless --path godot --script res://tests/lesson_flow.gd`를 사용한다. 새 검사는 60개 장면을 다섯 입구로 열어 탭과 끌기를 돌려 보고 무음, 재시작, 완료 기록 중복, 카드와 그리기를 확인한다. 기존 카탈로그 검사에서는 128개 활동을 확인한다.
+- APK SHA-256은 `19d8418f04b195c283d23df3448c1a4a946061ffaf7cd04e3d9e7583abaa55d0`다. 기존 후보와 같은 테스트 인증서로 서명했다. [갤럭시탭용 APK](https://raw.githubusercontent.com/duafyd/kkoma_learning/development/worksheet/trial/momo-apple-arm64.apk) · [Android 배포 안내](ANDROID_RELEASE.md)
+- 다음 실기기 검토는 태블릿 스피커의 음량·대사 간격, 연령별 아이의 첫 동작 이해, 따라 그리기의 체감 난이도다. Google Play 제출 시 공개 배포 인증서를 확정한다.
 
 **2026-12-07 · Godot 1.0-rc6 직접 설치용 APK** · 저장소 `duafyd/kkoma_learning` · 브랜치 `development/worksheet`
 
@@ -42,7 +51,7 @@ godot --headless --path godot --script res://tests/round_flow.gd
 godot --headless --path godot --script res://tests/tap_flow.gd
 ```
 
-1.0-rc6에서 회귀 검사 네 종은 실패 0건입니다. APK의 실제 리소스를 Godot에서 열어 실행한 128개 활동 검사도 실패 0건입니다. APK의 버전 코드는 13, 아키텍처는 arm64-v8a, Android 최소 SDK는 24, 대상 SDK는 36입니다. SHA-256은 `9d64fb4be153a43f35eaff255ffda21981c15f0aa8735be639769bda34336b60`이고, 기존 설치본과 일치하는 인증서 SHA-256은 `f21b2a389e5f5ea5223bef6c4e3d80a88d0c74aa5445cdda64b4d394b946e256`입니다. [후보 APK](https://raw.githubusercontent.com/duafyd/kkoma_learning/development/worksheet/trial/momo-apple-arm64.apk)
+1.0-rc6에서 회귀 검사 네 종은 실패 0건입니다. APK의 실제 리소스를 Godot에서 열어 실행한 128개 활동 검사도 실패 0건입니다. APK의 버전 코드는 13, 아키텍처는 arm64-v8a, Android 최소 SDK는 24, 대상 SDK는 36입니다. SHA-256은 `9d64fb4be153a43f35eaff255ffda21981c15f0aa8735be639769bda34336b60`이고, 기존 설치본과 일치하는 인증서 SHA-256은 `f21b2a389e5f5ea5223bef6c4e3d80a88d0c74aa5445cdda64b4d394b946e256`입니다. [당시 후보 APK](https://raw.githubusercontent.com/duafyd/kkoma_learning/364adff12bac3164607c67ace77afea6ae6ee8a4/trial/momo-apple-arm64.apk)
 
 새 채팅에서는 **duafyd/kkoma_learning의 development/worksheet 최신 브랜치에서 docs/HANDOFF.md와 docs/PRODUCTION_PLAN.md를 읽고 1.0을 이어가**라고 요청하면 됩니다.
 

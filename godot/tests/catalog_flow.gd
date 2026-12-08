@@ -163,7 +163,7 @@ func run() -> void:
 	tap(game.profile.get_child(0 + 1))
 	check(game.chosen_age == 2 and game.page.route_buttons.size() == 5, "First-run age menu failed")
 	check_header(game.page)
-	tap(game.page.route_buttons.bakery)
+	game.start_route("bakery")
 	check_header(game.page)
 	check(game.active_age == 2 and game.deck.size() == 5, "Bakery route fails")
 	var first: Array = game.deck.duplicate()
@@ -172,7 +172,7 @@ func run() -> void:
 	game.enter_home()
 	tap(game.profile_button)
 	tap(game.profile.get_child(4))
-	tap(game.page.route_buttons.bakery)
+	game.start_route("bakery")
 	check(game.active_age == 2 and game.chosen_age == 5 and game.index == 1 and game.deck == first, "Age change reset an active round")
 	for i in range(1, 5):
 		solve(game.page)

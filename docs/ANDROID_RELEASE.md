@@ -8,7 +8,7 @@
 
 이 후보는 앱 ID `org.kkoma.prototype.applemarket`와 기존 테스트 서명을 사용합니다. 기존 테스트판을 사용 중이면 설치 화면에서 **업데이트**를 선택하고 앱을 지우지 않은 상태에서 진행합니다. Godot의 저장 호환 검사는 통과했으며 실제 갤럭시탭 업데이트 결과는 실기기 검수 때 기록합니다.
 
-앱을 열어 처음이라면 연령을 고릅니다. 이전에 중단한 놀이가 있으면 해당 버튼을 눌러 이어갑니다. 과일 가게와 빵집에는 각각 다섯 장, 독립 과목과 따라 쓰기에는 각각 세 장으로 구성된 판이 열립니다. 주문 음성과 그림은 APK에 들어 있습니다.
+앱을 처음 열면 보호자가 연령을 고릅니다. 다섯 메뉴 각각에 첫 만남·같이 해 보기·복습 장면이 있습니다. 이전에 중단한 놀이가 있으면 같은 연령과 메뉴에서 이어갑니다. 기존 후보의 진행 중 주문은 보호자 메뉴에서 엽니다. 안내 음성과 그림은 APK에 들어 있습니다.
 
 ## 빌드와 확인
 
@@ -17,12 +17,12 @@ Godot 4.7.2와 같은 버전의 Android release 템플릿, Android SDK, JDK를 �
 ```sh
 mkdir -p godot/build
 godot --headless --editor --path godot --import
-godot --headless --path godot --export-release "Galaxy Tab" build/momo-1.0-rc6.apk
+godot --headless --path godot --export-release "Galaxy Tab" build/momo-1.0-rc7.apk
 ```
 
 키를 환경 변수로 넘길 때 Godot이 읽는 이름은 `GODOT_ANDROID_KEYSTORE_RELEASE_PATH`, `GODOT_ANDROID_KEYSTORE_RELEASE_USER`, `GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD`입니다.
 
-내보낸 APK는 Android 빌드 도구의 `apksigner verify --print-certs`와 `aapt dump badging`으로 검사합니다. 인수인계의 네 Godot 회귀 검사와 빌드에 포함된 주문·음성 목록을 연결해 확인합니다. 출시 후보에는 검사용 스크립트가 제외됩니다. 패키지 자체를 재검사할 때는 APK의 `assets/` 접두사를 걷어 낸 ZIP을 Godot의 `--main-pack`으로 열고, 저장소의 검증 스크립트를 절대 경로로 지정합니다.
+내보낸 APK는 Android 빌드 도구의 `apksigner verify --print-certs`와 `aapt dump badging`으로 검사합니다. 인수인계의 Godot 회귀 검사로 연령별 새 장면과 빌드에 포함된 그림·음성 목록을 확인합니다. 출시 후보에는 검사용 스크립트가 제외됩니다. 패키지 자체를 재검사할 때는 APK의 `assets/` 접두사를 걷어 낸 ZIP을 Godot의 `--main-pack`으로 열고, 저장소의 검증 스크립트를 절대 경로로 지정합니다.
 
 ## 실기기 검토와 공개 배포
 
@@ -32,17 +32,17 @@ godot --headless --path godot --export-release "Galaxy Tab" build/momo-1.0-rc6.a
 
 ### Google Play 번들 빌드
 
-[미서명 1.0-rc6 AAB 다운로드](https://raw.githubusercontent.com/duafyd/kkoma_learning/development/worksheet/trial/momo-1.0-rc6-unsigned.aab) · SHA-256 `ecb76552f1f6b45b6eb88f8ce1482e39699f7e631d987f0f3769897135504ee4`
+[미서명 1.0-rc7 AAB 다운로드](https://raw.githubusercontent.com/duafyd/kkoma_learning/development/worksheet/trial/momo-1.0-rc7-unsigned.aab) · SHA-256 `47db5d1f962de61ec7f3b5bc249c165b3e11171b608f983e7756d20ad4d353ec`
 
-이 번들은 bundletool 형식 검증을 통과했습니다. 설치 시 내려받는 모듈에 128개 활동이 모두 들어 있으며, 그 모듈에서 추출한 Godot 리소스로 카탈로그 검사가 통과했습니다.
+이 번들은 bundletool 형식 검증을 통과했습니다. 설치 시 내려받는 모듈에 새 장면 60개와 기존 활동용 리소스가 들어 있습니다.
 
 JDK 17, Android SDK 36, Build Tools 36.1.0과 Godot Android Gradle 템플릿을 설치합니다. `Google Play bundle` 프리셋은 AAB를 미서명 상태로 내보냅니다. 업로드 인증서로 서명할 때는 등록 계정의 자격 증명과 배포 정책을 사용합니다.
 
 ```sh
 mkdir -p godot/build
 godot --headless --editor --path godot --import
-godot --headless --path godot --install-android-build-template --export-release "Google Play bundle" build/momo-1.0-rc6-unsigned.aab
-java -jar bundletool.jar validate --bundle=godot/build/momo-1.0-rc6-unsigned.aab
+godot --headless --path godot --install-android-build-template --export-release "Google Play bundle" build/momo-1.0-rc7-unsigned.aab
+java -jar bundletool.jar validate --bundle=godot/build/momo-1.0-rc7-unsigned.aab
 ```
 
 ### 스토어 소개 초안
@@ -51,9 +51,9 @@ java -jar bundletool.jar validate --bundle=godot/build/momo-1.0-rc6-unsigned.aab
 
 **짧은 소개** · 모모와 함께 가게를 열고 한글·영어·숫자를 손가락으로 놀아요.
 
-**설명** · 만 2~5세를 위한 갤럭시탭 가로 놀이 앱입니다. 한글 이름표 고르기, 영어 주문 듣기, 숫자 세기와 따라 쓰기를 각각 즐길 수 있습니다. 과일 가게와 빵집에서는 모모의 주문에 맞춰 물건을 담고, 그림을 맞추고, 규칙을 완성합니다. 설치 후에는 인터넷 연결 없이 놀이를 시작하고, 중간에 멈춘 자리를 이어갈 수 있습니다.
+**설명** · 만 2~5세를 위한 갤럭시탭 가로 놀이 앱입니다. 모모가 처음 만나는 낱말을 그림으로 보여 줍니다. 아이는 바나나 껍질을 까고, 소리를 다시 듣고, 딸기를 하나씩 접시에 놓습니다. 과일 가게와 빵집에서는 담기, 모양 만들기, 진열을 즐기고, 언제든 카드와 따라 그리기를 펼칠 수 있습니다. 설치 후에는 인터넷 연결 없이 놀이를 시작하고, 중간에 멈춘 자리를 이어갈 수 있습니다.
 
-[놀이마당](preview/play-menu-07.jpg) · [빵집](preview/bakery-07.jpg) · [한글 따라 쓰기](preview/writing-07.jpg)
+[놀이마당](preview/rc7-home.jpg) · [만 2세 영어](preview/rc7-banana.jpg) · [만 4세 한글](preview/rc7-hangul.jpg)
 
 **등록용 이미지** · [512×512 앱 아이콘](preview/store-icon.png) · [1024×500 홍보 이미지](preview/store-feature.jpg)
 

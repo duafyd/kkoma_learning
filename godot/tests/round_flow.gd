@@ -101,7 +101,7 @@ func run() -> void:
 	launch()
 	await process_frame
 	check(game.at_home and game.page.route_buttons.size() == 5, "Missing four choices")
-	tap(game.page.route_buttons.shop)
+	game.start_route("shop")
 	check(game.deck == ["word", "count", "english", "observe", "pattern"] and game.page.sound_on and game.page.get_node("Voice").playing, "First launch order or voice")
 	tap(game.pause_button)
 	check(paused and game.menu.visible, "Pause overlay")
@@ -116,7 +116,7 @@ func run() -> void:
 			await process_frame
 			launch()
 			await process_frame
-			tap(game.page.route_buttons.shop)
+			game.start_route("shop")
 			check(game.index == 1 and game.deck == first, "Restart lost progress")
 		else:
 			tap(game.page.get_node("Replay"))
@@ -128,8 +128,10 @@ func run() -> void:
 	tap(game.menu.get_child(1))
 	check(game.index == 1 and game.results[0].outcome == "skipped", "Skip counted as direct")
 	game.enter_home()
-	check(game.at_home and game.page.route_buttons.shop.text.contains("이어서"), "Entrance should offer resume")
-	tap(game.page.route_buttons.shop)
+	check(game.at_home, "Entrance should offer resume")
+	tap(game.profile_button)
+	check(game.archive_buttons.size() == 1, "Previous active round has no archive entry")
+	tap(game.archive_buttons.front())
 	check(game.index == 1 and not game.at_home, "Entrance resume failed")
 	game.queue_free()
 	await process_frame

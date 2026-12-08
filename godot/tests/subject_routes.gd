@@ -66,26 +66,26 @@ func run() -> void:
 	launch()
 	await process_frame
 	check(game.page.route_buttons.size() == 5 and game.page.sound_on, "Direct menu or initial sound")
-	tap(game.page.route_buttons.hangul)
+	game.start_route("hangul")
 	finish_card()
 	var pending: String = game.deck[game.index]
 	tap(game.pause_button)
 	tap(game.menu.get_child(2))
-	tap(game.page.route_buttons.english)
+	game.start_route("english")
 	check(game.index == 0 and game.route == "english", "Routes share progress")
 	finish_card()
 	game.queue_free()
 	await process_frame
 	launch()
 	await process_frame
-	tap(game.page.route_buttons.shop)
+	game.start_route("shop")
 	check(game.index == 1 and game.deck[1] == "count", "0.5 save was overwritten")
 	game.enter_home()
-	tap(game.page.route_buttons.hangul)
+	game.start_route("hangul")
 	check(game.index == 1 and game.page.kind == pending, "Subject did not resume after relaunch")
 	game.enter_home()
 	for route in ["hangul", "english", "numbers"]:
-		tap(game.page.route_buttons[route])
+		game.start_route(route)
 		var first: Array = game.deck.duplicate()
 		for i in range(game.index, 3):
 			finish_card()
