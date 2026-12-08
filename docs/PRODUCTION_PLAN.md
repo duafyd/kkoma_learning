@@ -1,5 +1,7 @@
 # 꼬마런닝 1.0 완성본 제작 계획
 
+2026-12-08 개편의 연령별 분량·대사·편성·쓰기·이어하기 기준은 [만 2~5세 콘텐츠 기획](AGE_CURRICULUM.md)에 있다. 기존 문항의 배치는 [128개 활동 전환표](ACTIVITY_TRANSITION.md)를 따른다. 아래에는 rc6와 이전 제작 기준을 보관한다.
+
 2026-12-07 · 저장소 `duafyd/kkoma_learning` · 진행 브랜치 `development/worksheet` · 실행 기준 [1.0-rc6 APK와 인도 기록](ANDROID_RELEASE.md)
 
 ## 완성본을 쓰는 모습
