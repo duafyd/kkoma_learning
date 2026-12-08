@@ -3498,9 +3498,8 @@
               "berry@a",
               "1@topright"
             ],
-            "touch": "center",
-            "motion": "show",
-            "caption": "1"
+            "touch": "a",
+            "motion": "show"
           }
         ]
       },
@@ -3517,9 +3516,8 @@
               "berry@b",
               "2@topright"
             ],
-            "touch": "center",
-            "motion": "show",
-            "caption": "2"
+            "touch": "a",
+            "motion": "show"
           }
         ]
       },
@@ -3537,9 +3535,8 @@
               "berry@mid",
               "3@topright"
             ],
-            "touch": "center",
-            "motion": "show",
-            "caption": "3"
+            "touch": "a",
+            "motion": "show"
           }
         ]
       },
@@ -3558,9 +3555,8 @@
               "berry@c",
               "4@topright"
             ],
-            "touch": "center",
-            "motion": "show",
-            "caption": "4"
+            "touch": "a",
+            "motion": "show"
           }
         ]
       },
@@ -3580,9 +3576,8 @@
               "berry@d",
               "5@topright"
             ],
-            "touch": "center",
-            "motion": "show",
-            "caption": "5"
+            "touch": "a",
+            "motion": "show"
           }
         ]
       }

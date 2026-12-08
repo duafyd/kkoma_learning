@@ -21,6 +21,12 @@ func launch() -> void:
 	game.audio_path = audio_path
 	root.add_child(game)
 
+func close_game() -> void:
+	game.page.stop_voice()
+	game.page.get_node("Done").stop()
+	game.page.get_node("Chime").stop()
+	game.queue_free()
+
 func mouse_at(point: Vector2, down: bool) -> void:
 	var mouse := InputEventMouseButton.new()
 	mouse.position = point
@@ -106,7 +112,7 @@ func run() -> void:
 					check(page.step.cue[0] == "어? 바나나다!" and not muted, "English preceded Korean")
 					await create_timer(page.clock.time_left + 0.08).timeout
 					check(page.step.cue[0] == "Banana!", "Word did not follow Korean")
-					game.queue_free()
+					close_game()
 					await process_frame
 					launch()
 					press(game.page.route_buttons[route])
@@ -116,7 +122,7 @@ func run() -> void:
 				completed += 1
 				if age == 2 and route == "shop" and chapter == 0:
 					var history: int = game.history_log.size()
-					game.queue_free()
+					close_game()
 					await process_frame
 					launch()
 					press(game.page.route_buttons[route])
@@ -132,14 +138,17 @@ func run() -> void:
 				press(game.page.get_node("Sound"))
 			game.show_shelf("cards")
 			check(game.page.reading_cards and game.shelf_entries().size() >= 2, "Missing card shelf")
+			if route == "numbers":
+				check(game.page.props.has(game.page.step.touch) and game.page.props.has("topright"), "Number card lacks focus or numeral")
 			game.next_lesson()
 			game.show_shelf("writing")
 			for i in game.shelf_entries().size():
 				await play_scene(game.page, false, false)
 				game.next_lesson()
 			game.enter_home()
-	game.queue_free()
-	await process_frame
+	close_game()
+	Engine.time_scale = 1
+	await create_timer(0.45).timeout
 	DirAccess.remove_absolute(save_path)
 	DirAccess.remove_absolute(audio_path)
 	print("Curriculum gameplay: %d scenes, %d failures" % [completed, faults])

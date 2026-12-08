@@ -32,9 +32,9 @@ godot --headless --path godot --export-release "Galaxy Tab" build/momo-1.0-rc7.a
 
 ### Google Play 번들 빌드
 
-[미서명 1.0-rc7 AAB 다운로드](https://raw.githubusercontent.com/duafyd/kkoma_learning/development/worksheet/trial/momo-1.0-rc7-unsigned.aab) · SHA-256 `47db5d1f962de61ec7f3b5bc249c165b3e11171b608f983e7756d20ad4d353ec`
+[미서명 1.0-rc7 AAB 다운로드](https://raw.githubusercontent.com/duafyd/kkoma_learning/development/worksheet/trial/momo-1.0-rc7-unsigned.aab) · SHA-256 `5a17355f05bf61805dafb7f8152e5edb4bd1fd74b8a4e1519a791904274e5ddf`
 
-이 번들은 bundletool 형식 검증을 통과했습니다. 설치 시 내려받는 모듈에 새 장면 60개와 기존 활동용 리소스가 들어 있습니다.
+이 번들은 bundletool 형식 검증을 통과했습니다. 설치 시 내려받는 모듈에 새 장면 60개와 기존 활동용 리소스가 들어 있습니다. APK와 AAB에서 추출한 리소스는 각각 60개 장면을 열고 조작하는 연령별 검사를 통과했습니다.
 
 JDK 17, Android SDK 36, Build Tools 36.1.0과 Godot Android Gradle 템플릿을 설치합니다. `Google Play bundle` 프리셋은 AAB를 미서명 상태로 내보냅니다. 업로드 인증서로 서명할 때는 등록 계정의 자격 증명과 배포 정책을 사용합니다.
 

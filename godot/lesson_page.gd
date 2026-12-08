@@ -208,7 +208,12 @@ func start_model(slot: String) -> void:
 	if not props.has(slot):
 		return
 	var item: Control = props[slot]
-	if slot == "window":
+	if reading_cards and subject == "numbers":
+		var waited := 0.0
+		for spot in props:
+			pulse(props[spot], waited)
+			waited += 0.19
+	elif slot == "window":
 		item.scale = Vector2(0.18, 0.18)
 		item.create_tween().tween_property(item, "scale", Vector2.ONE, 0.76).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	elif slot == "a" and script_data.title == "귤 하나, 둘":
