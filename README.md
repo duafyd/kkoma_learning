@@ -6,7 +6,7 @@
 
 ## 갤럭시탭에서 놀이 고르기
 
-[1.0-rc6 APK 받기 · 갤럭시탭 arm64](https://raw.githubusercontent.com/duafyd/kkoma_learning/prototype/worksheet/trial/momo-apple-arm64.apk) · [놀이마당](docs/preview/play-menu-07.jpg) · [빵집](docs/preview/bakery-07.jpg) · [한글 따라 쓰기](docs/preview/writing-07.jpg)
+[1.0-rc6 APK 받기 · 갤럭시탭 arm64](https://raw.githubusercontent.com/duafyd/kkoma_learning/development/worksheet/trial/momo-apple-arm64.apk) · [놀이마당](docs/preview/play-menu-07.jpg) · [빵집](docs/preview/bakery-07.jpg) · [한글 따라 쓰기](docs/preview/writing-07.jpg)
 
 [새 모모와 사과 두 개 담기 · 13초 영상](docs/preview/momo-workbook.mp4) · [학습지 화면](docs/preview/momo-workbook.jpg)
 
@@ -28,7 +28,7 @@ Godot 4.7.2에서 [godot/project.godot](godot/project.godot)을 가져와 **F5(�
 
 ## 이전 브라우저 실험판 실행
 
-[프로토타입 ZIP 받기](https://github.com/duafyd/kkoma_learning/archive/refs/heads/prototype/worksheet.zip). 압축을 풀고 브라우저로 `index.html`을 엽니다. 별도 패키지 설치나 빌드 과정 없이 동작합니다. 로컬 서버에서 확인할 때는 이 디렉터리에서 `python -m http.server 8000`을 실행한 뒤 `http://localhost:8000`을 엽니다.
+[프로토타입 ZIP 받기](https://github.com/duafyd/kkoma_learning/archive/refs/heads/development/worksheet.zip). 압축을 풀고 브라우저로 `index.html`을 엽니다. 별도 패키지 설치나 빌드 과정 없이 동작합니다. 로컬 서버에서 확인할 때는 이 디렉터리에서 `python -m http.server 8000`을 실행한 뒤 `http://localhost:8000`을 엽니다.
 
 1. 보호자가 연령을 고르고 아이가 과일 가게나 빵집을 선택합니다.
 2. **골고루 놀기**는 한글·영어·수학·관찰·규칙을 하나씩 섞은 다섯 장입니다. 과목을 직접 고르면 세 장입니다.
@@ -37,7 +37,7 @@ Godot 4.7.2에서 [godot/project.godot](godot/project.godot)을 가져와 **F5(�
 
 ## 이어서 작업하기
 
-작업 브랜치는 `prototype/worksheet`입니다. 새 채팅에서는 **“duafyd/kkoma_learning의 prototype/worksheet 브랜치에서 docs/HANDOFF.md를 읽고 이어서 작업해”**라고 하면 됩니다. [현재 상태와 검토 항목](docs/HANDOFF.md) · [기존 앱 보관 브랜치](https://github.com/duafyd/kkoma_learning/tree/archive/original-app)
+작업 브랜치는 `development/worksheet`입니다. 새 채팅에서는 **“duafyd/kkoma_learning의 development/worksheet 브랜치에서 docs/HANDOFF.md를 읽고 이어서 작업해”**라고 하면 됩니다. [현재 상태와 검토 항목](docs/HANDOFF.md) · [기존 앱 보관 브랜치](https://github.com/duafyd/kkoma_learning/tree/archive/original-app)
 
 ## 갤럭시탭 에셋 시안
 

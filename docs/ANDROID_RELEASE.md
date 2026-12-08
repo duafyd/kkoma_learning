@@ -4,7 +4,7 @@
 
 ## 설치와 업데이트
 
-갤럭시탭에서 [APK 다운로드](https://raw.githubusercontent.com/duafyd/kkoma_learning/prototype/worksheet/trial/momo-apple-arm64.apk)를 열어 설치합니다. 내려받은 APK를 열 때 Android가 해당 앱의 설치 권한을 요청하면 이번 설치에 사용한 브라우저나 파일 앱에서 허용합니다. 지원 빌드는 64비트 ARM용이며 최소 Android 버전은 7.0입니다.
+갤럭시탭에서 [APK 다운로드](https://raw.githubusercontent.com/duafyd/kkoma_learning/development/worksheet/trial/momo-apple-arm64.apk)를 열어 설치합니다. 내려받은 APK를 열 때 Android가 해당 앱의 설치 권한을 요청하면 이번 설치에 사용한 브라우저나 파일 앱에서 허용합니다. 지원 빌드는 64비트 ARM용이며 최소 Android 버전은 7.0입니다.
 
 이 후보는 앱 ID `org.kkoma.prototype.applemarket`와 기존 테스트 서명을 사용합니다. 기존 테스트판을 사용 중이면 설치 화면에서 **업데이트**를 선택하고 앱을 지우지 않은 상태에서 진행합니다. Godot의 저장 호환 검사는 통과했으며 실제 갤럭시탭 업데이트 결과는 실기기 검수 때 기록합니다.
 
@@ -32,7 +32,7 @@ godot --headless --path godot --export-release "Galaxy Tab" build/momo-1.0-rc6.a
 
 ### Google Play 번들 빌드
 
-[미서명 1.0-rc6 AAB 다운로드](https://raw.githubusercontent.com/duafyd/kkoma_learning/prototype/worksheet/trial/momo-1.0-rc6-unsigned.aab) · SHA-256 `ecb76552f1f6b45b6eb88f8ce1482e39699f7e631d987f0f3769897135504ee4`
+[미서명 1.0-rc6 AAB 다운로드](https://raw.githubusercontent.com/duafyd/kkoma_learning/development/worksheet/trial/momo-1.0-rc6-unsigned.aab) · SHA-256 `ecb76552f1f6b45b6eb88f8ce1482e39699f7e631d987f0f3769897135504ee4`
 
 이 번들은 bundletool 형식 검증을 통과했습니다. 설치 시 내려받는 모듈에 128개 활동이 모두 들어 있으며, 그 모듈에서 추출한 Godot 리소스로 카탈로그 검사가 통과했습니다.
 

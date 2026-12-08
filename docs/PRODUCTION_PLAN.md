@@ -1,6 +1,6 @@
 # 꼬마런닝 1.0 완성본 제작 계획
 
-2026-12-07 · 저장소 `duafyd/kkoma_learning` · 진행 브랜치 `prototype/worksheet` · 실행 기준 [1.0-rc6 APK와 인도 기록](ANDROID_RELEASE.md)
+2026-12-07 · 저장소 `duafyd/kkoma_learning` · 진행 브랜치 `development/worksheet` · 실행 기준 [1.0-rc6 APK와 인도 기록](ANDROID_RELEASE.md)
 
 ## 완성본을 쓰는 모습
 

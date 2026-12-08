@@ -1,6 +1,6 @@
 # 꼬마런닝 · 완성본 개발 인수인계
 
-**2026-12-07 · Godot 1.0-rc6 직접 설치용 APK** · 저장소 `duafyd/kkoma_learning` · 브랜치 `prototype/worksheet`
+**2026-12-07 · Godot 1.0-rc6 직접 설치용 APK** · 저장소 `duafyd/kkoma_learning` · 브랜치 `development/worksheet`
 
 ### 1.0-rc6 말풍선과 음성
 
@@ -40,9 +40,9 @@ godot --headless --path godot --script res://tests/round_flow.gd
 godot --headless --path godot --script res://tests/tap_flow.gd
 ```
 
-1.0-rc6에서 회귀 검사 네 종은 실패 0건입니다. APK의 실제 리소스를 Godot에서 열어 실행한 128개 활동 검사도 실패 0건입니다. APK의 버전 코드는 13, 아키텍처는 arm64-v8a, Android 최소 SDK는 24, 대상 SDK는 36입니다. SHA-256은 `9d64fb4be153a43f35eaff255ffda21981c15f0aa8735be639769bda34336b60`이고, 기존 설치본과 일치하는 인증서 SHA-256은 `f21b2a389e5f5ea5223bef6c4e3d80a88d0c74aa5445cdda64b4d394b946e256`입니다. [후보 APK](https://raw.githubusercontent.com/duafyd/kkoma_learning/prototype/worksheet/trial/momo-apple-arm64.apk)
+1.0-rc6에서 회귀 검사 네 종은 실패 0건입니다. APK의 실제 리소스를 Godot에서 열어 실행한 128개 활동 검사도 실패 0건입니다. APK의 버전 코드는 13, 아키텍처는 arm64-v8a, Android 최소 SDK는 24, 대상 SDK는 36입니다. SHA-256은 `9d64fb4be153a43f35eaff255ffda21981c15f0aa8735be639769bda34336b60`이고, 기존 설치본과 일치하는 인증서 SHA-256은 `f21b2a389e5f5ea5223bef6c4e3d80a88d0c74aa5445cdda64b4d394b946e256`입니다. [후보 APK](https://raw.githubusercontent.com/duafyd/kkoma_learning/development/worksheet/trial/momo-apple-arm64.apk)
 
-새 채팅에서는 **duafyd/kkoma_learning의 prototype/worksheet 최신 브랜치에서 docs/HANDOFF.md와 docs/PRODUCTION_PLAN.md를 읽고 1.0을 이어가**라고 요청하면 됩니다.
+새 채팅에서는 **duafyd/kkoma_learning의 development/worksheet 최신 브랜치에서 docs/HANDOFF.md와 docs/PRODUCTION_PLAN.md를 읽고 1.0을 이어가**라고 요청하면 됩니다.
 
 ## 0.5 재현
 
@@ -86,7 +86,7 @@ godot --headless --path godot --script res://tests/tap_flow.gd
 
 ## 브랜치와 결정
 
-- `prototype/worksheet`에 새 학습 경험을 독립된 HTML로 구성했습니다. `index.html`이 실행 진입점이며 스타일·콘텐츠·상호작용을 포함합니다.
+- 초기 작업에서 새 학습 경험을 독립된 HTML로 구성했습니다. `index.html`이 실행 진입점이며 스타일·콘텐츠·상호작용을 포함합니다.
 - `archive/original-app`은 개편 전 Flutter 앱의 보관 지점입니다. 기준 커밋은 `690dbb81ad09dcaa4aa920e6ea346785fe2dd07a`입니다. 프로토타입을 검토하는 동안 기본 브랜치는 `main`입니다.
 - 사용자는 한글·영어·수학을 기본으로 하고, 같은 활동의 연속 반복을 줄이며, 프로토타입을 먼저 검토한 뒤 기획 문서와 완성본으로 진행하기를 원합니다.
 - 참고 영상은 엘리하이의 [키즈 탭 사용 안내](https://youtu.be/hvNjY6ACWZM)입니다. 약 1분 18초~1분 36초의 과목 선택, 터치 놀이, 수량 비교 흐름을 참고했습니다. 가게와 주문 활동은 이 프로토타입을 위해 만든 설정입니다.
