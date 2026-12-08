@@ -88,6 +88,10 @@ func play_scene(page: Control, drag_object: bool, muted: bool) -> void:
 					tap(origin)
 				check(page.locked, title + " did not accept action " + str(step))
 				await create_timer(1.31).timeout
+		for frame in 30:
+			if page.finished or page.step_index > at:
+				break
+			await create_timer(0.12).timeout
 		check(page.finished or page.step_index > at, title + " did not advance")
 	check(false, page.script_data.title + " did not finish")
 

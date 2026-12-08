@@ -9,6 +9,7 @@
 - 세 과목에 자유 카드, 만 4~5세의 글자 카드, 연령별 자유 그리기와 여러 획 따라 그리기를 넣었다. 한국어·영어 안내 223개와 자체 제작 소품을 오프라인 리소스로 포함했다.
 - 테스트는 아래 네 회귀 명령과 `godot --headless --path godot --script res://tests/lesson_flow.gd`를 사용한다. 새 검사는 60개 장면을 다섯 입구로 열어 탭과 끌기를 돌려 보고 무음, 재시작, 완료 기록 중복, 카드와 그리기를 확인한다. 기존 카탈로그 검사에서는 128개 활동을 확인한다.
 - 소스 회귀 검사 다섯 종에서 실패 0건이었다. GitHub에서 받은 APK와 AAB를 로컬 산출물과 비교했다. APK와 AAB의 게임 리소스를 각각 추출해 돌린 연령별 검사는 둘 다 새 장면 60개를 통과했다. AAB 형식은 bundletool로 검증했다. 수 카드는 물건을 차례로 강조하고 숫자를 한 곳에 표시한다.
+- Android 8.1 API 27 x86_64 에뮬레이터의 가로 960×600 화면에서 rc5 위로 수 카드 보정 전 rc7 시험 APK를 설치했다. 기존 연령·진도와 음소거가 이어졌다. 비행기 모드에서 만 2세의 다섯 첫 놀이와 만 3세 영어·만 4세 한글·만 5세 숫자 첫 놀이를 완료했다. 바나나 장면은 강제 종료 뒤 이어서 마쳤고 귤을 끌어 놓으면 한 개만 옮겨졌다. 에뮬레이터의 System UI가 멈춰 Android 프레임워크를 재시작한 뒤 터치 검사를 진행했다. 최종 arm64 APK와 AAB는 수 카드 보정까지 반영한 리소스로 두 번들 모두 60개 검사를 통과했다. 배포 파일 기준 커밋은 `3ad9028`이다. [한글 완료](preview/android-rc7-hangul.jpg) · [숫자 완료](preview/android-rc7-numbers.jpg)
 - APK SHA-256은 `1ed182bac4a803d6723bf5483c05d75b289bbad437288daa3a4942f5a9a54435`다. 기존 후보와 같은 테스트 인증서로 서명했다. [갤럭시탭용 APK](https://raw.githubusercontent.com/duafyd/kkoma_learning/development/worksheet/trial/momo-apple-arm64.apk) · [Android 배포 안내](ANDROID_RELEASE.md)
 - 다음 실기기 검토는 태블릿 스피커의 음량·대사 간격, 연령별 아이의 첫 동작 이해, 따라 그리기의 체감 난이도다. Google Play 제출 시 공개 배포 인증서를 확정한다.
 
