@@ -31,7 +31,7 @@
 - 새 음성 241개를 실제 WAV로 열고, 129종 경로의 좌표·획을 검사했다. APK 안의 단원 데이터가 소스와 일치하는지도 비교했다. APK에서 게임 리소스를 추출해 실행한 60단원·서가 검사에서 실패 0건이었다.
 - 960×600 데스크톱 렌더링에서 공 낱말 카드·자모 조합·수량 주문을 열어 보았다. 상단 카드 탐색이 다시 듣기·소리 버튼과 겹치던 위치를 고쳤다.
 - Android 8.1 API 27, x86_64 에뮬레이터의 960×600 가로 화면에서 이전 기록이 있는 설치본 위로 새 패키지를 설치했다. 연령 선택, 만 2세 한글 ‘공’의 소개·반복, 쉬기에서 홈으로 복귀, 숫자 ‘하나’의 소개·담기·직접 건네기·완료를 실제 터치로 확인했다. 저장 파일에서도 소개 이력과 수량 1, 단원 완료를 확인했다. [안드로이드 한글](../preview/workbook-android-hangul.png) · [안드로이드 숫자 완료](../preview/workbook-android-number.png)
-- 에뮬레이터의 SwiftShader에서 GL 셰이더 한도 오류가 나 호스트 Mesa 그래픽으로 다시 부팅했다. Android System UI가 ANR을 일으켜 테스트 동안 해당 서비스를 비활성화하고 zygote를 재시작했다. 이후 만 2세 영어 ball의 소개·직접 반복도 눌러 보았다. 이 앱 세션의 Godot·AndroidRuntime 오류 로그는 비어 있었다. [안드로이드 영어](../preview/workbook-android-english.png) 이 환경의 해결 과정은 실제 Galaxy Tab 검증과 구분한다.
+- 에뮬레이터의 SwiftShader에서 GL 셰이더 한도 오류가 나 호스트 Mesa 그래픽으로 다시 부팅했다. Android System UI가 ANR을 일으켜 테스트 동안 해당 서비스를 비활성화하고 zygote를 재시작했다. 이후 만 2세 영어 ball의 소개·직접 반복도 눌러 보았다. 이 앱 세션의 Godot·AndroidRuntime 오류 로그는 비어 있었다. [안드로이드 영어](../preview/workbook-android-english.png) 검수가 끝난 뒤 System UI를 다시 활성화했다. 이 환경의 해결 과정은 실제 Galaxy Tab 검증과 구분한다.
 
 실제 Galaxy Tab에서의 손가락 조작과 스피커, 만 2·3·4·5세 아이의 이해·재미·반복 의사는 사용자 관찰이 필요하다. 자동 완료·조작 검사만으로 학습 효과를 판정하지 않는다. 같은 목표를 다른 그림으로 다시 만나는 분량과 연출의 체감은 아이가 사용한 뒤 계속 편집한다.
 
@@ -43,6 +43,6 @@
 
 [Galaxy Tab arm64 설치본](https://raw.githubusercontent.com/duafyd/kkoma_learning/development/worksheet/trial/momo-workbook-arm64.apk) · [공 낱말 카드](../preview/workbook-word.jpg) · [자모 조합](../preview/workbook-compose.jpg) · [수량 주문](../preview/workbook-number.jpg)
 
-파일 SHA-256은 `d290638ac6fc6bbd81eb7e4dbd38cda76b1ccec1fd727659671d568f72c56616`이다. 기존 직접 설치판과 같은 테스트 인증서로 서명했고, 앱 ID도 같다. 스토어 공개용 업로드 인증서와 AAB는 기존 배포 절차에서 별도로 다룬다.
+파일 SHA-256은 `d290638ac6fc6bbd81eb7e4dbd38cda76b1ccec1fd727659671d568f72c56616`이다. GitHub 커밋 64dae53의 파일을 다시 내려받아 로컬 APK와 바이트 단위로 비교했다. 기존 직접 설치판과 같은 테스트 인증서로 서명했고, 앱 ID도 같다. 스토어 공개용 업로드 인증서와 AAB는 기존 배포 절차에서 별도로 다룬다.
 
 회귀 명령은 `godot --headless --path godot --script res://tests/lesson_flow.gd`와 `res://tests/workbook_input.gd`다. 기존 `round_flow.gd`, `catalog_flow.gd`, `subject_routes.gd`, `tap_flow.gd`도 실행한다. 테스트 마지막에는 오디오를 멈추고 서버가 정리될 시간을 둔다.
