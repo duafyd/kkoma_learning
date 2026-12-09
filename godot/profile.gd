@@ -32,7 +32,10 @@ func _ready() -> void:
 			var lines: PackedStringArray = []
 			for i in range(history.size() - 1, maxi(-1, history.size() - 4), -1):
 				var item: Dictionary = history[i]
-				lines.append("%s · 만 %d세   혼자 %d   도움 %d   건너뛴 놀이 %d" % [item.title, item.age, item.direct, item.helped, item.skipped])
+				if item.has("observation"):
+					lines.append("%s · %s%s" % [item.title, item.observation, " (함께 했어요)" if item.helped else ""])
+				else:
+					lines.append("%s · 만 %d세   혼자 %d   도움 %d   건너뛴 놀이 %d" % [item.title, item.age, item.direct, item.helped, item.skipped])
 			text = "\n".join(lines)
 		var recent := label(text, 23, Rect2(46, 196, 748, 120))
 		recent.vertical_alignment = VERTICAL_ALIGNMENT_TOP

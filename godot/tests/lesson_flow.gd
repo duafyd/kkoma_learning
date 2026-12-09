@@ -1,159 +1,128 @@
 extends SceneTree
 
 const Round := preload("res://round.tscn")
-const Book := preload("res://lesson_book.json")
+const Book := preload("res://workbook.json")
 var faults := 0
-var save_path := "user://lessons_test_%d.cfg" % OS.get_process_id()
-var audio_path := "user://lessons_audio_%d.cfg" % OS.get_process_id()
 var game
+var test_save := "user://workbook_test_%d.cfg" % OS.get_process_id()
+var test_audio := "user://workbook_audio_%d.cfg" % OS.get_process_id()
+
+func check(ok: bool, message: String) -> void:
+	if not ok:
+		faults += 1
+		push_error(message)
 
 func _initialize() -> void:
 	run.call_deferred()
 
-func check(value: bool, description: String) -> void:
-	if not value:
-		faults += 1
-		push_error(description)
-
-func launch() -> void:
+func run() -> void:
 	game = Round.instantiate()
-	game.save_path = save_path
-	game.audio_path = audio_path
+	game.save_path = test_save
+	game.audio_path = test_audio
 	root.add_child(game)
-
-func close_game() -> void:
+	await process_frame
+	for age in range(2, 6):
+		game.chosen_age = age
+		for menu in ["hangul","english","numbers","shop","bakery"]:
+			game.pick_route(menu)
+			await process_frame
+			for number in 3:
+				print("route ", age, " ", menu, " ", number)
+				var page = game.page
+				check(page.script_data.id == "%d-%s-%02d" % [age, menu, number + 1], "normal entry id")
+				while page.intro_phase:
+					page.continue_intro()
+				check(not page.finished, "introduction is not completion")
+				var data: Dictionary = page.script_data
+				match data.mode:
+					"explore":
+						page.explore()
+						page.explore()
+						check(not page.finished, "free repetition")
+						page.finish_page(true)
+					"count":
+						var previous: int = page.count
+						page.check_count()
+						check(page.count == previous, "submission preserves quantity")
+						for attempt in 22:
+							if page.count == int(data.target):
+								break
+							page.change_count(1 if page.count < int(data.target) else -1)
+						page.check_count()
+					"choose","match","quantity","compare","pattern":
+						page.answer("wrong")
+						check(not page.finished, "wrong option stays in scene")
+						page.answer(str(data.target))
+					"compose":
+						for part in data.parts:
+							page.add_piece(str(part))
+					"sort":
+						for attempt in 6:
+							if not page.finished:
+								page.sort_to(page.selected_item)
+					"orders":
+						for side in 2:
+							for i in int(data.targets[side]):
+								page.order_change(side, 1)
+						page.check_orders()
+				check(page.finished, "unit complete " + data.id)
+				var size: int = game.history_log.size()
+				game.complete_lesson(false, false)
+				check(game.history_log.size() == size, "no duplicate completion")
+				check(game.saved.get_value(game.lesson_section(menu), "complete", false), "persist completion")
+				if number < 2:
+					game.next_lesson()
+					await process_frame
+			# Cards, letters and every supported path must open through the real shelf.
+			if menu in ["hangul","english","numbers"]:
+				for mode in ["cards","letters","writing"]:
+					if mode == "letters" and menu == "numbers":
+						continue
+					game.show_shelf(mode)
+					await process_frame
+					var entries: Array = game.shelf_entries()
+					print("shelf ", age, " ", menu, " ", mode, " ", entries.size())
+					for i in entries.size():
+						if i not in [0, entries.size() - 1] and age != 5:
+							continue
+						game.lesson_number = i
+						game.open_card()
+						await process_frame
+						var p = game.page
+						while p.intro_phase:
+							p.continue_intro()
+						if p.script_data.mode == "trace":
+							check(p.trace.strokes.size() > 0, "path " + str(p.script_data.target))
+					game.enter_home()
+					await process_frame
+	game.chosen_age = 5
+	game.pick_route("shop")
+	game.lesson_number = 1
+	game.reset_lesson_progress()
+	game.open_card()
+	await process_frame
+	while game.page.intro_phase:
+		game.page.continue_intro()
+	game.page.change_count(-1)
+	var stored: int = game.page.count
+	game.enter_home()
+	game.pick_route("shop")
+	check(game.page.count == stored, "resume exact quantity")
+	game.page.toggle_sound()
+	check(not game.page.sound_on, "mute toggled")
+	game.enter_home()
+	game.pick_route("english")
+	while game.page.intro_phase:
+		game.page.continue_intro()
+	check(not game.page.sound_on, "mute persists across routes")
+	check(game.page.state.get("visual_used", false), "muted action recorded visually")
+	print("WORKBOOK 60 units, shelves and resume, failures=", faults)
 	game.page.stop_voice()
 	game.page.get_node("Done").stop()
 	game.page.get_node("Chime").stop()
 	game.queue_free()
-
-func mouse_at(point: Vector2, down: bool) -> void:
-	var mouse := InputEventMouseButton.new()
-	mouse.position = point
-	mouse.button_index = MOUSE_BUTTON_LEFT
-	mouse.device = InputEvent.DEVICE_ID_EMULATION
-	mouse.pressed = down
-	root.push_input(mouse, true)
-	var touch := InputEventScreenTouch.new()
-	touch.position = point
-	touch.pressed = down
-	root.push_input(touch, true)
-
-func tap(point: Vector2) -> void:
-	mouse_at(point, true)
-	mouse_at(point, false)
-
-func press(node: Control) -> void:
-	tap(node.get_global_rect().get_center())
-
-func swipe(origin: Vector2, destination: Vector2) -> void:
-	mouse_at(origin, true)
-	var motion := InputEventMouseMotion.new()
-	motion.position = destination
-	motion.relative = destination - origin
-	motion.button_mask = MOUSE_BUTTON_MASK_LEFT
-	root.push_input(motion, true)
-	mouse_at(destination, false)
-
-func play_scene(page: Control, drag_object: bool, muted: bool) -> void:
-	for n in 24:
-		var at: int = page.step_index
-		var title: String = page.script_data.title
-		if page.finished:
-			return
-		var step: Dictionary = page.step
-		check(ResourceLoader.exists("res://sound/lessons/" + step.cue[1] + ".wav"), title + " missing audio")
-		check(page.get_node("Voice").playing != muted, title + " wrong audio state")
-		for entry in step.get("props", []):
-			var slot: String = entry.split("@")[1]
-			check(page.props.has(slot), title + " missing prop")
-		match step.motion:
-			"show":
-				await create_timer(maxf(page.clock.time_left + 0.12, 0.18)).timeout
-			"trace":
-				for i in page.trace.strokes.size() * 3:
-					press(page.help_button)
-					if page.finished or page.step_index != at:
-						break
-			"free":
-				tap(Vector2(800, 450))
-				await create_timer(1.16).timeout
-			_:
-				var origin: Vector2 = page.props[step.touch].get_global_rect().get_center()
-				if step.motion == "move" and drag_object:
-					swipe(origin, Vector2(1268, 648))
-					check(not page.locked and page.step_index == at, title + " accepted bad drop")
-					swipe(origin, page.AREAS[step.dest].get_center())
-				else:
-					tap(origin)
-				check(page.locked, title + " did not accept action " + str(step))
-				await create_timer(1.31).timeout
-		for frame in 30:
-			if page.finished or page.step_index > at:
-				break
-			await create_timer(0.12).timeout
-		check(page.finished or page.step_index > at, title + " did not advance")
-	check(false, page.script_data.title + " did not finish")
-
-func run() -> void:
-	Engine.time_scale = 7
-	launch()
 	await process_frame
-	check(game.profile.onboarding and game.page.route_buttons.size() == 5, "Onboarding")
-	var completed := 0
-	for age in range(2, 6):
-		game.select_age(age)
-		for route in game.ROUTES:
-			var expected: Array = Book.data.routes["%d_%s" % [age, route]]
-			press(game.page.route_buttons[route])
-			var muted := age % 2 == 1
-			if game.page.sound_on == muted:
-				press(game.page.get_node("Sound"))
-			for chapter in 3:
-				var page: Control = game.page
-				check(page.script_data.title == expected[chapter].title, "Wrong first rotation or menu")
-				if age == 2 and route == "english" and chapter == 0:
-					check(page.step.cue[0] == "어? 바나나다!" and not muted, "English preceded Korean")
-					await create_timer(page.clock.time_left + 0.08).timeout
-					check(page.step.cue[0] == "Banana!", "Word did not follow Korean")
-					close_game()
-					await process_frame
-					launch()
-					press(game.page.route_buttons[route])
-					page = game.page
-					check(page.step_index == 1 and page.step.cue[0] == "Banana!", "Restart did not restore current introduction")
-				await play_scene(page, chapter % 2 == 1, muted)
-				completed += 1
-				if age == 2 and route == "shop" and chapter == 0:
-					var history: int = game.history_log.size()
-					close_game()
-					await process_frame
-					launch()
-					press(game.page.route_buttons[route])
-					page = game.page
-					check(page.finished and game.history_log.size() == history and page.get_node("Replay").visible, "Restart duplicated completion")
-				press(page.get_node("Replay"))
-			game.enter_home()
-	for age in range(2, 6):
-		game.select_age(age)
-		for route in ["hangul", "english", "numbers"]:
-			game.pick_route(route)
-			if not game.page.sound_on:
-				press(game.page.get_node("Sound"))
-			game.show_shelf("cards")
-			check(game.page.reading_cards and game.shelf_entries().size() >= 2, "Missing card shelf")
-			if route == "numbers":
-				check(game.page.props.has(game.page.step.touch) and game.page.props.has("topright"), "Number card lacks focus or numeral")
-			game.next_lesson()
-			game.show_shelf("writing")
-			for i in game.shelf_entries().size():
-				await play_scene(game.page, false, false)
-				game.next_lesson()
-			game.enter_home()
-	close_game()
-	Engine.time_scale = 1
-	await create_timer(0.45).timeout
-	DirAccess.remove_absolute(save_path)
-	DirAccess.remove_absolute(audio_path)
-	print("Curriculum gameplay: %d scenes, %d failures" % [completed, faults])
+	DirAccess.remove_absolute(test_save)
+	DirAccess.remove_absolute(test_audio)
+	await create_timer(1.2).timeout
 	quit(1 if faults else 0)

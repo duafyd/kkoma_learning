@@ -5,6 +5,9 @@ const Card := preload("res://fruit_card.tscn")
 const Subjects := preload("res://subject_card.tscn")
 const CatalogCard := preload("res://catalog_card.tscn")
 const LessonPage := preload("res://lesson_page.tscn")
+const WorkbookPage := preload("res://workbook_page.tscn")
+const Workbook := preload("res://workbook.json")
+const Paths := preload("res://workbook_paths.json")
 const LessonBook := preload("res://lesson_book.json")
 const Deck := preload("res://round_deck.gd")
 const Profile := preload("res://profile.gd")
@@ -140,7 +143,7 @@ func write_save() -> void:
 		push_error("Could not save play progress: " + error_string(error))
 
 func lesson_section(chosen: String) -> String:
-	return "lesson_%d_%s" % [chosen_age, chosen]
+	return "workbook1_%d_%s" % [chosen_age, chosen]
 
 func pick_route(chosen: String) -> void:
 	route = chosen
@@ -155,76 +158,75 @@ func switch_mode() -> void:
 
 func show_shelf(mode: String) -> void:
 	lesson_mode = mode
-	lesson_number = 0
+	var slot := lesson_section(route) + "_" + mode
+	lesson_number = int(saved.get_value(slot, "scene", 0))
 	lesson_step = 0
-	if mode == "writing":
-		var slot := lesson_section(route) + "_writing"
-		lesson_number = int(saved.get_value(slot, "scene", 0))
-		lesson_step = int(saved.get_value(slot, "step", 0))
 	open_card()
 
 func shelf_entries() -> Array:
-	var slot := "%d_%s" % [chosen_age, route]
-	match lesson_mode:
-		"writing":
-			return LessonBook.data.writing[slot]
-		"letters":
-			return LessonBook.data.cards[route + "_letters"]
-		"cards":
-			var cards: Array = LessonBook.data.cards[route]
-			return cards.slice(0, clampi(chosen_age, 2, 5)) if route == "numbers" else cards
-		_:
-			return LessonBook.data.routes[slot]
+	if lesson_mode == "play":
+		return Workbook.data.routes["%d_%s" % [chosen_age, route]]
+	var entries: Array = []
+	var keys: Array = Workbook.data.cards[route]
+	if lesson_mode == "writing" and chosen_age <= 3:
+		keys = ["—", "│", "◯", "⌒", "zigzag"] if chosen_age == 3 else ["dot"]
+	for key in keys:
+		var entry: Dictionary = Workbook.data.items.get(key, {})
+		var glyph: String = entry.get("symbol", key)
+		var mode := "explore"
+		if lesson_mode == "writing":
+			mode = "free" if chosen_age == 2 else "trace"
+		if mode == "trace" and not Paths.data.has(glyph):
+			continue
+		entries.append({"id": "shelf-" + lesson_mode + "-" + key, "title": entry.get("label", "손가락 그림"),
+			"items": [key] if Workbook.data.items.has(key) else ["ball"], "target": glyph,
+			"mode": mode, "prompt_voice": entry.get("voice", Workbook.data.shared["한 번 더 해 볼까?"]),
+			"prompt": glyph + ("를 써 볼까?" if mode == "trace" else " — 톡 눌러 봐!"),
+			"symbol": glyph if lesson_mode == "letters" or route == "numbers" else "",
+			"letter": lesson_mode == "letters"})
+		if route == "english" and lesson_mode in ["letters", "writing"] and chosen_age >= 4:
+			var lower: Dictionary = entries.back().duplicate(true)
+			lower.id += "-lower"
+			lower.target = glyph.to_lower()
+			lower.symbol = glyph.to_lower()
+			entries.append(lower)
+	return entries
 
 func open_lesson() -> void:
 	active_age = chosen_age
 	var entries := shelf_entries()
 	lesson_number = clampi(lesson_number, 0, entries.size() - 1)
 	lesson_entry = entries[lesson_number]
-	page = LessonPage.instantiate()
-	page.kind = "lesson"
+	page = WorkbookPage.instantiate()
+	page.kind = "workbook"
 	page.subject = route
 	page.script_data = lesson_entry
 	page.reading_cards = lesson_mode in ["cards", "letters"]
-	page.step_index = clampi(lesson_step, 0, lesson_entry.steps.size() - 1)
-	if lesson_mode == "play" and saved.get_value(lesson_section(route), "complete", false):
-		page.step_index = lesson_entry.steps.size() - 1
-		page.restoring_result = true
-	var exposed: Array = saved.get_value("lesson_exposure_%d" % active_age, "heard", [])
-	if lesson_mode == "play" and route == "english" and active_age == 3 and lesson_number == 2 and not page.restoring_result:
-		var primer: Dictionary = LessonBook.data.routes["3_english"][0].steps[3]
-		if not exposed.has(primer.cue[1]):
-			var intro_steps: Array = LessonBook.data.routes["3_english"][0].steps.slice(2, 4)
-			page.script_data = {"title": lesson_entry.title, "steps": intro_steps + lesson_entry.steps}
-			page.step_index = 0
-			page.step_changed.connect(save_lesson_step.bind(intro_steps.size()))
-		else:
-			page.step_changed.connect(save_lesson_step.bind(0))
-	elif lesson_mode == "play":
-		page.step_changed.connect(save_lesson_step.bind(0))
-	elif lesson_mode == "writing":
-		page.step_changed.connect(save_writing_step)
+	var slot := lesson_section(route) + ("_" + lesson_mode if lesson_mode != "play" else "")
+	page.state = saved.get_value(slot, "state", {}).duplicate(true)
+	if page.state.get("id", lesson_entry.id) != lesson_entry.id:
+		page.state = {}
+	page.restoring_result = bool(saved.get_value(slot, "complete", false))
 	page.preferences_path = audio_path
 	page.in_round = true
+	page.checkpoint.connect(func(value: Dictionary):
+		saved.set_value(slot, "scene", lesson_number)
+		saved.set_value(slot, "state", value)
+		write_save())
 	page.exposure.connect(remember_exposure)
 	page.lesson_done.connect(complete_lesson)
 	page.advance_requested.connect(next_lesson)
 	add_child(page)
-	page.get_node("Speaker").text = "모모"
 	if lesson_mode == "play":
-		add_lesson_button("Ⅱ   잠깐 쉬기", Rect2(320, 27, 179, 60), pause_round)
-		if Deck.TOPICS.has(route):
-			add_lesson_button("카드", Rect2(508, 27, 120, 60), show_shelf.bind("cards"))
-			add_lesson_button("따라 그리기", Rect2(638, 27, 177, 60), show_shelf.bind("writing"))
-	elif lesson_mode == "writing":
-		add_lesson_button("놀이로", Rect2(320, 27, 140, 60), pick_route.bind(route))
-		add_lesson_button("다른 그림  →", Rect2(490, 27, 198, 60), next_lesson)
+		add_lesson_button("Ⅱ 쉬기", Rect2(320, 27, 145, 60), pause_round)
 	else:
-		add_lesson_button("놀이로", Rect2(320, 27, 139, 60), pick_route.bind(route))
-		add_lesson_button("다음 카드  →", Rect2(469, 27, 179, 60), next_lesson)
-		if chosen_age >= 4 and route in ["hangul", "english"]:
-			var letters := lesson_mode == "letters"
-			add_lesson_button("낱말 카드" if letters else "글자 카드", Rect2(658, 27, 178, 60), show_shelf.bind("cards" if letters else "letters"))
+		add_lesson_button("책으로", Rect2(320, 27, 145, 60), pick_route.bind(route))
+		page.get_node("Replay").show()
+	if Deck.TOPICS.has(route):
+		add_lesson_button("낱말" if route != "numbers" else "수 카드", Rect2(475, 27, 130, 60), show_shelf.bind("cards"))
+		add_lesson_button("써 보기", Rect2(615, 27, 145, 60), show_shelf.bind("writing"))
+		if route in ["hangul", "english"]:
+			add_lesson_button("글자", Rect2(770, 27, 115, 60), show_shelf.bind("letters"))
 
 func add_lesson_button(caption: String, bounds: Rect2, action: Callable) -> Button:
 	var button := make_button(caption, bounds, action)
@@ -256,9 +258,7 @@ func remember_exposure(_title: String, voice_key: String, heard: bool) -> void:
 		write_save()
 
 func complete_lesson(assisted: bool, visual_help: bool) -> void:
-	if lesson_mode != "play":
-		return
-	var slot := lesson_section(route)
+	var slot := lesson_section(route) + ("_" + lesson_mode if lesson_mode != "play" else "")
 	if not saved.get_value(slot, "complete", false):
 		saved.set_value(slot, "scene", lesson_number)
 		saved.set_value(slot, "complete", true)
@@ -271,12 +271,14 @@ func complete_lesson(assisted: bool, visual_help: bool) -> void:
 		if assisted:
 			practice.append(lesson_number)
 		saved.set_value(slot, "practice", practice)
-		var summary := {"title": lesson_entry.title, "age": active_age, "direct": int(not assisted and not visual_help), "helped": int(assisted or visual_help), "skipped": 0}
+		var summary := {"title": lesson_entry.title, "observation": page.state.get("observation", "카드를 만졌어요"), "age": active_age, "direct": int(not assisted and not visual_help), "helped": int(assisted or visual_help), "skipped": 0}
 		history_log.append(summary)
 		if history_log.size() > 30:
 			history_log.pop_front()
 		saved.set_value("profile", "history", history_log)
 		write_save()
+	if lesson_mode != "play":
+		return
 	if is_instance_valid(page):
 		add_lesson_button("또 해 보기", Rect2(427, 695, 238, 72), repeat_lesson)
 		add_lesson_button("집으로", Rect2(680, 695, 166, 72), enter_home)
@@ -293,6 +295,7 @@ func reset_lesson_progress() -> void:
 	saved.set_value(slot, "scene", lesson_number)
 	saved.set_value(slot, "step", 0)
 	saved.set_value(slot, "complete", false)
+	saved.set_value(slot, "state", {"variant": bool(randi() % 2)})
 	write_save()
 
 func next_lesson() -> void:
@@ -318,8 +321,11 @@ func next_lesson() -> void:
 	else:
 		lesson_number = (lesson_number + 1) % shelf_entries().size()
 		lesson_step = 0
-		if lesson_mode == "writing":
-			save_writing_step(0)
+		var shelf_slot := lesson_section(route) + "_" + lesson_mode
+		saved.set_value(shelf_slot, "scene", lesson_number)
+		saved.set_value(shelf_slot, "state", {})
+		saved.set_value(shelf_slot, "complete", false)
+		write_save()
 	open_card()
 
 func clear_extra_buttons() -> void:

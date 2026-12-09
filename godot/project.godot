@@ -1,7 +1,10 @@
 config_version=5
 
 [application]
-config/name="꼬마런닝 · 모모의 사과 주문"
+config/name="꼬마런닝 · 모모의 학습지"
+boot_splash/image="res://art/launcher.png"
+boot_splash/bg_color=Color(1,0.95,0.83,1)
+boot_splash/fullsize=false
 run/main_scene="res://round.tscn"
 config/features=PackedStringArray("4.7","GL Compatibility")
 config/icon="res://art/launcher.png"

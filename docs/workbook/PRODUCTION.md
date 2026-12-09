@@ -1,6 +1,6 @@
 # 전체 제작 순서와 인수 기준
 
-작업 브랜치는 `development/worksheet`, 현행 실행 기준은 `e081007`의 rc7이다. 옛 콘텐츠 참조 브랜치는 `archive/original-app`이다. 이번 인계에서 완료한 항목은 콘텐츠 기획이다. 아래 제작·검수 항목은 모두 예정 상태로 시작한다.
+작업 브랜치는 `development/worksheet`, 현행 실행 기준은 `e081007`의 rc7이다. 옛 콘텐츠 참조 브랜치는 `archive/original-app`이다. 1.1-rc1의 개발·검수 결과는 [구현 기록](IMPLEMENTATION.md)에 있다. 아래 작업표는 범위와 확인 기준으로 계속 사용한다.
 
 ## 원고 한 장을 만드는 법
 

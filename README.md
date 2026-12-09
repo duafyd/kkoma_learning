@@ -1,5 +1,12 @@
 # 꼬마런닝 · 오늘의 가게
 
+한글·숫자·영어의 그림 카드, 글자·수량 문제, 손가락 쓰기와 과일 가게·빵집을 담은 Galaxy Tab용 학습 놀이입니다. 1.1-rc1의 실행 범위와 확인 결과는 [콘텐츠 개편 실행 기록](docs/workbook/IMPLEMENTATION.md)에 있습니다. 새 채팅에서는 [인수인계](docs/HANDOFF.md)부터 읽습니다.
+
+[새 학습지 APK](https://raw.githubusercontent.com/duafyd/kkoma_learning/development/worksheet/trial/momo-workbook-arm64.apk)
+
+## 이전 설치본 안내
+
+
 다음 버전의 [기초 학습지 개편 기획](docs/workbook/README.md)에는 만 2~5세 전체 단원과 제작 순서가 있습니다.
 
 만 2~5세가 갤럭시탭에서 모모와 함께 하는 오프라인 학습 놀이입니다. 한글·영어·수학·과일 가게·빵집 중 하나를 골라 시작합니다. 연령마다 다섯 메뉴에 첫 만남, 같이 해 보기, 복습 장면을 세 편씩 담았습니다.

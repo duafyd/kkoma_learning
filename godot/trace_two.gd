@@ -4,7 +4,9 @@ signal completed(assisted: bool)
 signal stroke_paused
 signal stroke_started
 
+const WORKBOOK_PATHS := preload("res://workbook_paths.json")
 var glyph := "2"
+var workbook_path := false
 var paper: StyleBox
 
 var path: PackedVector2Array
@@ -20,6 +22,15 @@ var done := false
 var forgiving := false
 
 func _ready() -> void:
+	if workbook_path and WORKBOOK_PATHS.data.has(glyph):
+		for stroke in WORKBOOK_PATHS.data[glyph]:
+			var coordinates: Array = []
+			for point in stroke:
+				coordinates.append([point[0] * 532, point[1] * 349])
+			strokes.append(bake(coordinates))
+		path = strokes[0]
+		replay_guide()
+		return
 	var multiple := {
 		"A": [[[156,276],[265,61]],[[265,61],[379,276]],[[193,199],[338,199]]],
 		"B": [[[184,64],[184,278]],[[184,64],[302,64],[351,84],[361,119],[343,151],[303,167],[184,167]],[[184,167],[311,167],[362,193],[372,227],[351,263],[307,278],[184,278]]],

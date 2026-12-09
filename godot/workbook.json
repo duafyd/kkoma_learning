@@ -1,0 +1,2762 @@
+{
+  "routes": {
+    "2_hangul": [
+      {
+        "id": "2-hangul-01",
+        "title": "공",
+        "mode": "explore",
+        "items": [
+          "ball"
+        ],
+        "prompt": "공을 톡! 데굴데굴 굴려 볼까?",
+        "prompt_voice": "wb_c8a2d82fc2ed"
+      },
+      {
+        "id": "2-hangul-02",
+        "title": "모자",
+        "mode": "explore",
+        "items": [
+          "hat"
+        ],
+        "prompt": "모자야! 한 번 써 볼까?",
+        "prompt_voice": "wb_bbed2bfb1f61"
+      },
+      {
+        "id": "2-hangul-03",
+        "title": "사과",
+        "mode": "explore",
+        "items": [
+          "apple"
+        ],
+        "prompt": "사과를 꺼내 볼까?",
+        "prompt_voice": "wb_a2760144be29"
+      }
+    ],
+    "3_hangul": [
+      {
+        "id": "3-hangul-01",
+        "title": "가방과 모자",
+        "mode": "choose",
+        "items": [
+          "bag",
+          "hat"
+        ],
+        "target": "hat",
+        "prompt": "모자를 찾아서 모모에게 줄래?",
+        "prompt_voice": "wb_5024959163c8"
+      },
+      {
+        "id": "3-hangul-02",
+        "title": "나무와 나비의 나",
+        "mode": "match",
+        "items": [
+          "tree",
+          "butterfly"
+        ],
+        "target": "나",
+        "options": [
+          "나",
+          "모"
+        ],
+        "prompt": "나무, 나비. 앞에 같은 나가 있네!",
+        "prompt_voice": "wb_a3bd5f82e0a8"
+      },
+      {
+        "id": "3-hangul-03",
+        "title": "사과 이름표",
+        "mode": "match",
+        "items": [
+          "apple",
+          "hat"
+        ],
+        "target": "사과",
+        "options": [
+          "사과",
+          "모자"
+        ],
+        "prompt": "사과에 이름표를 붙여 볼까?",
+        "prompt_voice": "wb_a34ed2b1f48b"
+      }
+    ],
+    "4_hangul": [
+      {
+        "id": "4-hangul-01",
+        "title": "기역과 가방",
+        "mode": "match",
+        "items": [
+          "h0"
+        ],
+        "target": "ㄱ",
+        "options": [
+          "ㄱ",
+          "ㄴ"
+        ],
+        "prompt": "가방의 가에 기역이 있네!",
+        "prompt_voice": "wb_a33cf2e70e11"
+      },
+      {
+        "id": "4-hangul-02",
+        "title": "아와 오",
+        "mode": "match",
+        "items": [
+          "h14",
+          "h16"
+        ],
+        "target": "ㅏ",
+        "options": [
+          "ㅏ",
+          "ㅗ"
+        ],
+        "prompt": "아, 오! 아와 같은 모음을 찾아볼까?",
+        "prompt_voice": "wb_66bc57aeb267"
+      },
+      {
+        "id": "4-hangul-03",
+        "title": "가와 나",
+        "mode": "compose",
+        "items": [
+          "h24",
+          "h25"
+        ],
+        "parts": [
+          "ㄱ",
+          "ㅏ"
+        ],
+        "target": "가",
+        "options": [
+          "ㄱ",
+          "ㄴ",
+          "ㅏ"
+        ],
+        "prompt": "기역이랑 아를 붙여서 가를 만들자.",
+        "prompt_voice": "wb_7dbb518b3da1"
+      }
+    ],
+    "5_hangul": [
+      {
+        "id": "5-hangul-01",
+        "title": "마와 모",
+        "mode": "compose",
+        "items": [
+          "h29",
+          "h26"
+        ],
+        "parts": [
+          "ㅁ",
+          "ㅗ"
+        ],
+        "target": "모",
+        "options": [
+          "ㅁ",
+          "ㅏ",
+          "ㅗ"
+        ],
+        "prompt": "미음에 오를 붙이면 모!",
+        "prompt_voice": "wb_755679404946"
+      },
+      {
+        "id": "5-hangul-02",
+        "title": "나비 이름표",
+        "mode": "compose",
+        "items": [
+          "butterfly",
+          "tree"
+        ],
+        "parts": [
+          "나",
+          "비"
+        ],
+        "target": "나비",
+        "options": [
+          "비",
+          "나",
+          "무"
+        ],
+        "prompt": "나와 비를 차례로 붙여 볼까?",
+        "prompt_voice": "wb_f6876b0b7634"
+      },
+      {
+        "id": "5-hangul-03",
+        "title": "간판 읽기",
+        "mode": "match",
+        "items": [
+          "h43",
+          "h45"
+        ],
+        "target": "사과",
+        "options": [
+          "바다",
+          "사과"
+        ],
+        "prompt": "사과 간판을 찾아볼까?",
+        "hide_picture": true,
+        "prompt_voice": "wb_8ea7b55dcd89"
+      }
+    ],
+    "2_numbers": [
+      {
+        "id": "2-numbers-01",
+        "title": "하나",
+        "mode": "count",
+        "items": [
+          "strawberry"
+        ],
+        "target": 1,
+        "start": 0,
+        "prompt": "딸기 하나를 접시에 놓아 볼까?",
+        "prompt_voice": "wb_11948c7ea7c4"
+      },
+      {
+        "id": "2-numbers-02",
+        "title": "하나, 둘",
+        "mode": "count",
+        "items": [
+          "strawberry"
+        ],
+        "target": 2,
+        "start": 0,
+        "prompt": "딸기를 하나씩 놓아 보자.",
+        "prompt_voice": "wb_f28aa678b507"
+      },
+      {
+        "id": "2-numbers-03",
+        "title": "한 자리에 하나",
+        "mode": "count",
+        "items": [
+          "sock"
+        ],
+        "target": 2,
+        "start": 0,
+        "prompt": "두 자리에 양말을 하나씩 놓자.",
+        "slots": true,
+        "prompt_voice": "wb_6aa7c02f8937"
+      }
+    ],
+    "3_numbers": [
+      {
+        "id": "3-numbers-01",
+        "title": "둘과 셋",
+        "mode": "count",
+        "items": [
+          "apple"
+        ],
+        "target": 3,
+        "start": 0,
+        "prompt": "하나씩 놓고 모두 몇 개인지 보자.",
+        "prompt_voice": "wb_4c8660f0098c"
+      },
+      {
+        "id": "3-numbers-02",
+        "title": "하나씩 나누기",
+        "mode": "count",
+        "items": [
+          "carrot"
+        ],
+        "target": 3,
+        "start": 0,
+        "prompt": "세 자리에 당근을 하나씩 놓자.",
+        "slots": true,
+        "prompt_voice": "wb_8fa45b2c6e53"
+      },
+      {
+        "id": "3-numbers-03",
+        "title": "점 주문표",
+        "mode": "count",
+        "items": [
+          "pear"
+        ],
+        "target": 2,
+        "start": 0,
+        "prompt": "점만큼 배를 담아 볼까?",
+        "prompt_voice": "wb_3ad8420811ff"
+      }
+    ],
+    "4_numbers": [
+      {
+        "id": "4-numbers-01",
+        "title": "수 카드 1에서 5",
+        "mode": "quantity",
+        "items": [
+          "apple"
+        ],
+        "target": 3,
+        "options": [
+          2,
+          3,
+          4
+        ],
+        "prompt": "사과를 세고 숫자를 붙여 볼까?",
+        "prompt_voice": "wb_29b175290756"
+      },
+      {
+        "id": "4-numbers-02",
+        "title": "어느 쪽이 많지?",
+        "mode": "compare",
+        "items": [
+          "apple"
+        ],
+        "target": 3,
+        "options": [
+          2,
+          3
+        ],
+        "prompt": "한 개씩 짝지어 보고 많은 쪽을 골라 볼까?",
+        "prompt_voice": "wb_835cde4d086e"
+      },
+      {
+        "id": "4-numbers-03",
+        "title": "수 줄 빈칸",
+        "mode": "match",
+        "items": [
+          "n1",
+          "n2",
+          "n3"
+        ],
+        "target": "3",
+        "options": [
+          "2",
+          "3",
+          "4"
+        ],
+        "prompt": "일, 이, 다음 숫자는?",
+        "sequence": [
+          "1",
+          "2",
+          "?"
+        ],
+        "prompt_voice": "wb_379a9cd28c6c"
+      }
+    ],
+    "5_numbers": [
+      {
+        "id": "5-numbers-01",
+        "title": "여섯에서 열",
+        "mode": "quantity",
+        "items": [
+          "apple"
+        ],
+        "target": 7,
+        "options": [
+          6,
+          7,
+          8
+        ],
+        "prompt": "다섯 개와 두 개! 모두 몇 개일까?",
+        "prompt_voice": "wb_aede1a0e1143"
+      },
+      {
+        "id": "5-numbers-02",
+        "title": "한 개 더, 한 개 덜",
+        "mode": "count",
+        "items": [
+          "cookie"
+        ],
+        "target": 4,
+        "start": 5,
+        "prompt": "쿠키 네 개를 준비해 줄래?",
+        "submit": true,
+        "prompt_voice": "wb_018d5d53e3d1"
+      },
+      {
+        "id": "5-numbers-03",
+        "title": "열 묶음과 낱개",
+        "mode": "count",
+        "items": [
+          "apple"
+        ],
+        "target": 12,
+        "start": 10,
+        "prompt": "열 개 묶음에 두 개를 더 놓아 볼까?",
+        "submit": true,
+        "prompt_voice": "wb_2ac499e5c468"
+      }
+    ],
+    "2_english": [
+      {
+        "id": "2-english-01",
+        "title": "공, ball",
+        "mode": "explore",
+        "items": [
+          "eB"
+        ],
+        "prompt": "공이다! 영어 이름도 들어 볼까?",
+        "prompt_voice": "wb_7bbbb2a45f84"
+      },
+      {
+        "id": "2-english-02",
+        "title": "강아지, dog",
+        "mode": "explore",
+        "items": [
+          "eD"
+        ],
+        "prompt": "강아지네! 쓰다듬어 볼까?",
+        "prompt_voice": "wb_cd47095d3a47"
+      },
+      {
+        "id": "2-english-03",
+        "title": "사과, apple",
+        "mode": "explore",
+        "items": [
+          "eA"
+        ],
+        "prompt": "사과다! 영어 이름도 들어 보자.",
+        "prompt_voice": "wb_7ab175f0d1f8"
+      }
+    ],
+    "3_english": [
+      {
+        "id": "3-english-01",
+        "title": "ball과 dog",
+        "mode": "choose",
+        "items": [
+          "eB",
+          "eD"
+        ],
+        "target": "eB",
+        "prompt": "영어 이름을 듣고 공을 찾아볼까?",
+        "prompt_voice": "wb_3cb5c820fdb9"
+      },
+      {
+        "id": "3-english-02",
+        "title": "apple과 banana",
+        "mode": "choose",
+        "items": [
+          "eA",
+          "banana"
+        ],
+        "target": "eA",
+        "prompt": "영어 이름을 잘 들어봐.",
+        "prompt_voice": "wb_d0b89c5f6a3b"
+      },
+      {
+        "id": "3-english-03",
+        "title": "cat과 dog",
+        "mode": "choose",
+        "items": [
+          "eC",
+          "eD"
+        ],
+        "target": "eD",
+        "prompt": "강아지의 영어 이름을 들어 볼까?",
+        "prompt_voice": "wb_ee6ebb351fbe"
+      }
+    ],
+    "4_english": [
+      {
+        "id": "4-english-01",
+        "title": "A와 apple",
+        "mode": "match",
+        "items": [
+          "eA"
+        ],
+        "target": "A",
+        "options": [
+          "A",
+          "B"
+        ],
+        "prompt": "사과 이름 앞에 A가 있네!",
+        "prompt_voice": "wb_bfda8d59d75b"
+      },
+      {
+        "id": "4-english-02",
+        "title": "B와 ball",
+        "mode": "match",
+        "items": [
+          "eB"
+        ],
+        "target": "B",
+        "options": [
+          "A",
+          "B"
+        ],
+        "prompt": "공 이름 앞의 B를 찾아보자.",
+        "prompt_voice": "wb_e141729b97b2"
+      },
+      {
+        "id": "4-english-03",
+        "title": "대문자와 소문자",
+        "mode": "match",
+        "items": [
+          "eA"
+        ],
+        "target": "a",
+        "options": [
+          "a",
+          "b"
+        ],
+        "prompt": "A와 a! 같은 글자의 두 모양이야.",
+        "symbol": "A",
+        "prompt_voice": "wb_879dc53d6424"
+      }
+    ],
+    "5_english": [
+      {
+        "id": "5-english-01",
+        "title": "대소문자 편지",
+        "mode": "match",
+        "items": [
+          "eD"
+        ],
+        "target": "d",
+        "options": [
+          "c",
+          "d"
+        ],
+        "prompt": "D의 짝 소문자 d를 찾아볼까?",
+        "symbol": "D",
+        "prompt_voice": "wb_9ec17bfdaed8"
+      },
+      {
+        "id": "5-english-02",
+        "title": "첫소리 우체국",
+        "mode": "match",
+        "items": [
+          "eB",
+          "banana"
+        ],
+        "target": "B",
+        "options": [
+          "B",
+          "D"
+        ],
+        "prompt": "Ball, banana. 같은 첫소리의 B를 찾아보자.",
+        "prompt_voice": "wb_813df7c3eda2"
+      },
+      {
+        "id": "5-english-03",
+        "title": "사과 두 개 주세요",
+        "mode": "count",
+        "items": [
+          "eA"
+        ],
+        "target": 2,
+        "start": 0,
+        "prompt": "사과 두 개 주문을 들어 보자.",
+        "order_voice": "wb_9deefb00eaad",
+        "submit": true,
+        "prompt_voice": "wb_41df7e4f6e51"
+      }
+    ],
+    "2_shop": [
+      {
+        "id": "2-shop-01",
+        "title": "사과 그림 카드",
+        "mode": "explore",
+        "items": [
+          "apple"
+        ],
+        "prompt": "사과 그림이랑 사과가 만났네!",
+        "prompt_voice": "wb_89093f075fe0"
+      },
+      {
+        "id": "2-shop-02",
+        "title": "배 한 개",
+        "mode": "count",
+        "items": [
+          "pear"
+        ],
+        "target": 1,
+        "start": 0,
+        "prompt": "배 한 개를 바구니에 담자.",
+        "prompt_voice": "wb_65d122abdcf6"
+      },
+      {
+        "id": "2-shop-03",
+        "title": "바나나 이름표",
+        "mode": "explore",
+        "items": [
+          "banana"
+        ],
+        "prompt": "바나나를 꺼내서 이름표에 놓아 볼까?",
+        "prompt_voice": "wb_2f5e55851a05"
+      }
+    ],
+    "3_shop": [
+      {
+        "id": "3-shop-01",
+        "title": "사과와 배 주문",
+        "mode": "choose",
+        "items": [
+          "apple",
+          "pear"
+        ],
+        "target": "pear",
+        "prompt": "배를 골라서 건네줄래?",
+        "prompt_voice": "wb_522b2e01b826"
+      },
+      {
+        "id": "3-shop-02",
+        "title": "과일 둘",
+        "mode": "count",
+        "items": [
+          "apple"
+        ],
+        "target": 2,
+        "start": 0,
+        "prompt": "점 두 개만큼 과일을 담자.",
+        "prompt_voice": "wb_9da53b1b6a30"
+      },
+      {
+        "id": "3-shop-03",
+        "title": "같은 과일끼리",
+        "mode": "sort",
+        "items": [
+          "apple",
+          "pear",
+          "apple"
+        ],
+        "options": [
+          "apple",
+          "pear"
+        ],
+        "prompt": "사과와 배를 같은 그림 상자에 놓아 보자.",
+        "prompt_voice": "wb_9ccfad8874ff"
+      }
+    ],
+    "4_shop": [
+      {
+        "id": "4-shop-01",
+        "title": "배 이름표",
+        "mode": "match",
+        "items": [
+          "pear"
+        ],
+        "target": "배",
+        "options": [
+          "배",
+          "사과"
+        ],
+        "prompt": "배에 이름표를 붙이자.",
+        "prompt_voice": "wb_5769775c89e8"
+      },
+      {
+        "id": "4-shop-02",
+        "title": "수량 주문",
+        "mode": "count",
+        "items": [
+          "pear"
+        ],
+        "target": 2,
+        "start": 0,
+        "prompt": "숫자 2만큼 배를 담아 볼까?",
+        "submit": true,
+        "prompt_voice": "wb_b7deb365ca73"
+      },
+      {
+        "id": "4-shop-03",
+        "title": "번갈아 진열",
+        "mode": "pattern",
+        "items": [
+          "apple",
+          "pear"
+        ],
+        "sequence": [
+          "apple",
+          "pear",
+          "apple",
+          "pear"
+        ],
+        "target": "apple",
+        "options": [
+          "apple",
+          "pear"
+        ],
+        "prompt": "사과, 배. 다음 과일은?",
+        "prompt_voice": "wb_bdd013e6991b"
+      }
+    ],
+    "5_shop": [
+      {
+        "id": "5-shop-01",
+        "title": "낱말 주문표",
+        "mode": "match",
+        "items": [
+          "apple"
+        ],
+        "target": "사과",
+        "options": [
+          "배",
+          "사과"
+        ],
+        "prompt": "사과 주문 이름표를 찾아보자.",
+        "hide_picture": true,
+        "prompt_voice": "wb_6572a773a227"
+      },
+      {
+        "id": "5-shop-02",
+        "title": "도시락을 고쳐요",
+        "mode": "count",
+        "items": [
+          "pear"
+        ],
+        "target": 2,
+        "start": 3,
+        "prompt": "배 두 개를 준비해 줄래?",
+        "submit": true,
+        "prompt_voice": "wb_85e5d4b67077"
+      },
+      {
+        "id": "5-shop-03",
+        "title": "두 손님 주문",
+        "mode": "orders",
+        "items": [
+          "apple",
+          "pear"
+        ],
+        "targets": [
+          2,
+          3
+        ],
+        "prompt": "두 바구니에 주문한 만큼 담아 보자.",
+        "prompt_voice": "wb_f1ceb2c065b6"
+      }
+    ],
+    "2_bakery": [
+      {
+        "id": "2-bakery-01",
+        "title": "빵 이름 카드",
+        "mode": "explore",
+        "items": [
+          "bread"
+        ],
+        "prompt": "빵이다! 이름 카드를 톡!",
+        "prompt_voice": "wb_7ec68209ca08"
+      },
+      {
+        "id": "2-bakery-02",
+        "title": "쿠키 하나",
+        "mode": "count",
+        "items": [
+          "cookie"
+        ],
+        "target": 1,
+        "start": 0,
+        "prompt": "쿠키 하나를 접시에 놓자.",
+        "prompt_voice": "wb_190620a8c38f"
+      },
+      {
+        "id": "2-bakery-03",
+        "title": "접시마다 하나",
+        "mode": "count",
+        "items": [
+          "cookie"
+        ],
+        "target": 2,
+        "start": 0,
+        "prompt": "두 접시에 쿠키를 하나씩 놓자.",
+        "slots": true,
+        "prompt_voice": "wb_13bcf975b3d5"
+      }
+    ],
+    "3_bakery": [
+      {
+        "id": "3-bakery-01",
+        "title": "빵과 쿠키",
+        "mode": "choose",
+        "items": [
+          "bread",
+          "cookie"
+        ],
+        "target": "cookie",
+        "prompt": "쿠키를 골라 줄래?",
+        "prompt_voice": "wb_8dc1682135ee"
+      },
+      {
+        "id": "3-bakery-02",
+        "title": "쿠키 둘",
+        "mode": "count",
+        "items": [
+          "cookie"
+        ],
+        "target": 2,
+        "start": 0,
+        "prompt": "접시에 쿠키 두 개를 놓자.",
+        "prompt_voice": "wb_d317cbab5557"
+      },
+      {
+        "id": "3-bakery-03",
+        "title": "동그라미와 별",
+        "mode": "choose",
+        "items": [
+          "cookie",
+          "star"
+        ],
+        "target": "star",
+        "prompt": "별 모양을 찾아볼까?",
+        "prompt_voice": "wb_3759f33ed353"
+      }
+    ],
+    "4_bakery": [
+      {
+        "id": "4-bakery-01",
+        "title": "모양 메뉴",
+        "mode": "sort",
+        "items": [
+          "star",
+          "cookie",
+          "star"
+        ],
+        "options": [
+          "cookie",
+          "star"
+        ],
+        "prompt": "같은 모양 메뉴에 쿠키를 놓자.",
+        "prompt_voice": "wb_8ab81b496f18"
+      },
+      {
+        "id": "4-bakery-02",
+        "title": "숫자 집게",
+        "mode": "quantity",
+        "items": [
+          "bread"
+        ],
+        "target": 4,
+        "options": [
+          3,
+          4,
+          5
+        ],
+        "prompt": "빵을 세고 숫자 집게를 붙여 볼까?",
+        "prompt_voice": "wb_279fa7b9b87f"
+      },
+      {
+        "id": "4-bakery-03",
+        "title": "쿠키 줄",
+        "mode": "pattern",
+        "items": [
+          "star",
+          "cookie"
+        ],
+        "sequence": [
+          "star",
+          "cookie",
+          "star",
+          "cookie"
+        ],
+        "target": "star",
+        "options": [
+          "star",
+          "cookie"
+        ],
+        "prompt": "별, 동그라미. 다음 쿠키를 찍어 보자.",
+        "prompt_voice": "wb_66916bbe5786"
+      }
+    ],
+    "5_bakery": [
+      {
+        "id": "5-bakery-01",
+        "title": "봉투 이름표",
+        "mode": "match",
+        "items": [
+          "cookie"
+        ],
+        "target": "쿠키",
+        "options": [
+          "빵",
+          "쿠키"
+        ],
+        "prompt": "쿠키 봉투에 이름표를 붙이자.",
+        "prompt_voice": "wb_25a8afe4e707"
+      },
+      {
+        "id": "5-bakery-02",
+        "title": "쿠키 나누기",
+        "mode": "orders",
+        "items": [
+          "cookie",
+          "cookie"
+        ],
+        "targets": [
+          2,
+          3
+        ],
+        "prompt": "두 손님에게 쿠키를 나눠 볼까?",
+        "prompt_voice": "wb_6015c4724602"
+      },
+      {
+        "id": "5-bakery-03",
+        "title": "묶음 무늬 이어가기",
+        "mode": "pattern",
+        "items": [
+          "star",
+          "cookie"
+        ],
+        "sequence": [
+          "star",
+          "star",
+          "cookie",
+          "star",
+          "star",
+          "cookie"
+        ],
+        "target": "star",
+        "options": [
+          "star",
+          "cookie"
+        ],
+        "prompt": "별, 별, 동그라미. 다음 묶음은?",
+        "prompt_voice": "wb_8df5c38bae3f"
+      }
+    ]
+  },
+  "items": {
+    "h0": {
+      "label": "가방",
+      "picture": "h0",
+      "symbol": "ㄱ",
+      "voice": "wb_cbe92d561b27"
+    },
+    "h1": {
+      "label": "나무",
+      "picture": "h1",
+      "symbol": "ㄴ",
+      "voice": "wb_a5494aeab400"
+    },
+    "h2": {
+      "label": "다리",
+      "picture": "h2",
+      "symbol": "ㄷ",
+      "voice": "wb_d548bc5519d9"
+    },
+    "h3": {
+      "label": "로봇",
+      "picture": "h3",
+      "symbol": "ㄹ",
+      "voice": "wb_8f5231497d66"
+    },
+    "h4": {
+      "label": "모자",
+      "picture": "h4",
+      "symbol": "ㅁ",
+      "voice": "wb_f20029fed987"
+    },
+    "h5": {
+      "label": "바나나",
+      "picture": "h5",
+      "symbol": "ㅂ",
+      "voice": "wb_11ef5a5e2e6f"
+    },
+    "h6": {
+      "label": "사과",
+      "picture": "h6",
+      "symbol": "ㅅ",
+      "voice": "wb_a1ed81b74e09"
+    },
+    "h7": {
+      "label": "오리",
+      "picture": "h7",
+      "symbol": "ㅇ",
+      "voice": "wb_173aead026ea"
+    },
+    "h8": {
+      "label": "자동차",
+      "picture": "h8",
+      "symbol": "ㅈ",
+      "voice": "wb_4ecef112cc11"
+    },
+    "h9": {
+      "label": "치마",
+      "picture": "h9",
+      "symbol": "ㅊ",
+      "voice": "wb_eb33121bff9a"
+    },
+    "h10": {
+      "label": "코끼리",
+      "picture": "h10",
+      "symbol": "ㅋ",
+      "voice": "wb_5ebb76910c5a"
+    },
+    "h11": {
+      "label": "토끼",
+      "picture": "h11",
+      "symbol": "ㅌ",
+      "voice": "wb_14dcabfd1cd7"
+    },
+    "h12": {
+      "label": "포도",
+      "picture": "h12",
+      "symbol": "ㅍ",
+      "voice": "wb_01bb631b164a"
+    },
+    "h13": {
+      "label": "하마",
+      "picture": "h13",
+      "symbol": "ㅎ",
+      "voice": "wb_d359d3f83c29"
+    },
+    "h14": {
+      "label": "아기",
+      "picture": "h14",
+      "symbol": "ㅏ",
+      "voice": "wb_faf1b5078350"
+    },
+    "h15": {
+      "label": "어른",
+      "picture": "h15",
+      "symbol": "ㅓ",
+      "voice": "wb_85215fe04029"
+    },
+    "h16": {
+      "label": "오리",
+      "picture": "h16",
+      "symbol": "ㅗ",
+      "voice": "wb_d22b7c1ca07a"
+    },
+    "h17": {
+      "label": "우산",
+      "picture": "h17",
+      "symbol": "ㅜ",
+      "voice": "wb_88249085c281"
+    },
+    "h18": {
+      "label": "야구",
+      "picture": "h18",
+      "symbol": "ㅑ",
+      "voice": "wb_ab3d272058ed"
+    },
+    "h19": {
+      "label": "여우",
+      "picture": "h19",
+      "symbol": "ㅕ",
+      "voice": "wb_9505c92dcdec"
+    },
+    "h20": {
+      "label": "요트",
+      "picture": "h20",
+      "symbol": "ㅛ",
+      "voice": "wb_32173065e4b6"
+    },
+    "h21": {
+      "label": "유리",
+      "picture": "h21",
+      "symbol": "ㅠ",
+      "voice": "wb_4e154725d5a2"
+    },
+    "h22": {
+      "label": "으쓱",
+      "picture": "h22",
+      "symbol": "ㅡ",
+      "voice": "wb_227e4394040f"
+    },
+    "h23": {
+      "label": "이",
+      "picture": "h23",
+      "symbol": "ㅣ",
+      "voice": "wb_d8f6bb855afe"
+    },
+    "h24": {
+      "label": "가방",
+      "picture": "h24",
+      "symbol": "가",
+      "voice": "wb_20b472e6d4cf"
+    },
+    "h25": {
+      "label": "나무",
+      "picture": "h25",
+      "symbol": "나",
+      "voice": "wb_117bbfd6beb6"
+    },
+    "h26": {
+      "label": "모자",
+      "picture": "h26",
+      "symbol": "모",
+      "voice": "wb_bfa40702169d"
+    },
+    "h27": {
+      "label": "다리",
+      "picture": "h27",
+      "symbol": "다",
+      "voice": "wb_8fff79640464"
+    },
+    "h28": {
+      "label": "라디오",
+      "picture": "h28",
+      "symbol": "라",
+      "voice": "wb_80b739ed172b"
+    },
+    "h29": {
+      "label": "마을",
+      "picture": "h29",
+      "symbol": "마",
+      "voice": "wb_8d2cd09e938a"
+    },
+    "h30": {
+      "label": "바다",
+      "picture": "h30",
+      "symbol": "바",
+      "voice": "wb_4c34770eacfe"
+    },
+    "h31": {
+      "label": "사과",
+      "picture": "h31",
+      "symbol": "사",
+      "voice": "wb_cf59687c6a8a"
+    },
+    "h32": {
+      "label": "아기",
+      "picture": "h32",
+      "symbol": "아",
+      "voice": "wb_faf1b5078350"
+    },
+    "h33": {
+      "label": "자동차",
+      "picture": "h33",
+      "symbol": "자",
+      "voice": "wb_91fc5c37fbf5"
+    },
+    "h34": {
+      "label": "차",
+      "picture": "h34",
+      "symbol": "차",
+      "voice": "wb_7b81d50ba36c"
+    },
+    "h35": {
+      "label": "카메라",
+      "picture": "h35",
+      "symbol": "카",
+      "voice": "wb_91a3c72715b7"
+    },
+    "h36": {
+      "label": "타조",
+      "picture": "h36",
+      "symbol": "타",
+      "voice": "wb_e424418b8bae"
+    },
+    "h37": {
+      "label": "파도",
+      "picture": "h37",
+      "symbol": "파",
+      "voice": "wb_99f248ac6289"
+    },
+    "h38": {
+      "label": "하마",
+      "picture": "h38",
+      "symbol": "하",
+      "voice": "wb_a90e3f294e37"
+    },
+    "h39": {
+      "label": "무",
+      "picture": "h39",
+      "symbol": "무",
+      "voice": "wb_e8e3269a0d11"
+    },
+    "h40": {
+      "label": "과일",
+      "picture": "h40",
+      "symbol": "과",
+      "voice": "wb_a3806d3d30f7"
+    },
+    "h41": {
+      "label": "기차",
+      "picture": "h41",
+      "symbol": "기",
+      "voice": "wb_997192dcdf38"
+    },
+    "h42": {
+      "label": "비",
+      "picture": "h42",
+      "symbol": "비",
+      "voice": "wb_60df46e7bacf"
+    },
+    "h43": {
+      "label": "사과",
+      "picture": "h43",
+      "symbol": "사과",
+      "voice": "wb_e5e1d354388f"
+    },
+    "h44": {
+      "label": "나무",
+      "picture": "h44",
+      "symbol": "나무",
+      "voice": "wb_3be5fc9be576"
+    },
+    "h45": {
+      "label": "바다",
+      "picture": "h45",
+      "symbol": "바다",
+      "voice": "wb_2fe27ef8de13"
+    },
+    "h46": {
+      "label": "사자",
+      "picture": "h46",
+      "symbol": "사자",
+      "voice": "wb_480dd31a6178"
+    },
+    "h47": {
+      "label": "하마",
+      "picture": "h47",
+      "symbol": "하마",
+      "voice": "wb_5eb483c091d0"
+    },
+    "h48": {
+      "label": "나비",
+      "picture": "h48",
+      "symbol": "나비",
+      "voice": "wb_c51c0b272f9f"
+    },
+    "h49": {
+      "label": "아기",
+      "picture": "h49",
+      "symbol": "아기",
+      "voice": "wb_df6fc65e9fa8"
+    },
+    "eA": {
+      "label": "apple",
+      "picture": "eA",
+      "symbol": "A",
+      "voice": "wb_5d046ea60ab5",
+      "ko": "wb_e5e1d354388f",
+      "lower": "a",
+      "letter_voice": "wb_152e4cc67b7c"
+    },
+    "eB": {
+      "label": "ball",
+      "picture": "eB",
+      "symbol": "B",
+      "voice": "wb_7a9864cfb30e",
+      "ko": "wb_735c2f095a87",
+      "lower": "b",
+      "letter_voice": "wb_902e9ff4a7fe"
+    },
+    "eC": {
+      "label": "cat",
+      "picture": "eC",
+      "symbol": "C",
+      "voice": "wb_89040ee3d3a3",
+      "ko": "wb_6f1b203cae3c",
+      "lower": "c",
+      "letter_voice": "wb_b720ec4c7ac4"
+    },
+    "eD": {
+      "label": "dog",
+      "picture": "eD",
+      "symbol": "D",
+      "voice": "wb_a3f9a3361c5d",
+      "ko": "wb_b20d774f22d8",
+      "lower": "d",
+      "letter_voice": "wb_6b61ea75076e"
+    },
+    "eE": {
+      "label": "egg",
+      "picture": "eE",
+      "symbol": "E",
+      "voice": "wb_0f1df2978c23",
+      "ko": "wb_dd81a7793940",
+      "lower": "e",
+      "letter_voice": "wb_a4e41895c17a"
+    },
+    "eF": {
+      "label": "fish",
+      "picture": "eF",
+      "symbol": "F",
+      "voice": "wb_ac749a088747",
+      "ko": "wb_c02ed1f3d68e",
+      "lower": "f",
+      "letter_voice": "wb_f9f5b17b4da9"
+    },
+    "eG": {
+      "label": "goat",
+      "picture": "eG",
+      "symbol": "G",
+      "voice": "wb_02b93b2126ba",
+      "ko": "wb_f116134aa913",
+      "lower": "g",
+      "letter_voice": "wb_87250fc4c714"
+    },
+    "eH": {
+      "label": "hat",
+      "picture": "eH",
+      "symbol": "H",
+      "voice": "wb_1286d9d42e91",
+      "ko": "wb_d592e6a2e4c8",
+      "lower": "h",
+      "letter_voice": "wb_9699bd7d4c80"
+    },
+    "eI": {
+      "label": "igloo",
+      "picture": "eI",
+      "symbol": "I",
+      "voice": "wb_b4c7b4092e2f",
+      "ko": "wb_194fb36e4135",
+      "lower": "i",
+      "letter_voice": "wb_d9b9117c0a96"
+    },
+    "eJ": {
+      "label": "jam",
+      "picture": "eJ",
+      "symbol": "J",
+      "voice": "wb_8e902eff2fcb",
+      "ko": "wb_912f2d6b8bb5",
+      "lower": "j",
+      "letter_voice": "wb_8d1fd0289976"
+    },
+    "eK": {
+      "label": "kite",
+      "picture": "eK",
+      "symbol": "K",
+      "voice": "wb_aedaf6897f41",
+      "ko": "wb_002f0654165e",
+      "lower": "k",
+      "letter_voice": "wb_39c1fd75554f"
+    },
+    "eL": {
+      "label": "lion",
+      "picture": "eL",
+      "symbol": "L",
+      "voice": "wb_ecac14761069",
+      "ko": "wb_480dd31a6178",
+      "lower": "l",
+      "letter_voice": "wb_6844b0465d42"
+    },
+    "eM": {
+      "label": "moon",
+      "picture": "eM",
+      "symbol": "M",
+      "voice": "wb_a02926405c7f",
+      "ko": "wb_df8b775b2ebf",
+      "lower": "m",
+      "letter_voice": "wb_c5a6027fd473"
+    },
+    "eN": {
+      "label": "nest",
+      "picture": "eN",
+      "symbol": "N",
+      "voice": "wb_6a0830afa5c0",
+      "ko": "wb_d9d91043d7b4",
+      "lower": "n",
+      "letter_voice": "wb_f1ce70d4413e"
+    },
+    "eO": {
+      "label": "orange",
+      "picture": "eO",
+      "symbol": "O",
+      "voice": "wb_1f9d604f8c7e",
+      "ko": "wb_03090f50f54b",
+      "lower": "o",
+      "letter_voice": "wb_24b1a7cdeb7e"
+    },
+    "eP": {
+      "label": "pig",
+      "picture": "eP",
+      "symbol": "P",
+      "voice": "wb_fd5984bea960",
+      "ko": "wb_537d562b91b3",
+      "lower": "p",
+      "letter_voice": "wb_50d4e2e3e216"
+    },
+    "eQ": {
+      "label": "queen",
+      "picture": "eQ",
+      "symbol": "Q",
+      "voice": "wb_e557a251071d",
+      "ko": "wb_2015ffe15cd2",
+      "lower": "q",
+      "letter_voice": "wb_85a1449d7706"
+    },
+    "eR": {
+      "label": "rabbit",
+      "picture": "eR",
+      "symbol": "R",
+      "voice": "wb_0e5442835a7c",
+      "ko": "wb_eef1b5c8a822",
+      "lower": "r",
+      "letter_voice": "wb_c1cf208644f6"
+    },
+    "eS": {
+      "label": "sun",
+      "picture": "eS",
+      "symbol": "S",
+      "voice": "wb_ae756b4ac3d4",
+      "ko": "wb_273e883b97e9",
+      "lower": "s",
+      "letter_voice": "wb_ad0577ec7c90"
+    },
+    "eT": {
+      "label": "turtle",
+      "picture": "eT",
+      "symbol": "T",
+      "voice": "wb_0c39aa61a0c8",
+      "ko": "wb_da3103a67ffa",
+      "lower": "t",
+      "letter_voice": "wb_58afd426f085"
+    },
+    "eU": {
+      "label": "umbrella",
+      "picture": "eU",
+      "symbol": "U",
+      "voice": "wb_81e616133535",
+      "ko": "wb_ab27dd653d2d",
+      "lower": "u",
+      "letter_voice": "wb_7210a9990620"
+    },
+    "eV": {
+      "label": "van",
+      "picture": "eV",
+      "symbol": "V",
+      "voice": "wb_838f272c5c7a",
+      "ko": "wb_4a77f79c8246",
+      "lower": "v",
+      "letter_voice": "wb_29026b664ed3"
+    },
+    "eW": {
+      "label": "water",
+      "picture": "eW",
+      "symbol": "W",
+      "voice": "wb_8392d2b75384",
+      "ko": "wb_dd9da758e380",
+      "lower": "w",
+      "letter_voice": "wb_10eef44a5def"
+    },
+    "eX": {
+      "label": "fox",
+      "picture": "eX",
+      "symbol": "X",
+      "voice": "wb_479ae626af0e",
+      "ko": "wb_b7f33f450cce",
+      "lower": "x",
+      "letter_voice": "wb_bfe7a04bea8c"
+    },
+    "eY": {
+      "label": "yo-yo",
+      "picture": "eY",
+      "symbol": "Y",
+      "voice": "wb_ae345f5fd113",
+      "ko": "wb_3336897a0cc5",
+      "lower": "y",
+      "letter_voice": "wb_3a8cbb764c97"
+    },
+    "eZ": {
+      "label": "zebra",
+      "picture": "eZ",
+      "symbol": "Z",
+      "voice": "wb_5c888e423820",
+      "ko": "wb_9a0fca82b30c",
+      "lower": "z",
+      "letter_voice": "wb_3d6662513e4a"
+    },
+    "ball": {
+      "label": "공",
+      "picture": "ball",
+      "symbol": "공",
+      "voice": "wb_735c2f095a87"
+    },
+    "hat": {
+      "label": "모자",
+      "picture": "hat",
+      "symbol": "모자",
+      "voice": "wb_d592e6a2e4c8"
+    },
+    "apple": {
+      "label": "사과",
+      "picture": "apple",
+      "symbol": "사과",
+      "voice": "wb_e5e1d354388f"
+    },
+    "banana": {
+      "label": "바나나",
+      "picture": "banana",
+      "symbol": "바나나",
+      "voice": "wb_40d9abe9cc71",
+      "ko": "wb_40d9abe9cc71",
+      "english_voice": "wb_1d4fa6bb7d8b"
+    },
+    "pear": {
+      "label": "배",
+      "picture": "pear",
+      "symbol": "배",
+      "voice": "wb_fa1e38a4b781"
+    },
+    "bag": {
+      "label": "가방",
+      "picture": "bag",
+      "symbol": "가방",
+      "voice": "wb_37e6433e028e"
+    },
+    "tree": {
+      "label": "나무",
+      "picture": "tree",
+      "symbol": "나무",
+      "voice": "wb_3be5fc9be576"
+    },
+    "butterfly": {
+      "label": "나비",
+      "picture": "butterfly",
+      "symbol": "나비",
+      "voice": "wb_c51c0b272f9f"
+    },
+    "cat": {
+      "label": "고양이",
+      "picture": "cat",
+      "symbol": "고양이",
+      "voice": "wb_6f1b203cae3c"
+    },
+    "dog": {
+      "label": "강아지",
+      "picture": "dog",
+      "symbol": "강아지",
+      "voice": "wb_b20d774f22d8"
+    },
+    "bread": {
+      "label": "빵",
+      "picture": "bread",
+      "symbol": "빵",
+      "voice": "wb_bacc0f21169e"
+    },
+    "cookie": {
+      "label": "쿠키",
+      "picture": "cookie",
+      "symbol": "쿠키",
+      "voice": "wb_690517bf836a"
+    },
+    "star": {
+      "label": "별",
+      "picture": "star",
+      "symbol": "별",
+      "voice": "wb_3d359392e249"
+    },
+    "carrot": {
+      "label": "당근",
+      "picture": "carrot",
+      "symbol": "당근",
+      "voice": "wb_fbb29a47d1a6"
+    },
+    "sock": {
+      "label": "양말",
+      "picture": "sock",
+      "symbol": "양말",
+      "voice": "wb_30cde21d7289"
+    },
+    "strawberry": {
+      "label": "딸기",
+      "picture": "strawberry",
+      "symbol": "딸기",
+      "voice": "wb_b076bf44c883"
+    },
+    "n0": {
+      "label": "0",
+      "picture": "n0",
+      "symbol": "0",
+      "voice": "wb_89b22803ef70"
+    },
+    "n1": {
+      "label": "1",
+      "picture": "n1",
+      "symbol": "1",
+      "voice": "wb_cd22c44e6d06"
+    },
+    "n2": {
+      "label": "2",
+      "picture": "n2",
+      "symbol": "2",
+      "voice": "wb_d8f6bb855afe"
+    },
+    "n3": {
+      "label": "3",
+      "picture": "n3",
+      "symbol": "3",
+      "voice": "wb_366ba6877eb8"
+    },
+    "n4": {
+      "label": "4",
+      "picture": "n4",
+      "symbol": "4",
+      "voice": "wb_cf59687c6a8a"
+    },
+    "n5": {
+      "label": "5",
+      "picture": "n5",
+      "symbol": "5",
+      "voice": "wb_d22b7c1ca07a"
+    },
+    "n6": {
+      "label": "6",
+      "picture": "n6",
+      "symbol": "6",
+      "voice": "wb_ab08c9fa7b70"
+    },
+    "n7": {
+      "label": "7",
+      "picture": "n7",
+      "symbol": "7",
+      "voice": "wb_25bdc6f4e7f9"
+    },
+    "n8": {
+      "label": "8",
+      "picture": "n8",
+      "symbol": "8",
+      "voice": "wb_a1b97e30f5ea"
+    },
+    "n9": {
+      "label": "9",
+      "picture": "n9",
+      "symbol": "9",
+      "voice": "wb_3aefe1749e5c"
+    },
+    "n10": {
+      "label": "10",
+      "picture": "n10",
+      "symbol": "10",
+      "voice": "wb_61434e2b8c08"
+    },
+    "n11": {
+      "label": "11",
+      "picture": "n11",
+      "symbol": "11",
+      "voice": "wb_e64269304311"
+    },
+    "n12": {
+      "label": "12",
+      "picture": "n12",
+      "symbol": "12",
+      "voice": "wb_231754fa6e49"
+    },
+    "n13": {
+      "label": "13",
+      "picture": "n13",
+      "symbol": "13",
+      "voice": "wb_d7ca05b21a27"
+    },
+    "n14": {
+      "label": "14",
+      "picture": "n14",
+      "symbol": "14",
+      "voice": "wb_49f6cdace5c2"
+    },
+    "n15": {
+      "label": "15",
+      "picture": "n15",
+      "symbol": "15",
+      "voice": "wb_59a806afb360"
+    },
+    "n16": {
+      "label": "16",
+      "picture": "n16",
+      "symbol": "16",
+      "voice": "wb_95078c50ea8b"
+    },
+    "n17": {
+      "label": "17",
+      "picture": "n17",
+      "symbol": "17",
+      "voice": "wb_cc944bedccd8"
+    },
+    "n18": {
+      "label": "18",
+      "picture": "n18",
+      "symbol": "18",
+      "voice": "wb_68d182d56d1f"
+    },
+    "n19": {
+      "label": "19",
+      "picture": "n19",
+      "symbol": "19",
+      "voice": "wb_0ed29c6bd0ef"
+    },
+    "n20": {
+      "label": "20",
+      "picture": "n20",
+      "symbol": "20",
+      "voice": "wb_94862733c152"
+    }
+  },
+  "cards": {
+    "hangul": [
+      "h0",
+      "h1",
+      "h2",
+      "h3",
+      "h4",
+      "h5",
+      "h6",
+      "h7",
+      "h8",
+      "h9",
+      "h10",
+      "h11",
+      "h12",
+      "h13",
+      "h14",
+      "h15",
+      "h16",
+      "h17",
+      "h18",
+      "h19",
+      "h20",
+      "h21",
+      "h22",
+      "h23",
+      "h24",
+      "h25",
+      "h26",
+      "h27",
+      "h28",
+      "h29",
+      "h30",
+      "h31",
+      "h32",
+      "h33",
+      "h34",
+      "h35",
+      "h36",
+      "h37",
+      "h38",
+      "h39",
+      "h40",
+      "h41",
+      "h42",
+      "h43",
+      "h44",
+      "h45",
+      "h46",
+      "h47",
+      "h48",
+      "h49"
+    ],
+    "english": [
+      "eA",
+      "eB",
+      "eC",
+      "eD",
+      "eE",
+      "eF",
+      "eG",
+      "eH",
+      "eI",
+      "eJ",
+      "eK",
+      "eL",
+      "eM",
+      "eN",
+      "eO",
+      "eP",
+      "eQ",
+      "eR",
+      "eS",
+      "eT",
+      "eU",
+      "eV",
+      "eW",
+      "eX",
+      "eY",
+      "eZ"
+    ],
+    "numbers": [
+      "n0",
+      "n1",
+      "n2",
+      "n3",
+      "n4",
+      "n5",
+      "n6",
+      "n7",
+      "n8",
+      "n9",
+      "n10",
+      "n11",
+      "n12",
+      "n13",
+      "n14",
+      "n15",
+      "n16",
+      "n17",
+      "n18",
+      "n19",
+      "n20"
+    ]
+  },
+  "shared": {
+    "다시 해 볼까?": "wb_8fe33ab0d6e7",
+    "하나가 더 있네.": "wb_a4b285d45149",
+    "조금 더 놓아 볼까?": "wb_f76886b66e44",
+    "같은 그림을 찾아보자.": "wb_1c3fa99e06a3",
+    "잘 봐. 같이 해 보자.": "wb_39a29be2fc59",
+    "모두 두 개!": "wb_ff3ad8165619",
+    "한 번 더 해 볼까?": "wb_799b2121ab45",
+    "하나": "wb_068a8db47836",
+    "둘": "wb_1ea92761ec5d",
+    "셋": "wb_9bfd443d4bb9",
+    "넷": "wb_94f58c405f15",
+    "다섯": "wb_e7edc0440682",
+    "여섯": "wb_5568df6bd9a8",
+    "일곱": "wb_478b0571a77a",
+    "여덟": "wb_d800ed2f9c4d",
+    "아홉": "wb_dd33338b0228",
+    "열": "wb_ef6a78d54407",
+    "열하나": "wb_680b4da7f038",
+    "열둘": "wb_dab590cef7d9",
+    "열셋": "wb_f7a32a43a986",
+    "열넷": "wb_8793d151cad9",
+    "열다섯": "wb_4ba478e82317",
+    "열여섯": "wb_5773843e9e75",
+    "열일곱": "wb_5bcd85899bfb",
+    "열여덟": "wb_2372ae2f2fe8",
+    "열아홉": "wb_10497168e2e2",
+    "스물": "wb_e19f0633269a"
+  },
+  "voices": {
+    "wb_cbe92d561b27": [
+      "기역",
+      "ko"
+    ],
+    "wb_a5494aeab400": [
+      "니은",
+      "ko"
+    ],
+    "wb_d548bc5519d9": [
+      "디귿",
+      "ko"
+    ],
+    "wb_8f5231497d66": [
+      "리을",
+      "ko"
+    ],
+    "wb_f20029fed987": [
+      "미음",
+      "ko"
+    ],
+    "wb_11ef5a5e2e6f": [
+      "비읍",
+      "ko"
+    ],
+    "wb_a1ed81b74e09": [
+      "시옷",
+      "ko"
+    ],
+    "wb_173aead026ea": [
+      "이응",
+      "ko"
+    ],
+    "wb_4ecef112cc11": [
+      "지읒",
+      "ko"
+    ],
+    "wb_eb33121bff9a": [
+      "치읓",
+      "ko"
+    ],
+    "wb_5ebb76910c5a": [
+      "키읔",
+      "ko"
+    ],
+    "wb_14dcabfd1cd7": [
+      "티읕",
+      "ko"
+    ],
+    "wb_01bb631b164a": [
+      "피읖",
+      "ko"
+    ],
+    "wb_d359d3f83c29": [
+      "히읗",
+      "ko"
+    ],
+    "wb_faf1b5078350": [
+      "아",
+      "ko"
+    ],
+    "wb_85215fe04029": [
+      "어",
+      "ko"
+    ],
+    "wb_d22b7c1ca07a": [
+      "오",
+      "ko"
+    ],
+    "wb_88249085c281": [
+      "우",
+      "ko"
+    ],
+    "wb_ab3d272058ed": [
+      "야",
+      "ko"
+    ],
+    "wb_9505c92dcdec": [
+      "여",
+      "ko"
+    ],
+    "wb_32173065e4b6": [
+      "요",
+      "ko"
+    ],
+    "wb_4e154725d5a2": [
+      "유",
+      "ko"
+    ],
+    "wb_227e4394040f": [
+      "으",
+      "ko"
+    ],
+    "wb_d8f6bb855afe": [
+      "이",
+      "ko"
+    ],
+    "wb_20b472e6d4cf": [
+      "가",
+      "ko"
+    ],
+    "wb_117bbfd6beb6": [
+      "나",
+      "ko"
+    ],
+    "wb_bfa40702169d": [
+      "모",
+      "ko"
+    ],
+    "wb_8fff79640464": [
+      "다",
+      "ko"
+    ],
+    "wb_80b739ed172b": [
+      "라",
+      "ko"
+    ],
+    "wb_8d2cd09e938a": [
+      "마",
+      "ko"
+    ],
+    "wb_4c34770eacfe": [
+      "바",
+      "ko"
+    ],
+    "wb_cf59687c6a8a": [
+      "사",
+      "ko"
+    ],
+    "wb_91fc5c37fbf5": [
+      "자",
+      "ko"
+    ],
+    "wb_7b81d50ba36c": [
+      "차",
+      "ko"
+    ],
+    "wb_91a3c72715b7": [
+      "카",
+      "ko"
+    ],
+    "wb_e424418b8bae": [
+      "타",
+      "ko"
+    ],
+    "wb_99f248ac6289": [
+      "파",
+      "ko"
+    ],
+    "wb_a90e3f294e37": [
+      "하",
+      "ko"
+    ],
+    "wb_e8e3269a0d11": [
+      "무",
+      "ko"
+    ],
+    "wb_a3806d3d30f7": [
+      "과",
+      "ko"
+    ],
+    "wb_997192dcdf38": [
+      "기",
+      "ko"
+    ],
+    "wb_60df46e7bacf": [
+      "비",
+      "ko"
+    ],
+    "wb_e5e1d354388f": [
+      "사과",
+      "ko"
+    ],
+    "wb_3be5fc9be576": [
+      "나무",
+      "ko"
+    ],
+    "wb_2fe27ef8de13": [
+      "바다",
+      "ko"
+    ],
+    "wb_480dd31a6178": [
+      "사자",
+      "ko"
+    ],
+    "wb_5eb483c091d0": [
+      "하마",
+      "ko"
+    ],
+    "wb_c51c0b272f9f": [
+      "나비",
+      "ko"
+    ],
+    "wb_df6fc65e9fa8": [
+      "아기",
+      "ko"
+    ],
+    "wb_5d046ea60ab5": [
+      "Apple",
+      "en"
+    ],
+    "wb_152e4cc67b7c": [
+      "A",
+      "en"
+    ],
+    "wb_7a9864cfb30e": [
+      "Ball",
+      "en"
+    ],
+    "wb_735c2f095a87": [
+      "공",
+      "ko"
+    ],
+    "wb_902e9ff4a7fe": [
+      "B",
+      "en"
+    ],
+    "wb_89040ee3d3a3": [
+      "Cat",
+      "en"
+    ],
+    "wb_6f1b203cae3c": [
+      "고양이",
+      "ko"
+    ],
+    "wb_b720ec4c7ac4": [
+      "C",
+      "en"
+    ],
+    "wb_a3f9a3361c5d": [
+      "Dog",
+      "en"
+    ],
+    "wb_b20d774f22d8": [
+      "강아지",
+      "ko"
+    ],
+    "wb_6b61ea75076e": [
+      "D",
+      "en"
+    ],
+    "wb_0f1df2978c23": [
+      "Egg",
+      "en"
+    ],
+    "wb_dd81a7793940": [
+      "달걀",
+      "ko"
+    ],
+    "wb_a4e41895c17a": [
+      "E",
+      "en"
+    ],
+    "wb_ac749a088747": [
+      "Fish",
+      "en"
+    ],
+    "wb_c02ed1f3d68e": [
+      "물고기",
+      "ko"
+    ],
+    "wb_f9f5b17b4da9": [
+      "F",
+      "en"
+    ],
+    "wb_02b93b2126ba": [
+      "Goat",
+      "en"
+    ],
+    "wb_f116134aa913": [
+      "염소",
+      "ko"
+    ],
+    "wb_87250fc4c714": [
+      "G",
+      "en"
+    ],
+    "wb_1286d9d42e91": [
+      "Hat",
+      "en"
+    ],
+    "wb_d592e6a2e4c8": [
+      "모자",
+      "ko"
+    ],
+    "wb_9699bd7d4c80": [
+      "H",
+      "en"
+    ],
+    "wb_b4c7b4092e2f": [
+      "Igloo",
+      "en"
+    ],
+    "wb_194fb36e4135": [
+      "이글루",
+      "ko"
+    ],
+    "wb_d9b9117c0a96": [
+      "I",
+      "en"
+    ],
+    "wb_8e902eff2fcb": [
+      "Jam",
+      "en"
+    ],
+    "wb_912f2d6b8bb5": [
+      "잼",
+      "ko"
+    ],
+    "wb_8d1fd0289976": [
+      "J",
+      "en"
+    ],
+    "wb_aedaf6897f41": [
+      "Kite",
+      "en"
+    ],
+    "wb_002f0654165e": [
+      "연",
+      "ko"
+    ],
+    "wb_39c1fd75554f": [
+      "K",
+      "en"
+    ],
+    "wb_ecac14761069": [
+      "Lion",
+      "en"
+    ],
+    "wb_6844b0465d42": [
+      "L",
+      "en"
+    ],
+    "wb_a02926405c7f": [
+      "Moon",
+      "en"
+    ],
+    "wb_df8b775b2ebf": [
+      "달",
+      "ko"
+    ],
+    "wb_c5a6027fd473": [
+      "M",
+      "en"
+    ],
+    "wb_6a0830afa5c0": [
+      "Nest",
+      "en"
+    ],
+    "wb_d9d91043d7b4": [
+      "둥지",
+      "ko"
+    ],
+    "wb_f1ce70d4413e": [
+      "N",
+      "en"
+    ],
+    "wb_1f9d604f8c7e": [
+      "Orange",
+      "en"
+    ],
+    "wb_03090f50f54b": [
+      "오렌지",
+      "ko"
+    ],
+    "wb_24b1a7cdeb7e": [
+      "O",
+      "en"
+    ],
+    "wb_fd5984bea960": [
+      "Pig",
+      "en"
+    ],
+    "wb_537d562b91b3": [
+      "돼지",
+      "ko"
+    ],
+    "wb_50d4e2e3e216": [
+      "P",
+      "en"
+    ],
+    "wb_e557a251071d": [
+      "Queen",
+      "en"
+    ],
+    "wb_2015ffe15cd2": [
+      "여왕",
+      "ko"
+    ],
+    "wb_85a1449d7706": [
+      "Q",
+      "en"
+    ],
+    "wb_0e5442835a7c": [
+      "Rabbit",
+      "en"
+    ],
+    "wb_eef1b5c8a822": [
+      "토끼",
+      "ko"
+    ],
+    "wb_c1cf208644f6": [
+      "R",
+      "en"
+    ],
+    "wb_ae756b4ac3d4": [
+      "Sun",
+      "en"
+    ],
+    "wb_273e883b97e9": [
+      "해",
+      "ko"
+    ],
+    "wb_ad0577ec7c90": [
+      "S",
+      "en"
+    ],
+    "wb_0c39aa61a0c8": [
+      "Turtle",
+      "en"
+    ],
+    "wb_da3103a67ffa": [
+      "거북",
+      "ko"
+    ],
+    "wb_58afd426f085": [
+      "T",
+      "en"
+    ],
+    "wb_81e616133535": [
+      "Umbrella",
+      "en"
+    ],
+    "wb_ab27dd653d2d": [
+      "우산",
+      "ko"
+    ],
+    "wb_7210a9990620": [
+      "U",
+      "en"
+    ],
+    "wb_838f272c5c7a": [
+      "Van",
+      "en"
+    ],
+    "wb_4a77f79c8246": [
+      "자동차",
+      "ko"
+    ],
+    "wb_29026b664ed3": [
+      "V",
+      "en"
+    ],
+    "wb_8392d2b75384": [
+      "Water",
+      "en"
+    ],
+    "wb_dd9da758e380": [
+      "물",
+      "ko"
+    ],
+    "wb_10eef44a5def": [
+      "W",
+      "en"
+    ],
+    "wb_479ae626af0e": [
+      "Fox",
+      "en"
+    ],
+    "wb_b7f33f450cce": [
+      "여우",
+      "ko"
+    ],
+    "wb_bfe7a04bea8c": [
+      "X",
+      "en"
+    ],
+    "wb_ae345f5fd113": [
+      "Yo-yo",
+      "en"
+    ],
+    "wb_3336897a0cc5": [
+      "요요",
+      "ko"
+    ],
+    "wb_3a8cbb764c97": [
+      "Y",
+      "en"
+    ],
+    "wb_5c888e423820": [
+      "Zebra",
+      "en"
+    ],
+    "wb_9a0fca82b30c": [
+      "얼룩말",
+      "ko"
+    ],
+    "wb_3d6662513e4a": [
+      "Z",
+      "en"
+    ],
+    "wb_40d9abe9cc71": [
+      "바나나",
+      "ko"
+    ],
+    "wb_fa1e38a4b781": [
+      "배",
+      "ko"
+    ],
+    "wb_37e6433e028e": [
+      "가방",
+      "ko"
+    ],
+    "wb_bacc0f21169e": [
+      "빵",
+      "ko"
+    ],
+    "wb_690517bf836a": [
+      "쿠키",
+      "ko"
+    ],
+    "wb_3d359392e249": [
+      "별",
+      "ko"
+    ],
+    "wb_fbb29a47d1a6": [
+      "당근",
+      "ko"
+    ],
+    "wb_30cde21d7289": [
+      "양말",
+      "ko"
+    ],
+    "wb_b076bf44c883": [
+      "딸기",
+      "ko"
+    ],
+    "wb_1d4fa6bb7d8b": [
+      "Banana!",
+      "en"
+    ],
+    "wb_89b22803ef70": [
+      "영",
+      "ko"
+    ],
+    "wb_cd22c44e6d06": [
+      "일",
+      "ko"
+    ],
+    "wb_366ba6877eb8": [
+      "삼",
+      "ko"
+    ],
+    "wb_ab08c9fa7b70": [
+      "육",
+      "ko"
+    ],
+    "wb_25bdc6f4e7f9": [
+      "칠",
+      "ko"
+    ],
+    "wb_a1b97e30f5ea": [
+      "팔",
+      "ko"
+    ],
+    "wb_3aefe1749e5c": [
+      "구",
+      "ko"
+    ],
+    "wb_61434e2b8c08": [
+      "십",
+      "ko"
+    ],
+    "wb_e64269304311": [
+      "십일",
+      "ko"
+    ],
+    "wb_231754fa6e49": [
+      "십이",
+      "ko"
+    ],
+    "wb_d7ca05b21a27": [
+      "십삼",
+      "ko"
+    ],
+    "wb_49f6cdace5c2": [
+      "십사",
+      "ko"
+    ],
+    "wb_59a806afb360": [
+      "십오",
+      "ko"
+    ],
+    "wb_95078c50ea8b": [
+      "십육",
+      "ko"
+    ],
+    "wb_cc944bedccd8": [
+      "십칠",
+      "ko"
+    ],
+    "wb_68d182d56d1f": [
+      "십팔",
+      "ko"
+    ],
+    "wb_0ed29c6bd0ef": [
+      "십구",
+      "ko"
+    ],
+    "wb_94862733c152": [
+      "이십",
+      "ko"
+    ],
+    "wb_c8a2d82fc2ed": [
+      "공을 톡! 데굴데굴 굴려 볼까?",
+      "ko"
+    ],
+    "wb_bbed2bfb1f61": [
+      "모자야! 한 번 써 볼까?",
+      "ko"
+    ],
+    "wb_a2760144be29": [
+      "사과를 꺼내 볼까?",
+      "ko"
+    ],
+    "wb_5024959163c8": [
+      "모자를 찾아서 모모에게 줄래?",
+      "ko"
+    ],
+    "wb_a3bd5f82e0a8": [
+      "나무, 나비. 앞에 같은 나가 있네!",
+      "ko"
+    ],
+    "wb_a34ed2b1f48b": [
+      "사과에 이름표를 붙여 볼까?",
+      "ko"
+    ],
+    "wb_a33cf2e70e11": [
+      "가방의 가에 기역이 있네!",
+      "ko"
+    ],
+    "wb_66bc57aeb267": [
+      "아, 오! 아와 같은 모음을 찾아볼까?",
+      "ko"
+    ],
+    "wb_7dbb518b3da1": [
+      "기역이랑 아를 붙여서 가를 만들자.",
+      "ko"
+    ],
+    "wb_755679404946": [
+      "미음에 오를 붙이면 모!",
+      "ko"
+    ],
+    "wb_f6876b0b7634": [
+      "나와 비를 차례로 붙여 볼까?",
+      "ko"
+    ],
+    "wb_8ea7b55dcd89": [
+      "사과 간판을 찾아볼까?",
+      "ko"
+    ],
+    "wb_11948c7ea7c4": [
+      "딸기 하나를 접시에 놓아 볼까?",
+      "ko"
+    ],
+    "wb_f28aa678b507": [
+      "딸기를 하나씩 놓아 보자.",
+      "ko"
+    ],
+    "wb_6aa7c02f8937": [
+      "두 자리에 양말을 하나씩 놓자.",
+      "ko"
+    ],
+    "wb_4c8660f0098c": [
+      "하나씩 놓고 모두 몇 개인지 보자.",
+      "ko"
+    ],
+    "wb_8fa45b2c6e53": [
+      "세 자리에 당근을 하나씩 놓자.",
+      "ko"
+    ],
+    "wb_3ad8420811ff": [
+      "점만큼 배를 담아 볼까?",
+      "ko"
+    ],
+    "wb_29b175290756": [
+      "사과를 세고 숫자를 붙여 볼까?",
+      "ko"
+    ],
+    "wb_835cde4d086e": [
+      "한 개씩 짝지어 보고 많은 쪽을 골라 볼까?",
+      "ko"
+    ],
+    "wb_379a9cd28c6c": [
+      "일, 이, 다음 숫자는?",
+      "ko"
+    ],
+    "wb_aede1a0e1143": [
+      "다섯 개와 두 개! 모두 몇 개일까?",
+      "ko"
+    ],
+    "wb_018d5d53e3d1": [
+      "쿠키 네 개를 준비해 줄래?",
+      "ko"
+    ],
+    "wb_2ac499e5c468": [
+      "열 개 묶음에 두 개를 더 놓아 볼까?",
+      "ko"
+    ],
+    "wb_7bbbb2a45f84": [
+      "공이다! 영어 이름도 들어 볼까?",
+      "ko"
+    ],
+    "wb_cd47095d3a47": [
+      "강아지네! 쓰다듬어 볼까?",
+      "ko"
+    ],
+    "wb_7ab175f0d1f8": [
+      "사과다! 영어 이름도 들어 보자.",
+      "ko"
+    ],
+    "wb_3cb5c820fdb9": [
+      "영어 이름을 듣고 공을 찾아볼까?",
+      "ko"
+    ],
+    "wb_d0b89c5f6a3b": [
+      "영어 이름을 잘 들어봐.",
+      "ko"
+    ],
+    "wb_ee6ebb351fbe": [
+      "강아지의 영어 이름을 들어 볼까?",
+      "ko"
+    ],
+    "wb_bfda8d59d75b": [
+      "사과 이름 앞에 A가 있네!",
+      "ko"
+    ],
+    "wb_e141729b97b2": [
+      "공 이름 앞의 B를 찾아보자.",
+      "ko"
+    ],
+    "wb_879dc53d6424": [
+      "A와 a! 같은 글자의 두 모양이야.",
+      "ko"
+    ],
+    "wb_9ec17bfdaed8": [
+      "D의 짝 소문자 d를 찾아볼까?",
+      "ko"
+    ],
+    "wb_813df7c3eda2": [
+      "Ball, banana. 같은 첫소리의 B를 찾아보자.",
+      "ko"
+    ],
+    "wb_9deefb00eaad": [
+      "Two apples, please.",
+      "en"
+    ],
+    "wb_41df7e4f6e51": [
+      "사과 두 개 주문을 들어 보자.",
+      "ko"
+    ],
+    "wb_89093f075fe0": [
+      "사과 그림이랑 사과가 만났네!",
+      "ko"
+    ],
+    "wb_65d122abdcf6": [
+      "배 한 개를 바구니에 담자.",
+      "ko"
+    ],
+    "wb_2f5e55851a05": [
+      "바나나를 꺼내서 이름표에 놓아 볼까?",
+      "ko"
+    ],
+    "wb_522b2e01b826": [
+      "배를 골라서 건네줄래?",
+      "ko"
+    ],
+    "wb_9da53b1b6a30": [
+      "점 두 개만큼 과일을 담자.",
+      "ko"
+    ],
+    "wb_9ccfad8874ff": [
+      "사과와 배를 같은 그림 상자에 놓아 보자.",
+      "ko"
+    ],
+    "wb_5769775c89e8": [
+      "배에 이름표를 붙이자.",
+      "ko"
+    ],
+    "wb_b7deb365ca73": [
+      "숫자 2만큼 배를 담아 볼까?",
+      "ko"
+    ],
+    "wb_bdd013e6991b": [
+      "사과, 배. 다음 과일은?",
+      "ko"
+    ],
+    "wb_6572a773a227": [
+      "사과 주문 이름표를 찾아보자.",
+      "ko"
+    ],
+    "wb_85e5d4b67077": [
+      "배 두 개를 준비해 줄래?",
+      "ko"
+    ],
+    "wb_f1ceb2c065b6": [
+      "두 바구니에 주문한 만큼 담아 보자.",
+      "ko"
+    ],
+    "wb_7ec68209ca08": [
+      "빵이다! 이름 카드를 톡!",
+      "ko"
+    ],
+    "wb_190620a8c38f": [
+      "쿠키 하나를 접시에 놓자.",
+      "ko"
+    ],
+    "wb_13bcf975b3d5": [
+      "두 접시에 쿠키를 하나씩 놓자.",
+      "ko"
+    ],
+    "wb_8dc1682135ee": [
+      "쿠키를 골라 줄래?",
+      "ko"
+    ],
+    "wb_d317cbab5557": [
+      "접시에 쿠키 두 개를 놓자.",
+      "ko"
+    ],
+    "wb_3759f33ed353": [
+      "별 모양을 찾아볼까?",
+      "ko"
+    ],
+    "wb_8ab81b496f18": [
+      "같은 모양 메뉴에 쿠키를 놓자.",
+      "ko"
+    ],
+    "wb_279fa7b9b87f": [
+      "빵을 세고 숫자 집게를 붙여 볼까?",
+      "ko"
+    ],
+    "wb_66916bbe5786": [
+      "별, 동그라미. 다음 쿠키를 찍어 보자.",
+      "ko"
+    ],
+    "wb_25a8afe4e707": [
+      "쿠키 봉투에 이름표를 붙이자.",
+      "ko"
+    ],
+    "wb_6015c4724602": [
+      "두 손님에게 쿠키를 나눠 볼까?",
+      "ko"
+    ],
+    "wb_8df5c38bae3f": [
+      "별, 별, 동그라미. 다음 묶음은?",
+      "ko"
+    ],
+    "wb_8fe33ab0d6e7": [
+      "다시 해 볼까?",
+      "ko"
+    ],
+    "wb_a4b285d45149": [
+      "하나가 더 있네.",
+      "ko"
+    ],
+    "wb_f76886b66e44": [
+      "조금 더 놓아 볼까?",
+      "ko"
+    ],
+    "wb_1c3fa99e06a3": [
+      "같은 그림을 찾아보자.",
+      "ko"
+    ],
+    "wb_39a29be2fc59": [
+      "잘 봐. 같이 해 보자.",
+      "ko"
+    ],
+    "wb_ff3ad8165619": [
+      "모두 두 개!",
+      "ko"
+    ],
+    "wb_799b2121ab45": [
+      "한 번 더 해 볼까?",
+      "ko"
+    ],
+    "wb_068a8db47836": [
+      "하나",
+      "ko"
+    ],
+    "wb_1ea92761ec5d": [
+      "둘",
+      "ko"
+    ],
+    "wb_9bfd443d4bb9": [
+      "셋",
+      "ko"
+    ],
+    "wb_94f58c405f15": [
+      "넷",
+      "ko"
+    ],
+    "wb_e7edc0440682": [
+      "다섯",
+      "ko"
+    ],
+    "wb_5568df6bd9a8": [
+      "여섯",
+      "ko"
+    ],
+    "wb_478b0571a77a": [
+      "일곱",
+      "ko"
+    ],
+    "wb_d800ed2f9c4d": [
+      "여덟",
+      "ko"
+    ],
+    "wb_dd33338b0228": [
+      "아홉",
+      "ko"
+    ],
+    "wb_ef6a78d54407": [
+      "열",
+      "ko"
+    ],
+    "wb_680b4da7f038": [
+      "열하나",
+      "ko"
+    ],
+    "wb_dab590cef7d9": [
+      "열둘",
+      "ko"
+    ],
+    "wb_f7a32a43a986": [
+      "열셋",
+      "ko"
+    ],
+    "wb_8793d151cad9": [
+      "열넷",
+      "ko"
+    ],
+    "wb_4ba478e82317": [
+      "열다섯",
+      "ko"
+    ],
+    "wb_5773843e9e75": [
+      "열여섯",
+      "ko"
+    ],
+    "wb_5bcd85899bfb": [
+      "열일곱",
+      "ko"
+    ],
+    "wb_2372ae2f2fe8": [
+      "열여덟",
+      "ko"
+    ],
+    "wb_10497168e2e2": [
+      "열아홉",
+      "ko"
+    ],
+    "wb_e19f0633269a": [
+      "스물",
+      "ko"
+    ]
+  }
+}
